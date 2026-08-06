@@ -8,6 +8,11 @@ O sistema integra três módulos:
 - **Gestão de Vagas** — fluxo completo de recrutamento e seleção, com aprovação por adendos, verificação de disponibilidade pelo TI, etapas seletivas configuráveis pelo RH e admissão.
 - **Desligamento Seguro** — processo de desligamento com sigilo configurável, roteamento por conflito de interesse, revogação de acessos agendada e log de auditoria imutável.
 
+## Links
+
+- Repositório: [github.com/ThaismaraPereira/GestaoDeAtivos](https://github.com/ThaismaraPereira/GestaoDeAtivos)
+- Ambiente de teste: [ativos.locuscode.tech](https://ativos.locuscode.tech)
+
 ## Stack
 
 - PHP 8.3 / Laravel 13
