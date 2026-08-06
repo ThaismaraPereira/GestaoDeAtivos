@@ -1,0 +1,89 @@
+<div>
+    @if (session('sucesso'))
+        <div class="mb-4 rounded bg-green-100 px-4 py-3 text-green-800">{{ session('sucesso') }}</div>
+    @endif
+
+    <div class="mb-6 flex items-center justify-between">
+        <h1 class="text-2xl font-semibold text-slate-800">Desligamentos</h1>
+        @can('create', App\Models\Desligamento::class)
+            <a href="{{ route('desligamentos.create') }}" wire:navigate
+               class="rounded bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
+                + Novo Desligamento
+            </a>
+        @endcan
+    </div>
+
+    @unless ($this->podeVerMotivo())
+        <div class="mb-4 rounded bg-indigo-50 px-4 py-3 text-sm text-indigo-700">
+            Você está vendo apenas os processos encaminhados para revogação de acessos de TI. Detalhes de motivo são sigilosos e restritos à Autoridade e RH Principal.
+        </div>
+    @endunless
+
+    <div class="overflow-x-auto rounded-lg border border-slate-200 bg-white shadow-sm">
+        <table class="min-w-full divide-y divide-slate-200 text-sm">
+            <thead class="bg-slate-50">
+                <tr>
+                    <th class="px-4 py-3 text-left font-medium text-slate-600">Colaborador</th>
+                    @if ($this->podeVerMotivo())
+                        <th class="px-4 py-3 text-left font-medium text-slate-600">Motivo</th>
+                    @endif
+                    <th class="px-4 py-3 text-left font-medium text-slate-600">Data</th>
+                    <th class="px-4 py-3 text-left font-medium text-slate-600">Status</th>
+                    <th class="px-4 py-3 text-left font-medium text-slate-600">Ações</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                @forelse ($desligamentos as $desligamento)
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-4 py-3">{{ $desligamento->usuario->name }}</td>
+                        @if ($this->podeVerMotivo())
+                            <td class="px-4 py-3 capitalize">{{ str_replace('_', ' ', $desligamento->motivo) }}</td>
+                        @endif
+                        <td class="px-4 py-3">{{ $desligamento->data_desligamento->format('d/m/Y') }}</td>
+                        <td class="px-4 py-3">
+                            <x-status-badge :status="$desligamento->status" :cores="[
+                                'iniciado'          => 'bg-slate-100 text-slate-600',
+                                'em_processamento'  => 'bg-yellow-100 text-yellow-700',
+                                'pendente_ti'       => 'bg-orange-100 text-orange-700',
+                                'pendente_rh'       => 'bg-indigo-100 text-indigo-700',
+                                'concluido'         => 'bg-green-100 text-green-700',
+                                'cancelado'         => 'bg-red-100 text-red-700',
+                            ]" />
+                        </td>
+                        <td class="px-4 py-3">
+                            <div class="flex flex-wrap gap-2">
+                                @can('view', $desligamento)
+                                    <a href="{{ route('desligamentos.show', $desligamento) }}" wire:navigate class="text-slate-600 hover:underline">Detalhes</a>
+                                @endcan
+                                @can('avancar', $desligamento)
+                                    <button wire:click="avancar({{ $desligamento->id }})" class="text-indigo-600 hover:underline">
+                                        {{ $desligamento->status === 'iniciado' ? 'Processar' : 'Encaminhar p/ TI' }}
+                                    </button>
+                                @endcan
+                                @can('revogarAcessos', $desligamento)
+                                    <button wire:click="revogarAcessos({{ $desligamento->id }})"
+                                            wire:confirm="Confirma a revogação de todos os acessos deste colaborador?"
+                                            class="text-orange-600 hover:underline">Revogar Acessos</button>
+                                @endcan
+                                @can('concluir', $desligamento)
+                                    <button wire:click="concluir({{ $desligamento->id }})" class="text-green-600 hover:underline">Concluir</button>
+                                @endcan
+                                @can('cancelar', $desligamento)
+                                    <button wire:click="cancelar({{ $desligamento->id }})"
+                                            wire:confirm="Confirma o cancelamento deste processo?"
+                                            class="text-red-600 hover:underline">Cancelar</button>
+                                @endcan
+                            </div>
+                        </td>
+                    </tr>
+                @empty
+                    <tr><td colspan="{{ $this->podeVerMotivo() ? 5 : 4 }}" class="px-4 py-8 text-center text-slate-400">Nenhum desligamento encontrado.</td></tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+
+    <div class="mt-4">
+        {{ $desligamentos->links() }}
+    </div>
+</div>
