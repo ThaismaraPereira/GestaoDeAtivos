@@ -22,3 +22,10 @@ Schedule::command('lgpd:anonimizar-candidaturas')->monthly();
 
 // RNF06 — backup diário do banco de dados (retém os últimos 30 dias por padrão)
 Schedule::command('backup:banco-dados')->dailyAt('02:00');
+
+// Ambiente de demonstração (ativos.locuscode.tech) — reseta o banco a cada
+// hora para limitar a sujeira de testes de visitantes; nunca roda fora do
+// ambiente "demo" (guarda dupla: aqui e dentro do próprio comando).
+if (app()->environment('demo')) {
+    Schedule::command('demo:reset')->hourly();
+}
