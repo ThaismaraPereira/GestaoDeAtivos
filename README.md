@@ -1,0 +1,56 @@
+# Sistema Web para Gestão de Ativos de TI
+
+Sistema web desenvolvido como Trabalho de Conclusão de Curso (Atividades Extensionistas II) no Centro Universitário Internacional UNINTER, por Thaismara Laís Pereira (RU 4195961), para a empresa Satys (Planalto – Paraná).
+
+O sistema integra três módulos:
+
+- **Gestão de Ativos de TI** — cadastro de equipamentos, licenças de software e chips de telefonia, com histórico de manutenções, avaliação de danos e controle de vencimentos.
+- **Gestão de Vagas** — fluxo completo de recrutamento e seleção, com aprovação por adendos, verificação de disponibilidade pelo TI, etapas seletivas configuráveis pelo RH e admissão.
+- **Desligamento Seguro** — processo de desligamento com sigilo configurável, roteamento por conflito de interesse, revogação de acessos agendada e log de auditoria imutável.
+
+## Stack
+
+- PHP 8.3 / Laravel 13
+- Livewire 3 + Volt
+- Spatie Laravel Permission (RBAC)
+- Tailwind CSS + Vite
+- MySQL
+
+## Requisitos
+
+- PHP 8.3+
+- Composer
+- Node.js 18+
+- MySQL 8+
+
+## Instalação
+
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+```
+
+Configure as credenciais do banco de dados no arquivo `.env` e execute:
+
+```bash
+php artisan migrate --seed
+npm install
+npm run build
+```
+
+Para ambiente de desenvolvimento com hot reload:
+
+```bash
+npm run dev
+```
+
+## Testes
+
+```bash
+php artisan test
+```
+
+## Licença
+
+Todos os direitos reservados — consulte o arquivo [LICENSE](LICENSE). O código está disponível publicamente neste repositório exclusivamente para fins de avaliação acadêmica e consulta de portfólio.
