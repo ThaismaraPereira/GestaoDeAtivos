@@ -1,0 +1,283 @@
+<div>
+    @if (session('sucesso'))
+        <div role="status" aria-live="polite" class="mb-4 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-800">{{ session('sucesso') }}</div>
+    @endif
+    @if (session('erro'))
+        <div role="alert" class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800">{{ session('erro') }}</div>
+    @endif
+
+    <div class="mb-6 flex items-center justify-between">
+        <h1 class="text-2xl font-bold text-slate-900">Vagas</h1>
+        @can('create', App\Models\Vaga::class)
+            <a href="{{ route('vagas.create') }}" wire:navigate
+               class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700">
+                + Nova Vaga
+            </a>
+        @endcan
+    </div>
+
+    <div class="mb-4 flex flex-wrap gap-3">
+        <input wire:model.live.debounce.300ms="search" type="text"
+               placeholder="Buscar por título..."
+               class="w-72 rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+
+        <select wire:model.live="filterStatus"
+                class="rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+            <option value="">Todos os status</option>
+            <option value="rascunho">Rascunho</option>
+            <option value="aguardando_aprovacao">Aguardando aprovação</option>
+            <option value="aprovada_com_adendo">Aprovada com adendo</option>
+            <option value="reprovada">Reprovada</option>
+            <option value="encerrada_autoridade">Encerrada pela Autoridade</option>
+            <option value="aguardando_ti">Aguardando TI</option>
+            <option value="aguardando_custo">Aguardando aprovação de custo</option>
+            <option value="aguardando_recursos">Aguardando recursos</option>
+            <option value="em_divulgacao">Em divulgação</option>
+            <option value="em_selecao">Em seleção</option>
+            <option value="aguardando_documentacao">Aguardando documentação</option>
+            <option value="agendando_exame">Agendando exame admissional</option>
+            <option value="aguardando_inicio">Aguardando início</option>
+            <option value="inicio_reagendado">Início reagendado</option>
+            <option value="preenchida">Preenchida</option>
+            <option value="cancelada">Cancelada</option>
+        </select>
+    </div>
+
+    <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
+        <table class="min-w-full divide-y divide-slate-200 text-sm">
+            <thead class="bg-slate-50">
+                <tr>
+                    <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Título</th>
+                    <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Departamento</th>
+                    <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Status</th>
+                    <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Candidaturas</th>
+                    <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Ações</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                @forelse ($vagas as $vaga)
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-4 py-3">{{ $vaga->titulo }}</td>
+                        <td class="px-4 py-3">{{ $vaga->departamento }}</td>
+                        <td class="px-4 py-3">
+                            <x-status-badge :status="$vaga->status" :cores="[
+                                'rascunho'                 => 'bg-slate-100 text-slate-600',
+                                'aguardando_aprovacao'     => 'bg-amber-100 text-amber-700',
+                                'aprovada_com_adendo'      => 'bg-amber-100 text-amber-700',
+                                'reprovada'                => 'bg-red-100 text-red-700',
+                                'encerrada_autoridade'     => 'bg-red-100 text-red-700',
+                                'aguardando_ti'            => 'bg-indigo-100 text-indigo-700',
+                                'aguardando_custo'         => 'bg-amber-100 text-amber-700',
+                                'aguardando_recursos'      => 'bg-amber-100 text-amber-700',
+                                'em_divulgacao'            => 'bg-green-100 text-green-700',
+                                'em_selecao'               => 'bg-green-100 text-green-700',
+                                'aguardando_documentacao'  => 'bg-indigo-100 text-indigo-700',
+                                'agendando_exame'          => 'bg-indigo-100 text-indigo-700',
+                                'aguardando_inicio'        => 'bg-indigo-100 text-indigo-700',
+                                'inicio_reagendado'        => 'bg-amber-100 text-amber-700',
+                                'preenchida'               => 'bg-slate-200 text-slate-600',
+                                'cancelada'                => 'bg-red-100 text-red-700',
+                            ]" :labels="[
+                                'rascunho'                 => 'Rascunho',
+                                'aguardando_aprovacao'     => 'Aguardando aprovação',
+                                'aprovada_com_adendo'      => 'Aprovada com adendo',
+                                'reprovada'                => 'Reprovada',
+                                'encerrada_autoridade'     => 'Encerrada pela Autoridade',
+                                'aguardando_ti'            => 'Aguardando TI',
+                                'aguardando_custo'         => 'Aguardando aprov. de custo',
+                                'aguardando_recursos'      => 'Aguardando recursos',
+                                'em_divulgacao'            => 'Em divulgação',
+                                'em_selecao'               => 'Em seleção',
+                                'aguardando_documentacao'  => 'Aguardando documentação',
+                                'agendando_exame'          => 'Agendando exame',
+                                'aguardando_inicio'        => 'Aguardando início',
+                                'inicio_reagendado'        => 'Início reagendado',
+                                'preenchida'               => 'Preenchida',
+                                'cancelada'                => 'Cancelada',
+                            ]" />
+                        </td>
+                        <td class="px-4 py-3">
+                            <a href="{{ route('vagas.candidaturas', $vaga) }}" wire:navigate class="font-medium text-indigo-600 hover:text-indigo-800">
+                                {{ $vaga->candidaturas_count }} candidato(s)
+                            </a>
+                        </td>
+                        <td class="px-4 py-3">
+                            <div class="flex flex-wrap gap-2">
+                                @can('enviarParaAprovacao', $vaga)
+                                    <button wire:click="enviarParaAprovacao({{ $vaga->id }})" class="font-medium text-indigo-600 hover:text-indigo-800">Enviar p/ aprovação</button>
+                                @endcan
+
+                                @can('decidirAprovacao', $vaga)
+                                    <button wire:click="aprovar({{ $vaga->id }})" class="font-medium text-green-600 hover:text-green-800">Aprovar</button>
+                                    <button wire:click="abrirModal({{ $vaga->id }}, 'aprovar_adendo')" class="font-medium text-amber-600 hover:text-amber-800">Aprovar c/ adendo</button>
+                                    <button wire:click="abrirModal({{ $vaga->id }}, 'reprovar')" class="font-medium text-red-600 hover:text-red-800">Reprovar</button>
+                                @endcan
+
+                                @can('reconhecerAdendo', $vaga)
+                                    <button wire:click="reconhecerAdendo({{ $vaga->id }})" class="font-medium text-indigo-600 hover:text-indigo-800">Reconhecer adendo</button>
+                                @endcan
+
+                                @can('informarDisponibilidadeTi', $vaga)
+                                    <button wire:click="confirmarDisponibilidadeTi({{ $vaga->id }})" class="font-medium text-green-600 hover:text-green-800">TI: disponível</button>
+                                    <button wire:click="abrirModal({{ $vaga->id }}, 'ti_prazo')" class="font-medium text-amber-600 hover:text-amber-800">TI: só prazo</button>
+                                    <button wire:click="abrirModal({{ $vaga->id }}, 'ti_custo')" class="font-medium text-amber-600 hover:text-amber-800">TI: custo+prazo</button>
+                                @endcan
+
+                                @can('decidirCusto', $vaga)
+                                    <button wire:click="abrirModal({{ $vaga->id }}, 'custo_aprovar')" class="font-medium text-green-600 hover:text-green-800">Aprovar custo</button>
+                                    <button wire:click="abrirModal({{ $vaga->id }}, 'custo_reprovar')" class="font-medium text-red-600 hover:text-red-800">Reprovar custo</button>
+                                @endcan
+
+                                @can('confirmarDocumentacao', $vaga)
+                                    <button wire:click="confirmarDocumentacao({{ $vaga->id }})" class="font-medium text-green-600 hover:text-green-800">Confirmar documentação</button>
+                                @endcan
+
+                                @can('registrarExame', $vaga)
+                                    <button wire:click="abrirModal({{ $vaga->id }}, 'registrar_exame')" class="font-medium text-indigo-600 hover:text-indigo-800">Agendar exame</button>
+                                @endcan
+
+                                @can('confirmarInicio', $vaga)
+                                    <button wire:click="confirmarInicio({{ $vaga->id }})" class="font-medium text-green-600 hover:text-green-800">Confirmar início</button>
+                                    <button wire:click="abrirModal({{ $vaga->id }}, 'reagendar_inicio')" class="font-medium text-amber-600 hover:text-amber-800">Reagendar início</button>
+                                @endcan
+
+                                @can('vetar', $vaga)
+                                    <button wire:click="abrirModal({{ $vaga->id }}, 'vetar')" class="font-medium text-red-600 hover:text-red-800">Vetar/Encerrar</button>
+                                @endcan
+
+                                @can('gerenciarEnvolvidos', $vaga)
+                                    <button wire:click="abrirGerenciarEnvolvidos({{ $vaga->id }})" class="font-medium text-slate-600 hover:text-slate-800">Gerenciar envolvidos</button>
+                                @endcan
+
+                                @can('update', $vaga)
+                                    <a href="{{ route('vagas.edit', $vaga) }}" wire:navigate class="text-slate-600 hover:underline">Editar</a>
+                                @endcan
+                                @can('delete', $vaga)
+                                    <button wire:click="deletar({{ $vaga->id }})" wire:confirm="Confirma a remoção desta vaga?" class="font-medium text-red-600 hover:text-red-800">Remover</button>
+                                @endcan
+                            </div>
+                        </td>
+                    </tr>
+                @empty
+                    <tr><td colspan="5" class="px-4 py-8 text-center text-slate-500">Nenhuma vaga encontrada.</td></tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+
+    <div class="mt-4">
+        {{ $vagas->links() }}
+    </div>
+
+    {{-- Modal único de decisão (adendo/reprovação/veto/TI/custo) --}}
+    <x-modal name="acao-vaga" maxWidth="md">
+        <div class="p-6">
+            <h2 class="text-lg font-semibold text-slate-900">
+                @switch($acaoAtual)
+                    @case('aprovar_adendo') Aprovar com adendo @break
+                    @case('reprovar') Reprovar vaga @break
+                    @case('vetar') Vetar / encerrar vaga @break
+                    @case('ti_prazo') Informar prazo (sem custo) @break
+                    @case('ti_custo') Informar custo e prazo @break
+                    @case('custo_aprovar') Aprovar custo de aquisição @break
+                    @case('custo_reprovar') Reprovar custo de aquisição @break
+                    @case('registrar_exame') Agendar exame admissional @break
+                    @case('reagendar_inicio') Reagendar início do colaborador @break
+                @endswitch
+            </h2>
+
+            <div class="mt-4 space-y-4">
+                @if (in_array($acaoAtual, ['aprovar_adendo']))
+                    <div>
+                        <label class="mb-1.5 block text-sm font-medium text-slate-700">Adendo *</label>
+                        <textarea wire:model="adendo" rows="3" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"></textarea>
+                        @error('adendo') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
+                    </div>
+                @endif
+
+                @if (in_array($acaoAtual, ['reprovar', 'vetar', 'custo_reprovar', 'reagendar_inicio']))
+                    <div>
+                        <label class="mb-1.5 block text-sm font-medium text-slate-700">Justificativa *</label>
+                        <textarea wire:model="justificativa" rows="3" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"></textarea>
+                        @error('justificativa') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
+                    </div>
+                @endif
+
+                @if ($acaoAtual === 'registrar_exame')
+                    <div>
+                        <label class="mb-1.5 block text-sm font-medium text-slate-700">Previsão de início *</label>
+                        <input wire:model="previsaoInicio" type="date" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+                        @error('previsaoInicio') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
+                    </div>
+                @endif
+
+                @if ($acaoAtual === 'reagendar_inicio')
+                    <div>
+                        <label class="mb-1.5 block text-sm font-medium text-slate-700">Nova data de início *</label>
+                        <input wire:model="novaData" type="date" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+                        @error('novaData') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
+                    </div>
+                @endif
+
+                @if (in_array($acaoAtual, ['ti_prazo', 'ti_custo']))
+                    <div>
+                        <label class="mb-1.5 block text-sm font-medium text-slate-700">Prazo (dias) *</label>
+                        <input wire:model="prazoDias" type="number" min="1" max="365" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+                        @error('prazoDias') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
+                    </div>
+                @endif
+
+                @if ($acaoAtual === 'ti_custo')
+                    <div>
+                        <label class="mb-1.5 block text-sm font-medium text-slate-700">Custo estimado (R$) *</label>
+                        <input wire:model="custoEstimado" type="number" step="0.01" min="0" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+                        @error('custoEstimado') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
+                    </div>
+                @endif
+
+                @if (in_array($acaoAtual, ['ti_prazo', 'ti_custo']))
+                    <div>
+                        <label class="mb-1.5 block text-sm font-medium text-slate-700">Observação</label>
+                        <textarea wire:model="observacaoTi" rows="2" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"></textarea>
+                    </div>
+                @endif
+
+                @if ($acaoAtual === 'custo_aprovar')
+                    <p class="text-sm text-slate-500">A vaga segue automaticamente para "Aguardando recursos" (se houver prazo) ou "Em divulgação".</p>
+                @endif
+            </div>
+
+            <div class="mt-6 flex justify-end gap-3">
+                <button type="button" x-on:click="$dispatch('close-modal', 'acao-vaga')" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50">Cancelar</button>
+                <button type="button" wire:click="confirmarAcao" class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700">Confirmar</button>
+            </div>
+        </div>
+    </x-modal>
+
+    {{-- RF18: destinatários das notificações da última movimentação --}}
+    <x-modal name="envolvidos-vaga" maxWidth="md">
+        <div class="p-6">
+            <h2 class="text-lg font-semibold text-slate-900">Gerenciar envolvidos</h2>
+            <p class="mt-1 text-sm text-slate-500">Gestor e RH já vêm pré-selecionados. Ajuste quem deve ser notificado desta movimentação.</p>
+
+            <div class="mt-4 max-h-64 space-y-2 overflow-y-auto">
+                @foreach ($candidatosEnvolvidos as $id => $nome)
+                    <label class="flex items-center gap-2 text-sm text-slate-700">
+                        <input type="checkbox" wire:model="envolvidosSelecionados" value="{{ $id }}"
+                               class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+                        {{ $nome }}
+                    </label>
+                @endforeach
+
+                @if (empty($candidatosEnvolvidos))
+                    <p class="text-sm text-slate-500">Nenhum usuário elegível encontrado.</p>
+                @endif
+            </div>
+
+            <div class="mt-6 flex justify-end gap-3">
+                <button type="button" x-on:click="$dispatch('close-modal', 'envolvidos-vaga')" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50">Cancelar</button>
+                <button type="button" wire:click="salvarEnvolvidos" class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700">Salvar</button>
+            </div>
+        </div>
+    </x-modal>
+</div>
