@@ -20,7 +20,7 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Auth;
 
 /**
- * Popula o ambiente local com dados fictícios da Satys (Planalto-PR) para
+ * Popula o ambiente local com dados de exemplo da Satys (Planalto-PR) para
  * demonstração/apresentação: um usuário por perfil, equipamentos em
  * diferentes status (incluindo garantias vencendo, para o dashboard),
  * licenças, chips, uma vaga com candidaturas, um desligamento pendente e
