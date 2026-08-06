@@ -1,0 +1,119 @@
+<div class="mx-auto max-w-3xl">
+    <div class="mb-6 flex items-center justify-between">
+        <h1 class="text-2xl font-semibold text-gray-800">{{ $titulo }}</h1>
+        <a href="{{ route('equipamentos.index') }}" wire:navigate class="text-sm text-gray-500 hover:underline">←
+            Voltar</a>
+    </div>
+
+    <form wire:submit="salvar" class="space-y-6 rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {{-- Patrimônio --}}
+            <div>
+                <label class="mb-1 block text-sm font-medium text-gray-700">Patrimônio *</label>
+                <input wire:model="patrimonio" type="text"
+                    class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 @error('patrimonio') border-red-400 @enderror" />
+                @error('patrimonio') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
+            </div>
+
+            {{-- Tipo --}}
+            <div>
+                <label class="mb-1 block text-sm font-medium text-gray-700">Tipo *</label>
+                <select wire:model="tipo_id"
+                    class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 @error('tipo_id') border-red-400 @enderror">
+                    <option value="">— Selecione —</option>
+                    @foreach ($tipos as $tipo)
+                        <option value="{{ $tipo->id }}">{{ $tipo->nome }}</option>
+                    @endforeach
+                </select>
+                @error('tipo_id') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
+            </div>
+
+            {{-- Marca --}}
+            <div>
+                <label class="mb-1 block text-sm font-medium text-gray-700">Marca *</label>
+                <input wire:model="marca" type="text"
+                    class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 @error('marca') border-red-400 @enderror" />
+                @error('marca') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
+            </div>
+
+            {{-- Modelo --}}
+            <div>
+                <label class="mb-1 block text-sm font-medium text-gray-700">Modelo *</label>
+                <input wire:model="modelo" type="text"
+                    class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 @error('modelo') border-red-400 @enderror" />
+                @error('modelo') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
+            </div>
+
+            {{-- Nº Série --}}
+            <div>
+                <label class="mb-1 block text-sm font-medium text-gray-700">Número de Série</label>
+                <input wire:model="numero_serie" type="text"
+                    class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+
+            {{-- Status --}}
+            <div>
+                <label class="mb-1 block text-sm font-medium text-gray-700">Status *</label>
+                <select wire:model="status"
+                    class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="disponivel">Disponível</option>
+                    <option value="em_uso">Em uso</option>
+                    <option value="manutencao">Manutenção</option>
+                    <option value="descartado">Descartado</option>
+                </select>
+            </div>
+
+            {{-- Usuário --}}
+            <div>
+                <label class="mb-1 block text-sm font-medium text-gray-700">Usuário responsável</label>
+                <select wire:model="usuario_id"
+                    class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="">— Nenhum —</option>
+                    @foreach ($usuarios as $usuario)
+                        <option value="{{ $usuario->id }}">{{ $usuario->name }}</option>
+                    @endforeach
+                </select>
+            </div>
+
+            {{-- Data de Aquisição --}}
+            <div>
+                <label class="mb-1 block text-sm font-medium text-gray-700">Data de Aquisição *</label>
+                <input wire:model="data_aquisicao" type="date"
+                    class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 @error('data_aquisicao') border-red-400 @enderror" />
+                @error('data_aquisicao') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
+            </div>
+
+            {{-- Valor --}}
+            <div>
+                <label class="mb-1 block text-sm font-medium text-gray-700">Valor de Aquisição (R$)</label>
+                <input wire:model="valor_aquisicao" type="number" step="0.01" min="0"
+                    class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+
+            {{-- Garantia --}}
+            <div>
+                <label class="mb-1 block text-sm font-medium text-gray-700">Garantia até</label>
+                <input wire:model="garantia_ate" type="date"
+                    class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+        </div>
+
+        {{-- Observações --}}
+        <div>
+            <label class="mb-1 block text-sm font-medium text-gray-700">Observações</label>
+            <textarea wire:model="observacoes" rows="3"
+                class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        </div>
+
+        {{-- Botões --}}
+        <div class="flex justify-end gap-3">
+            <a href="{{ route('equipamentos.index') }}" wire:navigate
+                class="rounded border border-gray-300 px-4 py-2 text-sm text-gray-600 hover:bg-gray-50">Cancelar</a>
+            <button type="submit"
+                class="rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
+                {{ $this->equipamento?->exists ? 'Atualizar' : 'Cadastrar' }}
+            </button>
+        </div>
+    </form>
+</div>

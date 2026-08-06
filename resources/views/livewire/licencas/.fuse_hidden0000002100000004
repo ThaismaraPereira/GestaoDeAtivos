@@ -1,0 +1,77 @@
+<div>
+    @if (session('sucesso'))
+        <div class="mb-4 rounded bg-green-100 px-4 py-3 text-green-800">{{ session('sucesso') }}</div>
+    @endif
+
+    <div class="mb-6 flex items-center justify-between">
+        <h1 class="text-2xl font-semibold text-slate-800">Licenças</h1>
+        @can('create', App\Models\Licenca::class)
+            <a href="{{ route('licencas.create') }}" wire:navigate
+               class="rounded bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
+                + Nova Licença
+            </a>
+        @endcan
+    </div>
+
+    <div class="mb-4">
+        <input wire:model.live.debounce.300ms="search" type="text"
+               placeholder="Buscar por software ou fornecedor..."
+               class="w-72 rounded border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+    </div>
+
+    <div class="overflow-x-auto rounded-lg border border-slate-200 bg-white shadow-sm">
+        <table class="min-w-full divide-y divide-slate-200 text-sm">
+            <thead class="bg-slate-50">
+                <tr>
+                    <th class="px-4 py-3 text-left font-medium text-slate-600">Software</th>
+                    <th class="px-4 py-3 text-left font-medium text-slate-600">Tipo</th>
+                    <th class="px-4 py-3 text-left font-medium text-slate-600">Uso</th>
+                    <th class="px-4 py-3 text-left font-medium text-slate-600">Fornecedor</th>
+                    <th class="px-4 py-3 text-left font-medium text-slate-600">Validade</th>
+                    <th class="px-4 py-3 text-left font-medium text-slate-600">Ações</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                @forelse ($licencas as $licenca)
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-4 py-3">{{ $licenca->software }} @if($licenca->versao) <span class="text-slate-400">v{{ $licenca->versao }}</span> @endif</td>
+                        <td class="px-4 py-3 capitalize">{{ str_replace('_', ' ', $licenca->tipo) }}</td>
+                        <td class="px-4 py-3">
+                            {{ $licenca->quantidade_em_uso }} / {{ $licenca->quantidade_total }}
+                        </td>
+                        <td class="px-4 py-3">{{ $licenca->fornecedor ?? '—' }}</td>
+                        <td class="px-4 py-3">
+                            @if ($licenca->validade)
+                                <span class="{{ $licenca->validade->isPast() ? 'text-red-600 font-medium' : 'text-slate-700' }}">
+                                    {{ $licenca->validade->format('d/m/Y') }}
+                                </span>
+                            @else
+                                <span class="text-slate-400">—</span>
+                            @endif
+                        </td>
+                        <td class="px-4 py-3">
+                            <div class="flex gap-2">
+                                @can('update', $licenca)
+                                    <a href="{{ route('licencas.edit', $licenca) }}" wire:navigate class="text-indigo-600 hover:underline">Editar</a>
+                                @endcan
+                                @can('delete', $licenca)
+                                    <button wire:click="deletar({{ $licenca->id }})"
+                                            wire:confirm="Confirma a remoção da licença {{ $licenca->software }}?"
+                                            class="text-red-600 hover:underline">Remover</button>
+                                @endcan
+                            </div>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="6" class="px-4 py-8 text-center text-slate-400">Nenhuma licença encontrada.</td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+
+    <div class="mt-4">
+        {{ $licencas->links() }}
+    </div>
+</div>
