@@ -13,6 +13,17 @@ O sistema integra três módulos:
 - Repositório: [github.com/ThaismaraPereira/GestaoDeAtivos](https://github.com/ThaismaraPereira/GestaoDeAtivos)
 - Ambiente de teste: [ativos.locuscode.tech](https://ativos.locuscode.tech)
 
+## Ambiente de demonstração
+
+Credenciais de teste (criadas pelo `AdminTiSeeder`, disponíveis apenas em ambientes `local`/`testing`/`demo` — nunca em produção):
+
+| Perfil | E-mail | Senha |
+|---|---|---|
+| Admin TI | `admin@exemplo.com.br` | `password` |
+| Colaborador | `colaborador@exemplo.com.br` | `password` |
+
+O perfil Admin TI exige 2FA por e-mail a cada novo dispositivo (RNF03). Como `admin@exemplo.com.br` não é uma caixa de e-mail real, use o login **Colaborador** para explorar o sistema sem passar pelo desafio de 2FA.
+
 ## Stack
 
 - PHP 8.3 / Laravel 13
