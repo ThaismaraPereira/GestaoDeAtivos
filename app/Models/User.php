@@ -37,7 +37,20 @@ class User extends Authenticatable
 
     public function precisaDeSegundoFator(): bool
     {
-        return $this->hasAnyRole(Roles::SENSIVEIS);
+        if (! $this->hasAnyRole(Roles::SENSIVEIS)) {
+            return false;
+        }
+
+        // Exceção pontual (RNF03 permanece obrigatório em produção): uma
+        // única conta pode pular o 2FA fora de produção, para permitir
+        // testes/criação de usuários sem depender de e-mail real. Ver
+        // config/auth.php "two_factor_bypass_email".
+        $emailComBypass = config('auth.two_factor_bypass_email');
+        if ($emailComBypass && ! app()->environment('production') && $this->email === $emailComBypass) {
+            return false;
+        }
+
+        return true;
     }
 
     public function equipamentos(): HasMany

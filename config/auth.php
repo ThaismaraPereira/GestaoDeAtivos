@@ -114,4 +114,20 @@ return [
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Exceção de 2FA para uma única conta (ambientes não produtivos)
+    |--------------------------------------------------------------------------
+    |
+    | RNF03 (Proposta_Validacao.pdf) exige 2FA obrigatório para perfis
+    | sensíveis — esta config NÃO revoga essa regra, apenas abre uma exceção
+    | pontual, decidida conscientemente pela autora do TCC, para uma única
+    | conta poder logar sem 2FA em local/testing/demo (ex.: criar usuários
+    | de teste sem depender de e-mail real). Nunca tem efeito em produção,
+    | mesmo que a variável esteja definida (ver User::precisaDeSegundoFator()).
+    |
+    */
+
+    'two_factor_bypass_email' => env('TWO_FACTOR_BYPASS_EMAIL'),
+
 ];

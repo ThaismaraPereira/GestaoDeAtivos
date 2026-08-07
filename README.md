@@ -24,6 +24,8 @@ Credenciais de teste (criadas pelo `AdminTiSeeder`, disponíveis apenas em ambie
 
 O perfil Admin TI exige 2FA por e-mail a cada novo dispositivo (RNF03). Como `admin@exemplo.com.br` não é uma caixa de e-mail real, use o login **Colaborador** para explorar o sistema sem passar pelo desafio de 2FA.
 
+**Exceção de 2FA para a conta `admin@exemplo.com.br`:** o ambiente de demonstração está configurado (via `TWO_FACTOR_BYPASS_EMAIL` no `.env`, ver `config/auth.php`) para permitir que **somente essa conta** faça login sem 2FA, exclusivamente para viabilizar testes (ex.: criar novos usuários pelo Admin TI, que exige esse perfil). Essa exceção nunca tem efeito em produção (guarda dupla no código: e-mail + `app()->environment('production')`), e o RNF03 continua obrigatório para todas as demais contas com perfil sensível.
+
 ## Stack
 
 - PHP 8.3 / Laravel 13
