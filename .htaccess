@@ -1,0 +1,14 @@
+# Este arquivo só existe porque o Git Deploy do hPanel (Hostinger) publica o
+# repositório inteiro dentro de public_html — não dá pra apontar o deploy
+# para fora da raiz pública nem trocar o document root do subdomínio. Sem
+# isso, "/" bate direto em public_html/ (sem index.php ali, já que o do
+# Laravel fica em public_html/public/) e retorna 403.
+#
+# Reescreve toda requisição pra dentro de public/, onde o index.php do
+# Laravel já está (com os caminhos relativos padrão, sem precisar editar
+# nada — vendor/ e bootstrap/ ficam certinho um nível acima de public/,
+# exatamente como o Composer instala).
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
