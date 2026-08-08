@@ -15,6 +15,11 @@ class LicencaIndex extends Component
 
     protected $queryString = ['search'];
 
+    public function mount(): void
+    {
+        $this->authorize('viewAny', Licenca::class);
+    }
+
     public function updatingSearch(): void
     {
         $this->resetPage();

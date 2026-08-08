@@ -7,20 +7,23 @@ use App\Support\Roles;
 
 /**
  * Regra de autorização compartilhada por Equipamento, Licença e Chip:
- * qualquer usuário autenticado pode visualizar; só Admin TI / Admin TI
- * Backup podem criar ou editar; só Admin TI pode excluir. Extraído para
- * trait porque as 3 Policies tinham exatamente essa mesma lógica (DRY).
+ * visualização restrita a Admin TI / Admin TI Backup / Colaborador — os
+ * únicos atores do diagrama de casos de uso do Módulo de Ativos na
+ * Proposta_Validacao.pdf (RH e demais perfis não constam nesse diagrama).
+ * Só Admin TI / Admin TI Backup podem criar ou editar; só Admin TI pode
+ * excluir. Extraído para trait porque as 3 Policies tinham exatamente essa
+ * mesma lógica (DRY).
  */
 trait AutorizaGestaoDeAtivo
 {
     public function viewAny(User $user): bool
     {
-        return true;
+        return $user->hasAnyRole([Roles::ADMIN_TI, Roles::ADMIN_TI_BACKUP, Roles::COLABORADOR]);
     }
 
     public function view(User $user, $model): bool
     {
-        return true;
+        return $this->viewAny($user);
     }
 
     public function create(User $user): bool

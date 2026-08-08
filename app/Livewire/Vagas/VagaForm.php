@@ -6,13 +6,23 @@ use App\Models\TipoEquipamento;
 use App\Models\Vaga;
 use App\Services\AuditLogService;
 use Livewire\Component;
+use Livewire\Attributes\Locked;
 
 class VagaForm extends Component
 {
     public ?Vaga $vaga = null;
 
     public string $titulo             = '';
+
+    /**
+     * Sempre herdado do perfil de quem abre a vaga (nunca digitado
+     * livremente) — Gestor só pode abrir vaga para o próprio departamento.
+     * #[Locked] impede que o valor seja alterado via manipulação do DOM/
+     * requisição Livewire forjada, mesmo com o input desabilitado na view.
+     */
+    #[Locked]
     public string $departamento       = '';
+
     public string $descricao          = '';
     public string $requisitos         = '';
     public string $salario_min        = '';
@@ -62,6 +72,14 @@ class VagaForm extends Component
             $this->data_encerramento       = $vaga->data_encerramento?->format('Y-m-d') ?? '';
         } else {
             $this->authorize('create', Vaga::class);
+
+            abort_unless(
+                filled(auth()->user()->departamento),
+                403,
+                'Seu usuário não tem um departamento definido. Peça para um Admin TI configurar isso em /usuarios antes de abrir uma vaga.'
+            );
+
+            $this->departamento = auth()->user()->departamento;
         }
     }
 

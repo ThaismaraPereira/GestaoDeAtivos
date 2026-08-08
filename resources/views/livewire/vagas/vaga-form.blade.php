@@ -14,9 +14,10 @@
             </div>
 
             <div>
-                <label class="mb-1.5 block text-sm font-medium text-slate-700">Departamento *</label>
-                <input wire:model="departamento" type="text"
-                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 @error('departamento') border-red-400 @enderror" />
+                <label class="mb-1.5 block text-sm font-medium text-slate-700">Departamento</label>
+                <input wire:model="departamento" type="text" readonly disabled
+                    class="w-full cursor-not-allowed rounded-lg border border-slate-200 bg-slate-100 px-3 py-2.5 text-sm text-slate-500 shadow-sm" />
+                <p class="mt-1.5 text-xs text-slate-400">Herdado do seu perfil — vagas só podem ser abertas para o seu próprio departamento.</p>
                 @error('departamento') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
             </div>
 

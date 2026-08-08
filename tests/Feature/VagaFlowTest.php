@@ -23,10 +23,15 @@ class VagaFlowTest extends TestCase
 
     private function criarVagaRascunho(User $gestor): Vaga
     {
+        // Departamento agora é herdado do perfil de quem abre a vaga (não é
+        // mais digitado no formulário) — o gestor de teste precisa ter um.
+        if (blank($gestor->departamento)) {
+            $gestor->update(['departamento' => 'TI']);
+        }
+
         Livewire::actingAs($gestor)
             ->test(VagaForm::class)
             ->set('titulo', 'Desenvolvedor PHP')
-            ->set('departamento', 'TI')
             ->set('descricao', 'Vaga para desenvolvedor backend.')
             ->call('salvar')
             ->assertHasNoErrors();
@@ -160,5 +165,23 @@ class VagaFlowTest extends TestCase
         $colaborador->assignRole('Colaborador');
 
         $this->assertTrue($colaborador->cannot('create', Vaga::class));
+    }
+
+    public function test_departamento_da_vaga_e_sempre_o_do_gestor_que_abriu(): void
+    {
+        $gestor = User::factory()->create(['departamento' => 'Financeiro']);
+        $gestor->assignRole('Gestor');
+
+        $vaga = $this->criarVagaRascunho($gestor);
+
+        $this->assertSame('Financeiro', $vaga->departamento);
+    }
+
+    public function test_gestor_sem_departamento_nao_consegue_abrir_vaga(): void
+    {
+        $gestor = User::factory()->create(['departamento' => null]);
+        $gestor->assignRole('Gestor');
+
+        Livewire::actingAs($gestor)->test(VagaForm::class)->assertStatus(403);
     }
 }

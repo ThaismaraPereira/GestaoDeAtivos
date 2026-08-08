@@ -51,17 +51,23 @@ new class extends Component
                         {{ __('Dashboard') }}
                     </x-nav-link>
 
-                    <x-nav-link :href="route('equipamentos.index')" :active="request()->routeIs('equipamentos.*')" wire:navigate>
-                        {{ __('Equipamentos') }}
-                    </x-nav-link>
+                    @can('viewAny', App\Models\Equipamento::class)
+                        <x-nav-link :href="route('equipamentos.index')" :active="request()->routeIs('equipamentos.*')" wire:navigate>
+                            {{ __('Equipamentos') }}
+                        </x-nav-link>
+                    @endcan
 
-                    <x-nav-link :href="route('licencas.index')" :active="request()->routeIs('licencas.*')" wire:navigate>
-                        {{ __('Licenças') }}
-                    </x-nav-link>
+                    @can('viewAny', App\Models\Licenca::class)
+                        <x-nav-link :href="route('licencas.index')" :active="request()->routeIs('licencas.*')" wire:navigate>
+                            {{ __('Licenças') }}
+                        </x-nav-link>
+                    @endcan
 
-                    <x-nav-link :href="route('chips.index')" :active="request()->routeIs('chips.*')" wire:navigate>
-                        {{ __('Chips') }}
-                    </x-nav-link>
+                    @can('viewAny', App\Models\Chip::class)
+                        <x-nav-link :href="route('chips.index')" :active="request()->routeIs('chips.*')" wire:navigate>
+                            {{ __('Chips') }}
+                        </x-nav-link>
+                    @endcan
 
                     @can('viewAny', App\Models\TipoEquipamento::class)
                         <x-nav-link :href="route('tipos-equipamento.index')" :active="request()->routeIs('tipos-equipamento.*')" wire:navigate>
@@ -152,17 +158,23 @@ new class extends Component
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
 
-            <x-responsive-nav-link :href="route('equipamentos.index')" :active="request()->routeIs('equipamentos.*')" wire:navigate>
-                {{ __('Equipamentos') }}
-            </x-responsive-nav-link>
+            @can('viewAny', App\Models\Equipamento::class)
+                <x-responsive-nav-link :href="route('equipamentos.index')" :active="request()->routeIs('equipamentos.*')" wire:navigate>
+                    {{ __('Equipamentos') }}
+                </x-responsive-nav-link>
+            @endcan
 
-            <x-responsive-nav-link :href="route('licencas.index')" :active="request()->routeIs('licencas.*')" wire:navigate>
-                {{ __('Licenças') }}
-            </x-responsive-nav-link>
+            @can('viewAny', App\Models\Licenca::class)
+                <x-responsive-nav-link :href="route('licencas.index')" :active="request()->routeIs('licencas.*')" wire:navigate>
+                    {{ __('Licenças') }}
+                </x-responsive-nav-link>
+            @endcan
 
-            <x-responsive-nav-link :href="route('chips.index')" :active="request()->routeIs('chips.*')" wire:navigate>
-                {{ __('Chips') }}
-            </x-responsive-nav-link>
+            @can('viewAny', App\Models\Chip::class)
+                <x-responsive-nav-link :href="route('chips.index')" :active="request()->routeIs('chips.*')" wire:navigate>
+                    {{ __('Chips') }}
+                </x-responsive-nav-link>
+            @endcan
 
             @can('viewAny', App\Models\TipoEquipamento::class)
                 <x-responsive-nav-link :href="route('tipos-equipamento.index')" :active="request()->routeIs('tipos-equipamento.*')" wire:navigate>

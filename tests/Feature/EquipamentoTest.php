@@ -55,4 +55,25 @@ class EquipamentoTest extends TestCase
 
         $this->assertTrue($colaborador->cannot('create', Equipamento::class));
     }
+
+    /**
+     * Diagrama de casos de uso do Módulo de Ativos (Proposta_Validacao.pdf)
+     * só lista Admin TI e Colaborador como atores — RH e demais perfis não
+     * devem enxergar o módulo de Ativos.
+     */
+    public function test_rh_nao_pode_ver_equipamentos(): void
+    {
+        $rh = User::factory()->create();
+        $rh->assignRole('RH Principal');
+
+        $this->assertTrue($rh->cannot('viewAny', Equipamento::class));
+    }
+
+    public function test_colaborador_pode_ver_equipamentos(): void
+    {
+        $colaborador = User::factory()->create();
+        $colaborador->assignRole('Colaborador');
+
+        $this->assertTrue($colaborador->can('viewAny', Equipamento::class));
+    }
 }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Livewire\Actions\Logout;
 use App\Notifications\TwoFactorCodeNotification;
 use App\Services\DispositivoConfiavelService;
 use Illuminate\Support\Facades\Auth;
@@ -52,6 +53,16 @@ new #[Layout('layouts.guest')] class extends Component
 
         session()->flash('status', 'Um novo código foi enviado para o seu e-mail.');
     }
+
+    // Permite sair da tela de desafio sem completar o 2FA — ex.: para tentar
+    // login com outra conta. Não é uma brecha de segurança: só desloga o
+    // usuário atual (que ainda não passou pelo 2FA) e volta pro /login.
+    public function sair(Logout $logout): void
+    {
+        $logout();
+
+        $this->redirect(route('login'), navigate: true);
+    }
 }; ?>
 
 <div>
@@ -84,4 +95,8 @@ new #[Layout('layouts.guest')] class extends Component
             <x-primary-button>Verificar</x-primary-button>
         </div>
     </form>
+
+    <button type="button" wire:click="sair" class="mt-6 text-sm font-medium text-slate-500 hover:text-slate-700">
+        &larr; Sair e usar outra conta
+    </button>
 </div>

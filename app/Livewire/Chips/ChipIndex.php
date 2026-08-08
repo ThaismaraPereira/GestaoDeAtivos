@@ -16,6 +16,11 @@ class ChipIndex extends Component
 
     protected $queryString = ['search', 'filterStatus'];
 
+    public function mount(): void
+    {
+        $this->authorize('viewAny', Chip::class);
+    }
+
     public function updatingSearch(): void
     {
         $this->resetPage();

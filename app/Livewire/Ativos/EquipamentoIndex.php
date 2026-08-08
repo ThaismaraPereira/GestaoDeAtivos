@@ -17,6 +17,11 @@ class EquipamentoIndex extends Component
 
     protected $queryString = ['search', 'filterStatus', 'filterTipo'];
 
+    public function mount(): void
+    {
+        $this->authorize('viewAny', Equipamento::class);
+    }
+
     public function updatingSearch(): void
     {
         $this->resetPage();
