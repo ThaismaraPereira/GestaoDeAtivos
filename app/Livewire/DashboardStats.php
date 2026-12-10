@@ -49,6 +49,7 @@ class DashboardStats extends Component
         'User' => 'um usuário',
         'DispositivoConfiavel' => 'um dispositivo confiável',
         'TipoEquipamento' => 'um tipo de equipamento',
+        'PesquisaSatisfacao' => 'uma resposta de satisfação',
     ];
 
     private const CORES_STATUS_EQUIPAMENTO = [

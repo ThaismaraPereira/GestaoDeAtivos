@@ -13,8 +13,9 @@ class ChipIndex extends Component
 
     public string $search = '';
     public string $filterStatus = '';
+    public string $filterSituacao = '';
 
-    protected $queryString = ['search', 'filterStatus'];
+    protected $queryString = ['search', 'filterStatus', 'filterSituacao'];
 
     public function mount(): void
     {
@@ -22,6 +23,16 @@ class ChipIndex extends Component
     }
 
     public function updatingSearch(): void
+    {
+        $this->resetPage();
+    }
+
+    public function updatingFilterStatus(): void
+    {
+        $this->resetPage();
+    }
+
+    public function updatingFilterSituacao(): void
     {
         $this->resetPage();
     }
@@ -44,6 +55,15 @@ class ChipIndex extends Component
                     ->orWhere('operadora', 'like', "%{$this->search}%");
             }))
             ->when($this->filterStatus, fn ($q) => $q->where('status', $this->filterStatus))
+            // Filtro pela mesma regra de Chip::situacaoContrato(): o último dia
+            // de fidelidade ainda conta como fidelidade vigente.
+            ->when($this->filterSituacao === 'com_fidelidade', fn ($q) => $q
+                ->whereNotNull('fidelidade_ate')
+                ->whereDate('fidelidade_ate', '>=', today()))
+            ->when($this->filterSituacao === 'livre_para_cancelar', fn ($q) => $q
+                ->where(fn ($q) => $q
+                    ->whereNull('fidelidade_ate')
+                    ->orWhereDate('fidelidade_ate', '<', today())))
             ->orderBy('numero')
             ->paginate(15);
 

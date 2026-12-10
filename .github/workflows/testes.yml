@@ -1,0 +1,55 @@
+name: Testes
+
+# CI do TCC: roda a suíte (PHPUnit + Livewire) em todo push e pull request,
+# com as mesmas versões de PHP/Node do ambiente de produção — evita que
+# regressões só apareçam na apresentação (metodologia 5.b).
+on:
+  push:
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite, intl, zip, bcmath
+          coverage: none
+
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Instalar dependências PHP
+        run: composer install --prefer-dist --no-interaction --no-progress
+
+      - name: Instalar dependências JS
+        run: npm ci
+
+      - name: Compilar assets
+        run: npm run build
+
+      - name: Preparar ambiente
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Rodar testes
+        run: php artisan test
+
+      # Captura a causa de falhas difíceis de reproduzir sem reexecutar tudo.
+      - name: Log de falha (Laravel)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: laravel-logs
+          path: storage/logs/
+          if-no-files-found: ignore

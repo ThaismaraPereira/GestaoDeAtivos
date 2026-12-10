@@ -7,28 +7,28 @@
     <form wire:submit="salvar" class="space-y-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-                <label class="mb-1.5 block text-sm font-medium text-slate-700">Número *</label>
-                <input wire:model="numero" type="text"
+                <label for="chip-numero" class="mb-1.5 block text-sm font-medium text-slate-700">Número *</label>
+                <input wire:model="numero" id="chip-numero" type="text"
                     class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 @error('numero') border-red-400 @enderror" />
                 @error('numero') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
             </div>
 
             <div>
-                <label class="mb-1.5 block text-sm font-medium text-slate-700">Operadora *</label>
-                <input wire:model="operadora" type="text"
+                <label for="chip-operadora" class="mb-1.5 block text-sm font-medium text-slate-700">Operadora *</label>
+                <input wire:model="operadora" id="chip-operadora" type="text"
                     class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 @error('operadora') border-red-400 @enderror" />
                 @error('operadora') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
             </div>
 
             <div>
-                <label class="mb-1.5 block text-sm font-medium text-slate-700">ICCID</label>
-                <input wire:model="iccid" type="text"
+                <label for="chip-iccid" class="mb-1.5 block text-sm font-medium text-slate-700">ICCID</label>
+                <input wire:model="iccid" id="chip-iccid" type="text"
                     class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
             </div>
 
             <div>
-                <label class="mb-1.5 block text-sm font-medium text-slate-700">Status *</label>
-                <select wire:model="status"
+                <label for="chip-status" class="mb-1.5 block text-sm font-medium text-slate-700">Status *</label>
+                <select wire:model="status" id="chip-status"
                     class="w-full rounded-lg border border-slate-300 pl-3 pr-10 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
                     <option value="ativo">Ativo</option>
                     <option value="inativo">Inativo</option>
@@ -37,8 +37,8 @@
             </div>
 
             <div>
-                <label class="mb-1.5 block text-sm font-medium text-slate-700">Equipamento vinculado</label>
-                <select wire:model="equipamento_id"
+                <label for="chip-equipamento" class="mb-1.5 block text-sm font-medium text-slate-700">Equipamento vinculado</label>
+                <select wire:model="equipamento_id" id="chip-equipamento"
                     class="w-full rounded-lg border border-slate-300 pl-3 pr-10 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
                     <option value="">— Nenhum —</option>
                     @foreach ($equipamentos as $equipamento)
@@ -48,8 +48,8 @@
             </div>
 
             <div>
-                <label class="mb-1.5 block text-sm font-medium text-slate-700">Usuário responsável</label>
-                <select wire:model="usuario_id"
+                <label for="chip-usuario" class="mb-1.5 block text-sm font-medium text-slate-700">Usuário responsável</label>
+                <select wire:model="usuario_id" id="chip-usuario"
                     class="w-full rounded-lg border border-slate-300 pl-3 pr-10 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
                     <option value="">— Nenhum —</option>
                     @foreach ($usuarios as $usuario)
@@ -59,27 +59,56 @@
             </div>
 
             <div>
-                <label class="mb-1.5 block text-sm font-medium text-slate-700">Plano</label>
-                <input wire:model="plano" type="text"
+                <label for="chip-plano" class="mb-1.5 block text-sm font-medium text-slate-700">Plano</label>
+                <input wire:model="plano" id="chip-plano" type="text"
                     class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
             </div>
 
             <div>
-                <label class="mb-1.5 block text-sm font-medium text-slate-700">Valor Mensal (R$)</label>
-                <input wire:model="valor_mensal" type="number" step="0.01" min="0"
+                <label for="chip-valor-mensal" class="mb-1.5 block text-sm font-medium text-slate-700">Valor Mensal (R$)</label>
+                <input wire:model="valor_mensal" id="chip-valor-mensal" type="number" step="0.01" min="0"
                     class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
             </div>
 
             <div>
-                <label class="mb-1.5 block text-sm font-medium text-slate-700">Data de Ativação</label>
-                <input wire:model="data_ativacao" type="date"
+                <label for="chip-data-ativacao" class="mb-1.5 block text-sm font-medium text-slate-700">Data de Ativação</label>
+                <input wire:model="data_ativacao" id="chip-data-ativacao" type="date"
                     class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
             </div>
         </div>
 
+        {{-- Fidelidade e cancelamento (objetivo específico c): permite saber o custo de encerrar a linha. --}}
+        <fieldset class="rounded-lg border border-slate-200 p-4">
+            <legend class="px-1 text-sm font-semibold text-slate-700">Fidelidade e cancelamento</legend>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                <div>
+                    <label for="chip-contrato-inicio" class="mb-1.5 block text-sm font-medium text-slate-700">Início do Contrato</label>
+                    <input wire:model="contrato_inicio" id="chip-contrato-inicio" type="date"
+                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 @error('contrato_inicio') border-red-400 @enderror" />
+                    @error('contrato_inicio') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
+                </div>
+
+                <div>
+                    <label for="chip-fidelidade-ate" class="mb-1.5 block text-sm font-medium text-slate-700">Fidelidade até</label>
+                    <input wire:model="fidelidade_ate" id="chip-fidelidade-ate" type="date"
+                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 @error('fidelidade_ate') border-red-400 @enderror" />
+                    <p class="mt-1.5 text-xs text-slate-500">Deixe em branco se não houver fidelidade.</p>
+                    @error('fidelidade_ate') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
+                </div>
+
+                <div>
+                    <label for="chip-multa" class="mb-1.5 block text-sm font-medium text-slate-700">Multa por Cancelamento (R$)</label>
+                    <input wire:model="multa_cancelamento" id="chip-multa" type="number" step="0.01" min="0"
+                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 @error('multa_cancelamento') border-red-400 @enderror" />
+                    @error('multa_cancelamento') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
+                </div>
+            </div>
+        </fieldset>
+
         <div>
-            <label class="mb-1.5 block text-sm font-medium text-slate-700">Observações</label>
-            <textarea wire:model="observacoes" rows="3"
+            <label for="chip-observacoes" class="mb-1.5 block text-sm font-medium text-slate-700">Observações</label>
+            <textarea wire:model="observacoes" id="chip-observacoes" rows="3"
                 class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"></textarea>
         </div>
 

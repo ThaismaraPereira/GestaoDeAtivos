@@ -16,6 +16,8 @@ use App\Livewire\Desligamentos\DesligamentoIndex;
 use App\Livewire\Desligamentos\DesligamentoForm;
 use App\Livewire\Usuarios\UsuarioIndex;
 use App\Livewire\Usuarios\UsuarioForm;
+use App\Livewire\Satisfacao\PesquisaSatisfacaoForm;
+use App\Livewire\Satisfacao\PesquisaSatisfacaoResultados;
 use App\Http\Controllers\CandidaturaCurriculoController;
 
 Route::get('/', fn () => auth()->check() ? redirect()->route('dashboard') : redirect()->route('login'));
@@ -64,4 +66,10 @@ Route::middleware(['auth', 'verified', 'twofactor'])->group(function () {
     Route::get('/usuarios', UsuarioIndex::class)->name('usuarios.index');
     Route::get('/usuarios/create', UsuarioForm::class)->name('usuarios.create');
     Route::get('/usuarios/{usuario}/edit', UsuarioForm::class)->name('usuarios.edit');
+
+    // Satisfação do usuário (objetivo específico c): responder é aberto a
+    // qualquer autenticado; resultados só Admin TI (ver PesquisaSatisfacaoPolicy).
+    // A rota de resultados vem antes para não ser capturada por nenhum curinga.
+    Route::get('/pesquisa-satisfacao/resultados', PesquisaSatisfacaoResultados::class)->name('pesquisa-satisfacao.resultados');
+    Route::get('/pesquisa-satisfacao', PesquisaSatisfacaoForm::class)->name('pesquisa-satisfacao.index');
 });

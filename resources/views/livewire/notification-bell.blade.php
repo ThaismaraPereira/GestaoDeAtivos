@@ -37,6 +37,9 @@
                         @if (!empty($dados['licencas']))
                             {{ count($dados['licencas']) }} licença(s) vencendo.
                         @endif
+                        @if (!empty($dados['chips']))
+                            {{ count($dados['chips']) }} chip(s) com fidelidade terminando.
+                        @endif
                     </p>
                     <p class="mt-1 text-xs text-slate-500">{{ $notificacao->created_at->diffForHumans() }}</p>
                 </button>

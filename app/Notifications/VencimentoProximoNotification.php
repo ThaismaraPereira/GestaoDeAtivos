@@ -14,7 +14,10 @@ class VencimentoProximoNotification extends Notification
     public function __construct(
         protected Collection $equipamentos,
         protected Collection $licencas,
-    ) {}
+        protected ?Collection $chips = null,
+    ) {
+        $this->chips ??= collect();
+    }
 
     public function via(object $notifiable): array
     {
@@ -36,6 +39,10 @@ class VencimentoProximoNotification extends Notification
             $mail->line("Licença — {$licenca->software}: vence em {$licenca->validade->format('d/m/Y')}");
         }
 
+        foreach ($this->chips as $chip) {
+            $mail->line("Chip — {$chip->numero} ({$chip->operadora}): fidelidade termina em {$chip->fidelidade_ate->format('d/m/Y')}");
+        }
+
         return $mail->action('Acessar o sistema', route('dashboard'));
     }
 
@@ -44,6 +51,7 @@ class VencimentoProximoNotification extends Notification
         return [
             'equipamentos' => $this->equipamentos->pluck('patrimonio'),
             'licencas'     => $this->licencas->pluck('software'),
+            'chips'        => $this->chips->pluck('numero'),
         ];
     }
 }

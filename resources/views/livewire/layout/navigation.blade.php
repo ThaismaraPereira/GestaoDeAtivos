@@ -69,6 +69,18 @@ new class extends Component
                         </x-nav-link>
                     @endcan
 
+                    @can('responder', App\Models\PesquisaSatisfacao::class)
+                        <x-nav-link :href="route('pesquisa-satisfacao.index')" :active="request()->routeIs('pesquisa-satisfacao.index')" wire:navigate>
+                            {{ __('Satisfação') }}
+                        </x-nav-link>
+                    @endcan
+
+                    @can('viewRespostas', App\Models\PesquisaSatisfacao::class)
+                        <x-nav-link :href="route('pesquisa-satisfacao.resultados')" :active="request()->routeIs('pesquisa-satisfacao.resultados')" wire:navigate>
+                            {{ __('Resultados') }}
+                        </x-nav-link>
+                    @endcan
+
                     @can('viewAny', App\Models\TipoEquipamento::class)
                         <x-nav-link :href="route('tipos-equipamento.index')" :active="request()->routeIs('tipos-equipamento.*')" wire:navigate>
                             {{ __('Tipos') }}
@@ -173,6 +185,18 @@ new class extends Component
             @can('viewAny', App\Models\Chip::class)
                 <x-responsive-nav-link :href="route('chips.index')" :active="request()->routeIs('chips.*')" wire:navigate>
                     {{ __('Chips') }}
+                </x-responsive-nav-link>
+            @endcan
+
+            @can('responder', App\Models\PesquisaSatisfacao::class)
+                <x-responsive-nav-link :href="route('pesquisa-satisfacao.index')" :active="request()->routeIs('pesquisa-satisfacao.index')" wire:navigate>
+                    {{ __('Satisfação') }}
+                </x-responsive-nav-link>
+            @endcan
+
+            @can('viewRespostas', App\Models\PesquisaSatisfacao::class)
+                <x-responsive-nav-link :href="route('pesquisa-satisfacao.resultados')" :active="request()->routeIs('pesquisa-satisfacao.resultados')" wire:navigate>
+                    {{ __('Resultados da Pesquisa') }}
                 </x-responsive-nav-link>
             @endcan
 

@@ -8,6 +8,7 @@ use App\Models\Desligamento;
 use App\Models\Equipamento;
 use App\Models\EquipamentoManutencao;
 use App\Models\Licenca;
+use App\Models\PesquisaSatisfacao;
 use App\Models\TipoEquipamento;
 use App\Models\User;
 use App\Models\Vaga;
@@ -57,9 +58,12 @@ class DemoDataSeeder extends Seeder
         $this->criarDesligamento($usuarios);
         $this->criarDesligamentoConcluido($usuarios);
 
+        Auth::login($usuarios['admin']);
+        $this->criarPesquisasSatisfacao($usuarios);
+
         Auth::logout();
 
-        $this->command?->info('DemoDataSeeder concluído: usuários, equipamentos, licenças, chips, vaga e desligamento de exemplo criados.');
+        $this->command?->info('DemoDataSeeder concluído: usuários, equipamentos, licenças, chips, vaga, desligamento e pesquisas de satisfação de exemplo criados.');
     }
 
     /**
@@ -364,6 +368,11 @@ class DemoDataSeeder extends Seeder
                 'plano' => 'Corporativo 20GB',
                 'valor_mensal' => 79.90,
                 'data_ativacao' => now()->subMonths(10),
+                // Fidelidade de 12 meses: contrato iniciado há 10 meses, vence
+                // em 2 — aparece no alerta de vencimentos (objetivo específico c).
+                'contrato_inicio' => now()->subMonths(10),
+                'fidelidade_ate' => now()->addMonths(2),
+                'multa_cancelamento' => 480.00,
             ],
             [
                 'numero' => '(41) 99822-3344',
@@ -375,6 +384,10 @@ class DemoDataSeeder extends Seeder
                 'plano' => 'Dados 15GB',
                 'valor_mensal' => 59.90,
                 'data_ativacao' => now()->subMonths(8),
+                // Fidelidade vencendo em 20 dias — entra no alerta diário.
+                'contrato_inicio' => now()->subMonths(8),
+                'fidelidade_ate' => now()->addDays(20),
+                'multa_cancelamento' => 320.00,
             ],
             [
                 'numero' => '(41) 99833-4455',
@@ -386,6 +399,10 @@ class DemoDataSeeder extends Seeder
                 'plano' => 'Voz + Dados 10GB',
                 'valor_mensal' => 69.90,
                 'data_ativacao' => now()->subMonths(3),
+                // Sem fidelidade (linha pré-paga avulsa): livre para cancelar.
+                'contrato_inicio' => null,
+                'fidelidade_ate' => null,
+                'multa_cancelamento' => null,
             ],
             [
                 'numero' => '(41) 99999-0000',
@@ -397,6 +414,10 @@ class DemoDataSeeder extends Seeder
                 'plano' => 'Reserva',
                 'valor_mensal' => 39.90,
                 'data_ativacao' => now()->subMonth(),
+                // Fidelidade já vencida: livre para cancelar sem multa.
+                'contrato_inicio' => now()->subYears(2),
+                'fidelidade_ate' => now()->subMonth(),
+                'multa_cancelamento' => 200.00,
                 'observacoes' => 'Chip reserva, suspenso até nova alocação.',
             ],
         ];
@@ -576,5 +597,44 @@ class DemoDataSeeder extends Seeder
 
         Auth::login($usuarios['admin']);
         DesligamentoFlowService::executar($desligamento, $usuarios['admin']);
+    }
+
+    /**
+     * Respostas de exemplo da pesquisa de satisfação (objetivo específico c),
+     * com datas espalhadas nos últimos 30 dias para o painel de resultados
+     * não nascer vazio. Como o DemoDataSeeder usa Auth::login para atribuir
+     * autoria na auditoria, as respostas são criadas com o Admin TI logado.
+     *
+     * @param array<string, User> $usuarios
+     */
+    private function criarPesquisasSatisfacao(array $usuarios): void
+    {
+        if (PesquisaSatisfacao::exists()) {
+            return;
+        }
+
+        // [usuário, navegação, eficiência, satisfação geral, acessibilidade, comentário, dias atrás]
+        $respostas = [
+            [$usuarios['admin'], 5, 5, 5, 4, 'Painel de ativos bem completo, facilita a conferência do inventário.', 25],
+            [$usuarios['admin_backup'], 4, 4, 4, 4, 'O alerta de garantias vencendo economiza bastante tempo.', 20],
+            [$usuarios['gestor'], 4, 3, 4, 3, 'Gostaria de exportar o quadro de vagas em planilha.', 15],
+            [$usuarios['rh_principal'], 3, 4, 4, 3, 'O fluxo de candidaturas funciona bem; a triagem poderia ter mais filtros.', 10],
+            [$usuarios['colaborador'], 5, 4, 5, 5, 'Consegui navegar só com o teclado sem dificuldade.', 5],
+        ];
+
+        foreach ($respostas as [$usuario, $navegacao, $eficiencia, $geral, $acessibilidade, $comentario, $diasAtras]) {
+            $pesquisa = AuditLogService::criar(PesquisaSatisfacao::class, [
+                'usuario_id' => $usuario->id,
+                'facilidade_navegacao' => $navegacao,
+                'eficiencia' => $eficiencia,
+                'satisfacao_geral' => $geral,
+                'acessibilidade' => $acessibilidade,
+                'comentario' => $comentario,
+            ]);
+
+            // created_at não é fillable (resposta imutável) — força a data
+            // simulada para a distribuição no tempo ficar realista.
+            $pesquisa->forceFill(['created_at' => now()->subDays($diasAtras)])->saveQuietly();
+        }
     }
 }
