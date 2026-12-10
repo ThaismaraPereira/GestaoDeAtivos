@@ -29,7 +29,7 @@
             <div>
                 <label class="mb-1.5 block text-sm font-medium text-slate-700">Status *</label>
                 <select wire:model="status"
-                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+                    class="w-full rounded-lg border border-slate-300 pl-3 pr-10 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
                     <option value="ativo">Ativo</option>
                     <option value="inativo">Inativo</option>
                     <option value="suspenso">Suspenso</option>
@@ -39,7 +39,7 @@
             <div>
                 <label class="mb-1.5 block text-sm font-medium text-slate-700">Equipamento vinculado</label>
                 <select wire:model="equipamento_id"
-                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+                    class="w-full rounded-lg border border-slate-300 pl-3 pr-10 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
                     <option value="">— Nenhum —</option>
                     @foreach ($equipamentos as $equipamento)
                         <option value="{{ $equipamento->id }}">{{ $equipamento->patrimonio }}</option>
@@ -50,7 +50,7 @@
             <div>
                 <label class="mb-1.5 block text-sm font-medium text-slate-700">Usuário responsável</label>
                 <select wire:model="usuario_id"
-                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+                    class="w-full rounded-lg border border-slate-300 pl-3 pr-10 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
                     <option value="">— Nenhum —</option>
                     @foreach ($usuarios as $usuario)
                         <option value="{{ $usuario->id }}">{{ $usuario->name }}</option>

@@ -24,7 +24,7 @@
             <div>
                 <label class="mb-1.5 block text-sm font-medium text-slate-700">Tipo de Contrato *</label>
                 <select wire:model="tipo_contrato"
-                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+                    class="w-full rounded-lg border border-slate-300 pl-3 pr-10 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
                     <option value="clt">CLT</option>
                     <option value="pj">PJ</option>
                     <option value="estagio">Estágio</option>
@@ -35,7 +35,7 @@
             <div>
                 <label class="mb-1.5 block text-sm font-medium text-slate-700">Modalidade *</label>
                 <select wire:model="modalidade"
-                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+                    class="w-full rounded-lg border border-slate-300 pl-3 pr-10 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
                     <option value="presencial">Presencial</option>
                     <option value="remoto">Remoto</option>
                     <option value="hibrido">Híbrido</option>

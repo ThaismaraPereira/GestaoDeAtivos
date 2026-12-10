@@ -42,7 +42,7 @@
             <div class="flex items-center gap-2">
                 <label for="dashboard-filtro-tipo" class="text-xs font-medium text-slate-500">Filtrar por tipo</label>
                 <select wire:model.live="filtroTipo" id="dashboard-filtro-tipo"
-                        class="rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+                        class="rounded-lg border border-slate-300 pl-3 pr-10 py-2 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
                     <option value="">Todos os tipos</option>
                     @foreach ($tiposEquipamento as $tipo)
                         <option value="{{ $tipo->id }}">{{ $tipo->nome }}</option>

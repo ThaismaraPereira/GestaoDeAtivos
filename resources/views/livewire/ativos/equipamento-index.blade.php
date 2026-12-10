@@ -22,7 +22,7 @@
                class="w-72 rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
 
         <select wire:model.live="filterStatus"
-                class="rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+                class="rounded-lg border border-slate-300 pl-3 pr-10 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
             <option value="">Todos os status</option>
             <option value="disponivel">Disponível</option>
             <option value="em_uso">Em uso</option>
@@ -31,7 +31,7 @@
         </select>
 
         <select wire:model.live="filterTipo"
-                class="rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+                class="rounded-lg border border-slate-300 pl-3 pr-10 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
             <option value="">Todos os tipos</option>
             @foreach ($tipos as $tipo)
                 <option value="{{ $tipo->id }}">{{ $tipo->nome }}</option>

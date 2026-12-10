@@ -22,7 +22,7 @@
             <div>
                 <label class="mb-1.5 block text-sm font-medium text-slate-700">Tipo *</label>
                 <select wire:model="tipo"
-                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+                    class="w-full rounded-lg border border-slate-300 pl-3 pr-10 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
                     <option value="perpetua">Perpétua</option>
                     <option value="assinatura">Assinatura</option>
                     <option value="por_usuario">Por usuário</option>

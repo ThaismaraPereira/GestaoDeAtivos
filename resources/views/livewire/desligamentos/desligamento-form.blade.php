@@ -58,7 +58,7 @@
             <div>
                 <label class="mb-1.5 block text-sm font-medium text-slate-700">Colaborador *</label>
                 <select wire:model="colaborador_id"
-                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 @error('colaborador_id') border-red-400 @enderror">
+                    class="w-full rounded-lg border border-slate-300 pl-3 pr-10 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 @error('colaborador_id') border-red-400 @enderror">
                     <option value="">— Selecione —</option>
                     @foreach ($usuarios as $usuario)
                         <option value="{{ $usuario->id }}">{{ $usuario->name }}</option>
@@ -70,7 +70,7 @@
             <div>
                 <label class="mb-1.5 block text-sm font-medium text-slate-700">Motivo *</label>
                 <select wire:model="motivo"
-                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+                    class="w-full rounded-lg border border-slate-300 pl-3 pr-10 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
                     <option value="demissao">Demissão</option>
                     <option value="pedido_demissao">Pedido de demissão</option>
                     <option value="fim_contrato">Fim de contrato</option>

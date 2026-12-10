@@ -20,7 +20,7 @@
             <div>
                 <label class="mb-1.5 block text-sm font-medium text-slate-700">Tipo *</label>
                 <select wire:model="tipo_id"
-                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 @error('tipo_id') border-red-400 @enderror">
+                    class="w-full rounded-lg border border-slate-300 pl-3 pr-10 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 @error('tipo_id') border-red-400 @enderror">
                     <option value="">— Selecione —</option>
                     @foreach ($tipos as $tipo)
                         <option value="{{ $tipo->id }}">{{ $tipo->nome }}</option>
@@ -56,7 +56,7 @@
             <div>
                 <label class="mb-1.5 block text-sm font-medium text-slate-700">Status *</label>
                 <select wire:model="status"
-                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+                    class="w-full rounded-lg border border-slate-300 pl-3 pr-10 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
                     <option value="disponivel">Disponível</option>
                     <option value="em_uso">Em uso</option>
                     <option value="manutencao">Manutenção</option>
@@ -68,7 +68,7 @@
             <div>
                 <label class="mb-1.5 block text-sm font-medium text-slate-700">Usuário responsável</label>
                 <select wire:model="usuario_id"
-                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+                    class="w-full rounded-lg border border-slate-300 pl-3 pr-10 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
                     <option value="">— Nenhum —</option>
                     @foreach ($usuarios as $usuario)
                         <option value="{{ $usuario->id }}">{{ $usuario->name }}</option>
@@ -137,7 +137,7 @@
                     <form wire:submit="registrarManutencao" class="mt-4 grid grid-cols-1 gap-3 rounded-lg border border-slate-200 p-4 sm:grid-cols-2">
                         <div>
                             <label class="mb-1.5 block text-xs font-medium text-slate-700">Tipo *</label>
-                            <select wire:model.live="manutencaoTipo" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+                            <select wire:model.live="manutencaoTipo" class="w-full rounded-lg border border-slate-300 pl-3 pr-10 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
                                 <option value="manutencao_preventiva">Manutenção preventiva</option>
                                 <option value="manutencao_corretiva">Manutenção corretiva</option>
                                 <option value="avaliacao_dano">Avaliação de dano</option>
@@ -152,7 +152,7 @@
                         @if ($manutencaoTipo === 'avaliacao_dano')
                             <div>
                                 <label class="mb-1.5 block text-xs font-medium text-slate-700">Gravidade do dano</label>
-                                <select wire:model="manutencaoGravidade" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+                                <select wire:model="manutencaoGravidade" class="w-full rounded-lg border border-slate-300 pl-3 pr-10 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
                                     <option value="">— Selecione —</option>
                                     <option value="leve">Leve</option>
                                     <option value="moderado">Moderado</option>
