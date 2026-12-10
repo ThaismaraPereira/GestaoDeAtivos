@@ -121,14 +121,14 @@ class DashboardStats extends Component
         return [
             'titulo' => 'Ativos de TI',
             'cards' => [
-                $this->card('Notificações pendentes', $user->unreadNotifications->count(), 'bell'),
-                $this->card('Equipamentos cadastrados', Equipamento::count(), 'monitor', 'slate'),
-                $this->card('Equipamentos em uso', Equipamento::where('status', 'em_uso')->count(), 'monitor', 'indigo'),
-                $this->card('Em manutenção', Equipamento::where('status', 'manutencao')->count(), 'alert-triangle', 'amber'),
-                $this->card('Aguardando avaliação', Equipamento::where('status', 'aguardando_avaliacao')->count(), 'clock', 'amber'),
-                $this->card('Garantias vencendo (30 dias)', $garantiasVencendo, 'alert-triangle'),
-                $this->card('Licenças vencendo (30 dias)', $licencasVencendo, 'alert-triangle'),
-                $this->card('Chips ativos', Chip::where('status', 'ativo')->count(), 'device-mobile', 'green'),
+                $this->card('Equipamentos cadastrados', Equipamento::count(), 'monitor', 'slate', route('equipamentos.index')),
+                $this->card('Em uso', Equipamento::where('status', 'em_uso')->count(), 'monitor', 'indigo', route('equipamentos.index', ['filterStatus' => 'em_uso'])),
+                $this->card('Em manutenção', Equipamento::where('status', 'manutencao')->count(), 'alert-triangle', 'amber', route('equipamentos.index', ['filterStatus' => 'manutencao'])),
+                $this->card('Aguardando avaliação', Equipamento::where('status', 'aguardando_avaliacao')->count(), 'clock', 'amber', route('equipamentos.index', ['filterStatus' => 'aguardando_avaliacao'])),
+                $this->card('Garantias vencendo (30 dias)', $garantiasVencendo, 'alert-triangle', 'amber'),
+                $this->card('Licenças vencendo (30 dias)', $licencasVencendo, 'alert-triangle', 'amber', route('licencas.index')),
+                $this->card('Chips ativos', Chip::where('status', 'ativo')->count(), 'device-mobile', 'green', route('chips.index')),
+                $this->card('Notificações', $user->unreadNotifications->count(), 'bell'),
             ],
         ];
     }
@@ -164,9 +164,9 @@ class DashboardStats extends Component
     }
 
     /**
-     * @return array{label: string, valor: int, icone: string, tom: string}
+     * @return array{label: string, valor: int, icone: string, tom: string, url: string|null}
      */
-    private function card(string $label, int $valor, string $icone, ?string $tom = null): array
+    private function card(string $label, int $valor, string $icone, ?string $tom = null, ?string $url = null): array
     {
         return [
             'label' => $label,
@@ -174,6 +174,7 @@ class DashboardStats extends Component
             'icone' => $icone,
             // Sem tom explícito: vermelho se houver algo pedindo atenção, neutro caso contrário.
             'tom' => $tom ?? ($valor > 0 ? 'red' : 'slate'),
+            'url' => $url,
         ];
     }
 

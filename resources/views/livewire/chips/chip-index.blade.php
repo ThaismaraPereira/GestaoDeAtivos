@@ -1,53 +1,60 @@
 <div>
-    @if (session('sucesso'))
-        <div role="status" aria-live="polite" class="mb-4 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-800">{{ session('sucesso') }}</div>
-    @endif
-
-    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <h1 class="text-2xl font-bold text-slate-900">Chips</h1>
+<x-page-header title="Chips" description="Gerencie os chips e linhas móveis.">
+    <x-slot name="action">
         @can('create', App\Models\Chip::class)
             <a href="{{ route('chips.create') }}" wire:navigate
                class="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2">
                 + Novo Chip
             </a>
         @endcan
-    </div>
+    </x-slot>
+</x-page-header>
 
-    <div class="mb-4 flex flex-wrap items-end gap-3">
-        <div class="min-w-0 flex-1 sm:max-w-xs">
-            <label for="chip-busca" class="mb-1.5 block text-sm font-medium text-slate-700">Buscar</label>
-            <div class="relative">
-                <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400" aria-hidden="true">
-                    <x-icon name="search" class="h-4 w-4" />
-                </span>
-                <input wire:model.live.debounce.300ms="search" id="chip-busca" type="text"
-                       placeholder="Buscar por número ou operadora…"
-                       class="w-full rounded-lg border border-slate-300 pl-9 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
-            </div>
-        </div>
+@if (session('sucesso'))
+    <div role="status" aria-live="polite" class="mb-4 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-800">{{ session('sucesso') }}</div>
+@endif
+@if (session('erro'))
+    <div role="alert" class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800">{{ session('erro') }}</div>
+@endif
 
-        <div>
-            <label for="chip-status" class="mb-1.5 block text-sm font-medium text-slate-700">Status</label>
-            <select wire:model.live="filterStatus" id="chip-status"
-                    class="rounded-lg border border-slate-300 pl-3 pr-10 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
-                <option value="">Todos os status</option>
-                <option value="ativo">Ativo</option>
-                <option value="inativo">Inativo</option>
-                <option value="suspenso">Suspenso</option>
-            </select>
-        </div>
-
-        <div>
-            <label for="chip-situacao" class="mb-1.5 block text-sm font-medium text-slate-700">Situação do contrato</label>
-            <select wire:model.live="filterSituacao" id="chip-situacao"
-                    class="rounded-lg border border-slate-300 pl-3 pr-10 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
-                <option value="">Todas as situações</option>
-                <option value="com_fidelidade">Com fidelidade</option>
-                <option value="livre_para_cancelar">Livre para cancelar</option>
-            </select>
+{{-- Filtros --}}
+<div class="mb-4 flex flex-wrap items-end gap-3">
+    <div class="min-w-0 flex-1 sm:max-w-xs">
+        <label for="chip-busca" class="mb-1.5 block text-sm font-medium text-slate-700">Buscar</label>
+        <div class="relative">
+            <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400" aria-hidden="true">
+                <x-icon name="search" class="h-4 w-4" />
+            </span>
+            <input wire:model.live.debounce.300ms="search" id="chip-busca" type="text"
+                   placeholder="Buscar por número ou operadora…"
+                   class="w-full rounded-lg border border-slate-300 pl-9 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
         </div>
     </div>
 
+    <div>
+        <label for="chip-status" class="mb-1.5 block text-sm font-medium text-slate-700">Status</label>
+        <select wire:model.live="filterStatus" id="chip-status"
+                class="rounded-lg border border-slate-300 pl-3 pr-10 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+            <option value="">Todos os status</option>
+            <option value="ativo">Ativo</option>
+            <option value="inativo">Inativo</option>
+            <option value="suspenso">Suspenso</option>
+        </select>
+    </div>
+
+    <div>
+        <label for="chip-situacao" class="mb-1.5 block text-sm font-medium text-slate-700">Situação do contrato</label>
+        <select wire:model.live="filterSituacao" id="chip-situacao"
+                class="rounded-lg border border-slate-300 pl-3 pr-10 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+            <option value="">Todas as situações</option>
+            <option value="com_fidelidade">Com fidelidade</option>
+            <option value="livre_para_cancelar">Livre para cancelar</option>
+        </select>
+    </div>
+</div>
+
+{{-- Contagem --}}
+<p class="mb-3 text-sm text-slate-500">{{ $chips->total() }} chip(s) encontrado(s)</p>
     <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
         <table class="min-w-full divide-y divide-slate-200 text-sm">
             <thead class="bg-slate-50">
@@ -128,4 +135,5 @@
     <div class="mt-4">
         {{ $chips->links() }}
     </div>
+
 </div>

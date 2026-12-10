@@ -3,7 +3,7 @@
         <section>
             <h2 class="mb-4 text-sm font-semibold uppercase tracking-wider text-slate-500">{{ $secao['titulo'] }}</h2>
 
-            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach ($secao['cards'] as $card)
                     @php
                         $tom = $card['tom'] ?? 'slate';
@@ -21,16 +21,29 @@
                             'indigo'=> 'text-indigo-600',
                             'green' => 'text-green-600',
                         ];
+                        $url = $card['url'] ?? null;
                     @endphp
-                    <div class="flex items-start gap-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition hover:shadow-md">
-                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg {{ $badgeMap[$tom] }}" aria-hidden="true">
-                            <x-icon :name="$card['icone']" class="h-5 w-5" />
-                        </span>
-                        <div class="min-w-0">
-                            <p class="text-sm font-medium text-slate-500">{{ $card['label'] }}</p>
-                            <p class="mt-1.5 text-3xl font-bold {{ $valorMap[$tom] }} tabular-nums">{{ $card['valor'] }}</p>
+                    @if ($url)
+                        <a href="{{ $url }}" wire:navigate class="group flex items-start gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md hover:border-indigo-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
+                            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg {{ $badgeMap[$tom] }}" aria-hidden="true">
+                                <x-icon :name="$card['icone']" class="h-5 w-5" />
+                            </span>
+                            <div class="min-w-0">
+                                <p class="text-sm font-medium text-slate-500 group-hover:text-slate-600">{{ $card['label'] }}</p>
+                                <p class="mt-1.5 text-3xl font-bold {{ $valorMap[$tom] }} tabular-nums">{{ $card['valor'] }}</p>
+                            </div>
+                        </a>
+                    @else
+                        <div class="flex items-start gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+                            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg {{ $badgeMap[$tom] }}" aria-hidden="true">
+                                <x-icon :name="$card['icone']" class="h-5 w-5" />
+                            </span>
+                            <div class="min-w-0">
+                                <p class="text-sm font-medium text-slate-500">{{ $card['label'] }}</p>
+                                <p class="mt-1.5 text-3xl font-bold {{ $valorMap[$tom] }} tabular-nums">{{ $card['valor'] }}</p>
+                            </div>
                         </div>
-                    </div>
+                    @endif
                 @endforeach
             </div>
         </section>

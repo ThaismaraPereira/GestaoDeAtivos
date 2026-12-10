@@ -1,3 +1,4 @@
+<div>
 <x-page-header title="Tipos de Equipamento" description="Gerencie os tipos de equipamento cadastrados no sistema." />
 
 @if (session('sucesso'))
@@ -46,7 +47,7 @@
                         <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Nome</th>
                         <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Descrição</th>
                         <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Status</th>
-                        <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Ações</th>
+                        <th scope="col" class="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wider text-slate-500">Ações</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
@@ -60,7 +61,7 @@
                                 </span>
                             </td>
                             <td class="px-4 py-3">
-                                <div class="flex gap-2">
+                                <div class="flex items-center justify-center gap-1">
                                     <button wire:click="editar({{ $tipo->id }})" class="font-medium text-indigo-600 hover:text-indigo-800">Editar</button>
                                     <button wire:click="deletar({{ $tipo->id }})"
                                             wire:confirm="Confirma a remoção do tipo {{ $tipo->nome }}?"
@@ -77,4 +78,5 @@
             </table>
         </div>
     </x-card>
+</div>
 </div>

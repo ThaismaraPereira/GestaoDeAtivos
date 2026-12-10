@@ -135,14 +135,14 @@ Mobile: gaveta (drawer) acessível via botão hamburger.
     </div>
 
     {{-- Navegação --}}
-    <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-6" aria-label="Navegação principal">
+    <nav class="flex-1 overflow-y-auto px-3 py-2.5 space-y-3" aria-label="Navegação principal">
         @foreach ($navSections as $section)
             @php
                 $visibleItems = collect($section['items'])->filter(fn($item) => $item['can']);
             @endphp
             @if ($visibleItems->isNotEmpty())
                 <div>
-                    <p class="px-3 mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">{{ $section['label'] }}</p>
+                    <p class="px-3 mb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">{{ $section['label'] }}</p>
                     <ul class="space-y-0.5">
                         @foreach ($visibleItems as $item)
                             @php
@@ -153,7 +153,7 @@ Mobile: gaveta (drawer) acessível via botão hamburger.
                             @endphp
                             <li>
                                 <a href="{{ $item['href'] }}" wire:navigate
-                                   class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition {{ $itemClasses }}"
+                                   class="flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-sm transition {{ $itemClasses }}"
                                    @if ($isActive) aria-current="page" @endif>
                                     <x-icon :name="$item['icon']" class="h-4 w-4 shrink-0 {{ $isActive ? 'text-indigo-600' : 'text-slate-400' }}" />
                                     {{ $item['label'] }}
@@ -168,11 +168,11 @@ Mobile: gaveta (drawer) acessível via botão hamburger.
         {{-- Pesquisa de satisfação (link separado, disponível para todos que podem responder) --}}
         @if ($podeSatisfacao)
             <div>
-                <p class="px-3 mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">Pesquisa de satisfação</p>
+                <p class="px-3 mb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Pesquisa de satisfação</p>
                 <ul class="space-y-0.5">
                     <li>
                         <a href="{{ $satisfacaoHref }}" wire:navigate
-                           class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition {{ $satisfacaoActive ? 'bg-indigo-50 text-indigo-700 font-semibold' : 'text-slate-600 font-medium hover:bg-slate-50 hover:text-slate-900' }}"
+                           class="flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-sm transition {{ $satisfacaoActive ? 'bg-indigo-50 text-indigo-700 font-semibold' : 'text-slate-600 font-medium hover:bg-slate-50 hover:text-slate-900' }}"
                            @if ($satisfacaoActive) aria-current="page" @endif>
                             <x-icon name="star" class="h-4 w-4 shrink-0 {{ $satisfacaoActive ? 'text-indigo-600' : 'text-slate-400' }}" />
                             Pesquisa de satisfação
@@ -184,33 +184,35 @@ Mobile: gaveta (drawer) acessível via botão hamburger.
     </nav>
 
     {{-- Usuário no rodapé da sidebar --}}
-    <div class="shrink-0 border-t border-slate-200 p-3">
-        <div class="flex items-center gap-3 rounded-lg px-3 py-2">
-            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xs font-semibold text-indigo-700" aria-hidden="true">
+    <div class="shrink-0 border-t border-slate-200 p-2.5">
+        <div class="flex items-center gap-2 rounded-lg px-3 py-1.5">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-[10px] font-semibold text-indigo-700" aria-hidden="true">
                 {{ $iniciais }}
             </span>
             <div class="min-w-0 flex-1">
-                <p class="truncate text-sm font-medium text-slate-700">{{ $user->name }}</p>
-                <p class="truncate text-xs text-slate-500">{{ $user->email }}</p>
+                <p class="truncate text-xs font-medium text-slate-700">{{ $user->name }}</p>
+                <p class="truncate text-[11px] text-slate-500">{{ $user->email }}</p>
             </div>
         </div>
-        <div class="mt-1 space-y-0.5">
+        <div class="mt-1 flex items-center gap-0.5">
             <a href="{{ route('profile') }}" wire:navigate
-               class="flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-slate-900">
-                <x-icon name="pencil" class="h-4 w-4 text-slate-400" />
-                Perfil
+               class="flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs text-slate-500 transition hover:bg-slate-50 hover:text-slate-700"
+               title="Perfil">
+                <x-icon name="pencil" class="h-3.5 w-3.5 text-slate-400" />
+                <span class="sr-only">Perfil</span>
             </a>
             @can('viewAny', App\Models\VagaStatusSeletivo::class)
             <a href="{{ route('vagas.status-seletivo') }}" wire:navigate
-               class="flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-slate-900">
-                <x-icon name="clipboard-list" class="h-4 w-4 text-slate-400" />
-                Etapas Seletivas
+               class="flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs text-slate-500 transition hover:bg-slate-50 hover:text-slate-700"
+               title="Etapas Seletivas">
+                <x-icon name="clipboard-list" class="h-3.5 w-3.5 text-slate-400" />
+                <span class="sr-only">Etapas Seletivas</span>
             </a>
             @endcan
-            <button type="button" wire:click="logout" class="flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-slate-900">
-                    <x-icon name="log-out" class="h-4 w-4 text-slate-400" />
-                    Sair
-                </button>
+            <button type="button" wire:click="logout" class="flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs text-slate-500 transition hover:bg-slate-50 hover:text-slate-700" title="Sair">
+                <x-icon name="log-out" class="h-3.5 w-3.5 text-slate-400" />
+                <span class="sr-only">Sair</span>
+            </button>
         </div>
     </div>
 </aside>
@@ -295,19 +297,19 @@ Mobile: gaveta (drawer) acessível via botão hamburger.
             </div>
 
             {{-- Links mobile --}}
-            <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-6" aria-label="Navegação mobile">
+            <nav class="flex-1 overflow-y-auto px-3 py-3 space-y-3" aria-label="Navegação mobile">
                 @foreach ($navSections as $section)
                     @php
                         $visibleItems = collect($section['items'])->filter(fn($item) => $item['can']);
                     @endphp
                     @if ($visibleItems->isNotEmpty())
                         <div>
-                            <p class="px-3 mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">{{ $section['label'] }}</p>
+                            <p class="px-3 mb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">{{ $section['label'] }}</p>
                             <ul class="space-y-0.5">
                                 @foreach ($visibleItems as $item)
                                     <li>
                                         <a href="{{ $item['href'] }}" wire:navigate
-                                           class="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium transition {{ $item['active'] ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}">
+                                           class="flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-sm font-medium transition {{ $item['active'] ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}">
                                             <x-icon :name="$item['icon']" class="h-4 w-4 shrink-0 {{ $item['active'] ? 'text-indigo-600' : 'text-slate-400' }}" />
                                             {{ $item['label'] }}
                                         </a>
@@ -320,11 +322,11 @@ Mobile: gaveta (drawer) acessível via botão hamburger.
 
                 @if ($podeSatisfacao)
                     <div>
-                        <p class="px-3 mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">Pesquisa de satisfação</p>
+                        <p class="px-3 mb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Pesquisa de satisfação</p>
                         <ul class="space-y-0.5">
                             <li>
                                 <a href="{{ $satisfacaoHref }}" wire:navigate
-                                   class="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium transition {{ $satisfacaoActive ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}">
+                                   class="flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-sm font-medium transition {{ $satisfacaoActive ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}">
                                     <x-icon name="star" class="h-4 w-4 shrink-0 {{ $satisfacaoActive ? 'text-indigo-600' : 'text-slate-400' }}" />
                                     Pesquisa de satisfação
                                 </a>
@@ -335,33 +337,33 @@ Mobile: gaveta (drawer) acessível via botão hamburger.
             </nav>
 
             {{-- Rodapé mobile --}}
-            <div class="shrink-0 border-t border-slate-200 p-4">
-                <div class="flex items-center gap-3 mb-3">
-                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xs font-semibold text-indigo-700" aria-hidden="true">
+            <div class="shrink-0 border-t border-slate-200 p-3">
+                <div class="flex items-center gap-2.5 mb-2">
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xs font-semibold text-indigo-700" aria-hidden="true">
                         {{ $iniciais }}
                     </span>
                     <div class="min-w-0">
-                        <p class="truncate text-sm font-medium text-slate-700">{{ $user->name }}</p>
-                        <p class="truncate text-xs text-slate-500">{{ $user->email }}</p>
+                        <p class="truncate text-xs font-medium text-slate-700">{{ $user->name }}</p>
+                        <p class="truncate text-[11px] text-slate-500">{{ $user->email }}</p>
                     </div>
                 </div>
-                <div class="space-y-1">
+                <div class="flex items-center gap-1">
                     <a href="{{ route('profile') }}" wire:navigate
-                       class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-slate-900">
-                        <x-icon name="pencil" class="h-4 w-4 text-slate-400" />
-                        Perfil
+                       class="flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-slate-500 transition hover:bg-slate-50 hover:text-slate-700">
+                        <x-icon name="pencil" class="h-3.5 w-3.5 text-slate-400" />
+                        <span class="sr-only">Perfil</span>
                     </a>
                     @can('viewAny', App\Models\VagaStatusSeletivo::class)
                     <a href="{{ route('vagas.status-seletivo') }}" wire:navigate
-                       class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-slate-900">
-                        <x-icon name="clipboard-list" class="h-4 w-4 text-slate-400" />
-                        Etapas Seletivas
+                       class="flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-slate-500 transition hover:bg-slate-50 hover:text-slate-700">
+                        <x-icon name="clipboard-list" class="h-3.5 w-3.5 text-slate-400" />
+                        <span class="sr-only">Etapas Seletivas</span>
                     </a>
                     @endcan
-                    <button type="button" wire:click="logout" class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-600 transition hover:bg-slate-50 hover:text-slate-900">
-                            <x-icon name="log-out" class="h-4 w-4 text-slate-400" />
-                            Sair
-                        </button>
+                    <button type="button" wire:click="logout" class="flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-slate-500 transition hover:bg-slate-50 hover:text-slate-700">
+                        <x-icon name="log-out" class="h-3.5 w-3.5 text-slate-400" />
+                        <span class="sr-only">Sair</span>
+                    </button>
                 </div>
             </div>
         </div>

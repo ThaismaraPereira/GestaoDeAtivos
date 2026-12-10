@@ -11,7 +11,7 @@
             {{-- Patrimônio --}}
             <div>
                 <label for="equipamento-patrimonio" class="mb-1.5 block text-sm font-medium text-slate-700">Patrimônio *</label>
-                <input id="equipamento-patrimonio" wire:model="patrimonio" type="text"
+                <input id="equipamento-patrimonio" wire:model="patrimonio" type="text" autocomplete="off" spellcheck="false"
                     class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 @error('patrimonio') border-red-400 @enderror" />
                 @error('patrimonio') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
             </div>
@@ -48,7 +48,7 @@
             {{-- Nº Série --}}
             <div>
                 <label for="equipamento-serie" class="mb-1.5 block text-sm font-medium text-slate-700">Número de Série</label>
-                <input id="equipamento-serie" wire:model="numero_serie" type="text"
+                <input id="equipamento-serie" wire:model="numero_serie" type="text" autocomplete="off" spellcheck="false"
                     class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
             </div>
 
@@ -88,7 +88,7 @@
             {{-- Valor --}}
             <div>
                 <label for="equipamento-valor" class="mb-1.5 block text-sm font-medium text-slate-700">Valor de Aquisição (R$)</label>
-                <input id="equipamento-valor" wire:model="valor_aquisicao" type="number" step="0.01" min="0"
+                <input id="equipamento-valor" wire:model="valor_aquisicao" type="number" step="0.01" min="0" inputmode="decimal"
                     class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
             </div>
 
@@ -112,7 +112,8 @@
             <a href="{{ route('equipamentos.index') }}" wire:navigate
                 class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50">Cancelar</a>
             <button type="submit"
-                class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700">
+                class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+                wire:loading.class="opacity-75 cursor-wait">
                 {{ $this->equipamento?->exists ? 'Atualizar' : 'Cadastrar' }}
             </button>
         </div>

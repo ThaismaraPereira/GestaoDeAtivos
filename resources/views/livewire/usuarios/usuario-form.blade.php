@@ -7,14 +7,14 @@
     <form wire:submit="salvar" class="space-y-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <div>
             <label for="usuario-nome" class="mb-1.5 block text-sm font-medium text-slate-700">Nome *</label>
-            <input wire:model="name" id="usuario-nome" type="text"
+            <input wire:model="name" id="usuario-nome" type="text" autocomplete="off" spellcheck="false"
                 class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 @error('name') border-red-400 @enderror" />
             @error('name') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
         </div>
 
         <div>
             <label for="usuario-email" class="mb-1.5 block text-sm font-medium text-slate-700">E-mail *</label>
-            <input wire:model="email" id="usuario-email" type="email"
+            <input wire:model="email" id="usuario-email" type="email" autocomplete="off" spellcheck="false"
                 class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 @error('email') border-red-400 @enderror" />
             @error('email') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
         </div>
@@ -57,7 +57,7 @@
         <div class="flex justify-end gap-3">
             <a href="{{ route('usuarios.index') }}" wire:navigate
                class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50">Cancelar</a>
-            <button type="submit" class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2">
+            <button type="submit" class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2" wire:loading.class="opacity-75 cursor-wait">
                 {{ $this->usuario?->exists ? 'Atualizar' : 'Cadastrar' }}
             </button>
         </div>

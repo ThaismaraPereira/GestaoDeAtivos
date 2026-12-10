@@ -1,59 +1,62 @@
 <div>
-    @if (session('sucesso'))
-        <div role="status" aria-live="polite" class="mb-4 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-800">{{ session('sucesso') }}</div>
-    @endif
-    @if (session('erro'))
-        <div role="alert" class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800">{{ session('erro') }}</div>
-    @endif
-
-    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <h1 class="text-2xl font-bold text-slate-900">Vagas</h1>
+<x-page-header title="Vagas" description="Gerencie as vagas e o fluxo de recrutamento.">
+    <x-slot name="action">
         @can('create', App\Models\Vaga::class)
             <a href="{{ route('vagas.create') }}" wire:navigate
                class="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2">
                 + Nova Vaga
             </a>
         @endcan
-    </div>
+    </x-slot>
+</x-page-header>
 
-    <div class="mb-4 flex flex-wrap items-end gap-3">
-        <div class="min-w-0 flex-1 sm:max-w-xs">
-            <label for="vaga-busca" class="mb-1.5 block text-sm font-medium text-slate-700">Buscar</label>
-            <div class="relative">
-                <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400" aria-hidden="true">
-                    <x-icon name="search" class="h-4 w-4" />
-                </span>
-                <input wire:model.live.debounce.300ms="search" id="vaga-busca" type="text"
-                       placeholder="Buscar por título…"
-                       class="w-full rounded-lg border border-slate-300 pl-9 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
-            </div>
-        </div>
+@if (session('sucesso'))
+    <div role="status" aria-live="polite" class="mb-4 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-800">{{ session('sucesso') }}</div>
+@endif
+@if (session('erro'))
+    <div role="alert" class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800">{{ session('erro') }}</div>
+@endif
 
-        <div>
-            <label for="vaga-status" class="mb-1.5 block text-sm font-medium text-slate-700">Status</label>
-            <select wire:model.live="filterStatus" id="vaga-status"
-                    class="rounded-lg border border-slate-300 pl-3 pr-10 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
-                <option value="">Todos os status</option>
-                <option value="rascunho">Rascunho</option>
-                <option value="aguardando_aprovacao">Aguardando aprovação</option>
-                <option value="aprovada_com_adendo">Aprovada com adendo</option>
-                <option value="reprovada">Reprovada</option>
-                <option value="encerrada_autoridade">Encerrada pela Autoridade</option>
-                <option value="aguardando_ti">Aguardando TI</option>
-                <option value="aguardando_custo">Aguardando aprovação de custo</option>
-                <option value="aguardando_recursos">Aguardando recursos</option>
-                <option value="em_divulgacao">Em divulgação</option>
-                <option value="em_selecao">Em seleção</option>
-                <option value="aguardando_documentacao">Aguardando documentação</option>
-                <option value="agendando_exame">Agendando exame admissional</option>
-                <option value="aguardando_inicio">Aguardando início</option>
-                <option value="inicio_reagendado">Início reagendado</option>
-                <option value="preenchida">Preenchida</option>
-                <option value="cancelada">Cancelada</option>
-            </select>
+{{-- Filtros --}}
+<div class="mb-4 flex flex-col md:flex-row md:items-end gap-3">
+    <div class="flex-1 min-w-0">
+        <label for="vaga-busca" class="mb-1.5 block text-sm font-medium text-slate-700">Buscar</label>
+        <div class="relative">
+            <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400" aria-hidden="true">
+                <x-icon name="search" class="h-4 w-4" />
+            </span>
+            <input wire:model.live.debounce.300ms="search" id="vaga-busca" type="text"
+                   placeholder="Buscar por título…"
+                   class="w-full rounded-lg border border-slate-300 pl-9 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
         </div>
     </div>
+    <div>
+        <label for="vaga-status" class="mb-1.5 block text-sm font-medium text-slate-700">Status</label>
+        <select wire:model.live="filterStatus" id="vaga-status"
+                class="w-56 rounded-lg border border-slate-300 pl-3 pr-10 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+            <option value="">Todos os status</option>
+            <option value="rascunho">Rascunho</option>
+            <option value="aguardando_aprovacao">Aguardando aprovação</option>
+            <option value="aprovada_com_adendo">Aprovada com adendo</option>
+            <option value="reprovada">Reprovada</option>
+            <option value="encerrada_autoridade">Encerrada pela Autoridade</option>
+            <option value="aguardando_ti">Aguardando TI</option>
+            <option value="aguardando_custo">Aguardando aprovação de custo</option>
+            <option value="aguardando_recursos">Aguardando recursos</option>
+            <option value="em_divulgacao">Em divulgação</option>
+            <option value="em_selecao">Em seleção</option>
+            <option value="aguardando_documentacao">Aguardando documentação</option>
+            <option value="agendando_exame">Agendando exame admissional</option>
+            <option value="aguardando_inicio">Aguardando início</option>
+            <option value="inicio_reagendado">Início reagendado</option>
+            <option value="preenchida">Preenchida</option>
+            <option value="cancelada">Cancelada</option>
+        </select>
+    </div>
+</div>
 
+{{-- Contagem --}}
+<p class="mb-3 text-sm text-slate-500">{{ $vagas->total() }} vaga(s) encontrada(s)</p>
     <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
         <table class="min-w-full divide-y divide-slate-200 text-sm">
             <thead class="bg-slate-50">
