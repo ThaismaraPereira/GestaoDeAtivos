@@ -44,7 +44,7 @@ class EquipamentoForm extends Component
             'modelo'          => 'required|string|max:255',
             'numero_serie'    => 'nullable|string|max:255',
             'status'          => 'required|in:disponivel,em_uso,manutencao,descartado',
-            'usuario_id'      => 'nullable|exists:users,id',
+            'usuario_id'      => 'nullable|required_if:status,em_uso|prohibited_if:status,disponivel,descartado|exists:users,id',
             'data_aquisicao'  => 'required|date',
             'valor_aquisicao' => 'nullable|numeric|min:0|max:99999999.99',
             'garantia_ate'    => 'nullable|date',

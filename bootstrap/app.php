@@ -12,6 +12,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Conta desativada (desligamento) perde a sessão já aberta, não só o próximo login.
+        $middleware->appendToGroup('web', \App\Http\Middleware\EnsureUserIsActive::class);
+
         $middleware->alias([
             'twofactor' => \App\Http\Middleware\EnsureTwoFactorVerified::class,
         ]);

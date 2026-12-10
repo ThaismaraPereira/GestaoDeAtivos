@@ -5,6 +5,7 @@ use App\Notifications\TwoFactorCodeNotification;
 use App\Services\DispositivoConfiavelService;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Layout;
 use Livewire\Volt\Component;
@@ -28,13 +29,25 @@ new #[Layout('layouts.guest')] class extends Component
 
         $user = Auth::user();
         $chave = "2fa_code_{$user->id}";
+        $limite = "2fa_tentativas_{$user->id}";
+
+        // Código de 6 dígitos: sem limite, cabe força bruta dentro dos 10 min
+        // de validade. Após 5 erros o código é descartado e é preciso pedir outro.
+        if (RateLimiter::tooManyAttempts($limite, 5)) {
+            Cache::forget($chave);
+            throw ValidationException::withMessages(['codigo' => 'Muitas tentativas. Solicite um novo código.']);
+        }
+
         $codigoValido = Cache::get($chave);
 
-        if (! $codigoValido || $codigoValido !== $this->codigo) {
+        if (! $codigoValido || ! hash_equals($codigoValido, $this->codigo)) {
+            RateLimiter::hit($limite, 600);
             throw ValidationException::withMessages(['codigo' => 'Código inválido ou expirado.']);
         }
 
         Cache::forget($chave);
+        RateLimiter::clear($limite);
+        session()->regenerate();
         session(['two_factor_verified' => true]);
 
         if ($this->confiarNesteDispositivo) {
@@ -47,8 +60,16 @@ new #[Layout('layouts.guest')] class extends Component
     public function reenviar(): void
     {
         $user = Auth::user();
+
+        // Evita spam de e-mail: no máximo 3 reenvios a cada 10 minutos.
+        if (! RateLimiter::attempt("2fa_reenvio_{$user->id}", 3, fn () => true, 600)) {
+            session()->flash('status', 'Aguarde alguns minutos antes de pedir outro código.');
+            return;
+        }
+
         $codigo = (string) random_int(100000, 999999);
         Cache::put("2fa_code_{$user->id}", $codigo, now()->addMinutes(10));
+        RateLimiter::clear("2fa_tentativas_{$user->id}");
         $user->notify(new TwoFactorCodeNotification($codigo));
 
         session()->flash('status', 'Um novo código foi enviado para o seu e-mail.');

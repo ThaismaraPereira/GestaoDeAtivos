@@ -22,7 +22,12 @@ class Licenca extends Model
         'observacoes',
     ];
 
+    // A chave fica cifrada no banco (APP_KEY) e fora de toArray(), para
+    // não ser copiada em texto puro no log de auditoria.
+    protected $hidden = ['chave'];
+
     protected $casts = [
+        'chave' => 'encrypted',
         'data_aquisicao' => 'date',
         'validade' => 'date',
         'valor' => 'decimal:2',
