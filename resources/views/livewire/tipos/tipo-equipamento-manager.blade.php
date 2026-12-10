@@ -1,87 +1,80 @@
-<div>
-    @if (session('sucesso'))
-        <div role="status" aria-live="polite" class="mb-4 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-800">{{ session('sucesso') }}</div>
-    @endif
-    @if (session('erro'))
-        <div role="alert" class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800">{{ session('erro') }}</div>
-    @endif
+<x-page-header title="Tipos de Equipamento" description="Gerencie os tipos de equipamento cadastrados no sistema." />
 
-    <h1 class="mb-6 text-2xl font-bold text-slate-900">Tipos de Equipamento</h1>
+@if (session('sucesso'))
+    <div role="status" aria-live="polite" class="mb-4 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-800">{{ session('sucesso') }}</div>
+@endif
 
-    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        {{-- Formulário --}}
-        <div class="lg:col-span-1">
-            <form wire:submit="salvar" class="space-y-4 rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
-                <h2 class="text-sm font-semibold text-slate-700">{{ $editando ? 'Editar Tipo' : 'Novo Tipo' }}</h2>
-
-                <div>
-                    <label class="mb-1.5 block text-sm font-medium text-slate-700">Nome *</label>
-                    <input wire:model="nome" type="text"
-                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 @error('nome') border-red-400 @enderror" />
-                    @error('nome') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
-                </div>
-
-                <div>
-                    <label class="mb-1.5 block text-sm font-medium text-slate-700">Descrição</label>
-                    <input wire:model="descricao" type="text"
-                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
-                </div>
-
-                <div class="flex items-center gap-2">
-                    <input wire:model="ativo" type="checkbox" id="ativo" class="rounded border-slate-300" />
-                    <label for="ativo" class="text-sm text-slate-700">Ativo</label>
-                </div>
-
-                <div class="flex gap-2">
-                    <button type="submit" class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700">
-                        {{ $editando ? 'Atualizar' : 'Cadastrar' }}
-                    </button>
-                    @if ($editando)
-                        <button type="button" wire:click="cancelar" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50">
-                            Cancelar
-                        </button>
-                    @endif
-                </div>
-            </form>
-        </div>
-
-        {{-- Lista --}}
-        <div class="lg:col-span-2">
-            <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
-                <table class="min-w-full divide-y divide-slate-200 text-sm">
-                    <thead class="bg-slate-50">
-                        <tr>
-                            <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Nome</th>
-                            <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Descrição</th>
-                            <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Status</th>
-                            <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Ações</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100">
-                        @forelse ($tipos as $tipo)
-                            <tr class="hover:bg-slate-50">
-                                <td class="px-4 py-3">{{ $tipo->nome }}</td>
-                                <td class="px-4 py-3 text-slate-500">{{ $tipo->descricao ?? '—' }}</td>
-                                <td class="px-4 py-3">
-                                    <span class="rounded-full px-2 py-0.5 text-xs font-medium {{ $tipo->ativo ? 'bg-green-100 text-green-700' : 'bg-slate-100 text-slate-500' }}">
-                                        {{ $tipo->ativo ? 'Ativo' : 'Inativo' }}
-                                    </span>
-                                </td>
-                                <td class="px-4 py-3">
-                                    <div class="flex gap-2">
-                                        <button wire:click="editar({{ $tipo->id }})" class="font-medium text-indigo-600 hover:text-indigo-800">Editar</button>
-                                        <button wire:click="deletar({{ $tipo->id }})"
-                                                wire:confirm="Confirma a remoção do tipo {{ $tipo->nome }}?"
-                                                class="font-medium text-red-600 hover:text-red-800">Remover</button>
-                                    </div>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr><td colspan="4" class="px-4 py-8 text-center text-slate-500">Nenhum tipo cadastrado.</td></tr>
-                        @endforelse
-                    </tbody>
-                </table>
+<div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+    <x-card title="{{ $editando ? 'Editar Tipo' : 'Novo Tipo' }}" class="lg:col-span-1">
+        <form wire:submit="salvar" class="space-y-4">
+            <div>
+                <label for="tipo-nome" class="mb-1.5 block text-sm font-medium text-slate-700">Nome *</label>
+                <input wire:model="nome" type="text" id="tipo-nome" placeholder="ex: Notebook"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 @error('nome') border-red-400 @enderror" />
+                @error('nome') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
             </div>
+
+            <div>
+                <label for="tipo-descricao" class="mb-1.5 block text-sm font-medium text-slate-700">Descrição</label>
+                <input wire:model="descricao" type="text" id="tipo-descricao"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+            </div>
+
+            <div class="flex items-center gap-2">
+                <input wire:model="ativo" type="checkbox" id="tipo-ativo" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500/40" />
+                <label for="tipo-ativo" class="text-sm text-slate-700">Ativo</label>
+            </div>
+
+            <div class="flex gap-2">
+                <button type="submit" class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700">
+                    {{ $editando ? 'Atualizar' : 'Cadastrar' }}
+                </button>
+                @if ($editando)
+                    <button type="button" wire:click="cancelar" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50">
+                        Cancelar
+                    </button>
+                @endif
+            </div>
+        </form>
+    </x-card>
+
+    <x-card class="lg:col-span-2 !p-0 overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200 text-sm">
+                <thead class="bg-slate-50">
+                    <tr>
+                        <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Nome</th>
+                        <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Descrição</th>
+                        <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Status</th>
+                        <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">Ações</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    @forelse ($tipos as $tipo)
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-4 py-3 font-medium text-slate-800">{{ $tipo->nome }}</td>
+                            <td class="px-4 py-3 text-slate-500">{{ $tipo->descricao ?? '—' }}</td>
+                            <td class="px-4 py-3">
+                                <span class="rounded-full px-2 py-0.5 text-xs font-medium {{ $tipo->ativo ? 'bg-green-100 text-green-700' : 'bg-slate-100 text-slate-500' }}">
+                                    {{ $tipo->ativo ? 'Ativo' : 'Inativo' }}
+                                </span>
+                            </td>
+                            <td class="px-4 py-3">
+                                <div class="flex gap-2">
+                                    <button wire:click="editar({{ $tipo->id }})" class="font-medium text-indigo-600 hover:text-indigo-800">Editar</button>
+                                    <button wire:click="deletar({{ $tipo->id }})"
+                                            wire:confirm="Confirma a remoção do tipo {{ $tipo->nome }}?"
+                                            class="font-medium text-red-600 hover:text-red-800">Remover</button>
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="4">
+                            <x-empty-state title="Nenhum tipo cadastrado" message="Cadastre um novo tipo de equipamento para começar." />
+                        </td></tr>
+                    @endforelse
+                </tbody>
+            </table>
         </div>
-    </div>
+    </x-card>
 </div>

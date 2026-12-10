@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Candidatura;
 use App\Models\Chip;
 use App\Models\Desligamento;
+use App\Models\DispositivoConfiavel;
 use App\Models\Equipamento;
 use App\Models\EquipamentoAtribuicao;
 use App\Models\EquipamentoManutencao;
@@ -49,6 +50,7 @@ class DemoDataSeeder extends Seeder
         $this->criarHistoricoDeUso($usuarios, $equipamentos);
         $this->criarLicencas();
         $this->criarChips($usuarios, $equipamentos);
+        $this->criarDispositivosConfiaveis($usuarios);
 
         Auth::login($usuarios['gestor']);
         $vaga = $this->criarVaga($usuarios);
@@ -675,6 +677,80 @@ class DemoDataSeeder extends Seeder
 
         Auth::login($usuarios['admin']);
         DesligamentoFlowService::executar($desligamento, $usuarios['admin']);
+    }
+
+    /**
+     * Dispositivos confiáveis (2FA): alguns perfis com dispositivo já
+     * marcado como confiável e outros não, para demonstrar o painel de
+     * dispositivos em perfis diferentes (RNF03).
+     *
+     * @param array<string, User> $usuarios
+     */
+    private function criarDispositivosConfiaveis(array $usuarios): void
+    {
+        $agora = now();
+
+        $dispositivos = [
+            [
+                'usuario_id' => $usuarios['admin']->id,
+                'token_hash' => hash('sha256', 'demo-admin-device-1'),
+                'user_agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120 — Notebook Dell PAT-000001',
+                'ip' => '192.168.1.10',
+                'expira_em' => $agora->copy()->addDays(15),
+                'ultimo_uso_em' => $agora->copy()->subHours(2),
+            ],
+            [
+                'usuario_id' => $usuarios['admin']->id,
+                'token_hash' => hash('sha256', 'demo-admin-device-2'),
+                'user_agent' => 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2) Safari/17 — MacBook Pro',
+                'ip' => '192.168.1.15',
+                'expira_em' => $agora->copy()->addDays(28),
+                'ultimo_uso_em' => $agora->copy()->subDay(),
+            ],
+            [
+                'usuario_id' => $usuarios['gestor']->id,
+                'token_hash' => hash('sha256', 'demo-gestor-device-1'),
+                'user_agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120 — Computador Dell PAT-000003',
+                'ip' => '192.168.1.20',
+                'expira_em' => $agora->copy()->addDays(5),
+                'ultimo_uso_em' => $agora->copy()->subHours(5),
+            ],
+            [
+                'usuario_id' => $usuarios['rh_principal']->id,
+                'token_hash' => hash('sha256', 'demo-rh-device-1'),
+                'user_agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/120 — Tablet iPad PAT-000008',
+                'ip' => '192.168.1.30',
+                'expira_em' => $agora->copy()->addDays(20),
+                'ultimo_uso_em' => $agora->copy()->subDays(3),
+            ],
+            [
+                'usuario_id' => $usuarios['joao']->id,
+                'token_hash' => hash('sha256', 'demo-joao-device-1'),
+                'user_agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120 — Notebook Dell PAT-000001',
+                'ip' => '192.168.1.45',
+                'expira_em' => $agora->copy()->addDays(12),
+                'ultimo_uso_em' => $agora->copy()->subHours(8),
+            ],
+            [
+                'usuario_id' => $usuarios['colaborador']->id,
+                'token_hash' => hash('sha256', 'demo-colab-device-1'),
+                'user_agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120 — Desktop Operações',
+                'ip' => '192.168.1.50',
+                'expira_em' => $agora->copy()->addDays(3),
+                'ultimo_uso_em' => $agora->copy()->subHours(1),
+            ],
+        ];
+
+        foreach ($dispositivos as $dados) {
+            $dispositivo = DispositivoConfiavel::firstOrCreate(
+                ['usuario_id' => $dados['usuario_id'], 'token_hash' => $dados['token_hash']],
+                $dados
+            );
+
+            if ($dispositivo->wasRecentlyCreated) {
+                AuditLogService::registrar('criar', $dispositivo, null, $dispositivo->toArray());
+            }
+        }
     }
 
     /**

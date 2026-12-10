@@ -15,27 +15,31 @@
     @can('update', $vaga)
         <form wire:submit="adicionar" class="mb-6 grid grid-cols-1 gap-3 rounded-lg border border-slate-200 bg-white p-5 shadow-sm sm:grid-cols-5">
             <div class="sm:col-span-1">
-                <input wire:model="nome" type="text" placeholder="Nome"
+                <label for="cand-nome" class="mb-1.5 block text-sm font-medium text-slate-700">Nome</label>
+                <input wire:model="nome" id="cand-nome" type="text" placeholder="Ex.: João da Silva…"
                     class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 @error('nome') border-red-400 @enderror" />
                 @error('nome') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
             </div>
             <div class="sm:col-span-1">
-                <input wire:model="email" type="email" placeholder="E-mail"
+                <label for="cand-email" class="mb-1.5 block text-sm font-medium text-slate-700">E-mail</label>
+                <input wire:model="email" id="cand-email" type="email" placeholder="Ex.: joao@example.com…"
                     class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 @error('email') border-red-400 @enderror" />
                 @error('email') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
             </div>
             <div class="sm:col-span-1">
-                <input wire:model="telefone" type="text" placeholder="Telefone"
+                <label for="cand-telefone" class="mb-1.5 block text-sm font-medium text-slate-700">Telefone</label>
+                <input wire:model="telefone" id="cand-telefone" type="text" placeholder="Ex.: (41) 99999-0000…"
                     class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
             </div>
             <div class="sm:col-span-1">
-                <input wire:model="curriculo" type="file" accept=".pdf,.doc,.docx"
+                <label for="cand-curriculo" class="mb-1.5 block text-sm font-medium text-slate-700">Currículo</label>
+                <input wire:model="curriculo" id="cand-curriculo" type="file" accept=".pdf,.doc,.docx"
                     class="w-full rounded border border-slate-300 px-2 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                <div wire:loading wire:target="curriculo" class="mt-1 text-xs text-slate-500">Enviando...</div>
+                <div wire:loading wire:target="curriculo" class="mt-1 text-xs text-slate-500">Enviando…</div>
                 @error('curriculo') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
             </div>
             <div class="sm:col-span-1">
-                <button type="submit" class="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700">
+                <button type="submit" class="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2">
                     + Adicionar Candidatura
                 </button>
             </div>
@@ -108,7 +112,9 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="7" class="px-4 py-8 text-center text-slate-500">Nenhuma candidatura registrada.</td></tr>
+                    <tr><td colspan="7">
+                        <x-empty-state title="Nenhuma candidatura registrada" message="Os candidatos interessados aparecerão aqui." />
+                    </td></tr>
                 @endforelse
             </tbody>
         </table>

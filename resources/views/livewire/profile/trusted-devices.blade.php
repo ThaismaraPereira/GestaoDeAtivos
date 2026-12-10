@@ -56,7 +56,7 @@ new class extends Component
                         @endif
                     </p>
                 </div>
-                <button type="button" wire:click="revogar({{ $dispositivo->id }})" wire:confirm="Remover este dispositivo confiável?" class="text-sm font-medium text-red-600 hover:text-red-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded">
+                <button type="button" wire:click="revogar({{ $dispositivo->id }})" wire:confirm="Remover este dispositivo confiável?" class="text-sm font-medium text-red-600 hover:text-red-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-1 rounded" aria-label="Remover dispositivo {{ $dispositivo->user_agent ?? 'desconhecido' }}">
                     Remover
                 </button>
             </div>
@@ -67,7 +67,7 @@ new class extends Component
 
     @if ($this->dispositivos()->isNotEmpty())
         <div class="mt-4">
-            <button type="button" wire:click="revogarTodos" wire:confirm="Remover todos os dispositivos confiáveis? O código de verificação voltará a ser exigido em todos eles." class="text-sm font-medium text-red-600 hover:text-red-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded">
+            <button type="button" wire:click="revogarTodos" wire:confirm="Remover todos os dispositivos confiáveis? O código de verificação voltará a ser exigido em todos eles." class="text-sm font-medium text-red-600 hover:text-red-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-1 rounded" aria-label="Remover todos os dispositivos confiáveis">
                 Remover todos os dispositivos
             </button>
         </div>

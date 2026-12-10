@@ -10,15 +10,15 @@
     <div class="mb-6 grid grid-cols-1 gap-5 sm:grid-cols-3">
         <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
             <p class="text-sm font-medium text-slate-500">Total de respostas</p>
-            <p class="mt-1.5 text-2xl font-bold text-slate-900">{{ $total }}</p>
+            <p class="mt-1.5 text-2xl font-bold text-slate-900 tabular-nums">{{ $total }}</p>
         </div>
         <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
             <p class="text-sm font-medium text-slate-500">Usuários cadastrados</p>
-            <p class="mt-1.5 text-2xl font-bold text-slate-900">{{ $totalUsuarios }}</p>
+            <p class="mt-1.5 text-2xl font-bold text-slate-900 tabular-nums">{{ $totalUsuarios }}</p>
         </div>
         <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
             <p class="text-sm font-medium text-slate-500">Taxa de participação</p>
-            <p class="mt-1.5 text-2xl font-bold text-slate-900">
+            <p class="mt-1.5 text-2xl font-bold text-slate-900 tabular-nums">
                 {{ $totalUsuarios > 0 ? min(100, round(($total / $totalUsuarios) * 100, 1)) : 0 }}%
             </p>
         </div>
@@ -35,7 +35,7 @@
                     <div class="mb-5 flex flex-wrap items-baseline justify-between gap-2">
                         <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-500">{{ $titulo }}</h2>
                         <p class="text-sm text-slate-700">
-                            Média: <span class="text-lg font-bold text-indigo-600">{{ number_format($medias[$campo], 2, ',', '.') }}</span>
+                            Média: <span class="text-lg font-bold text-indigo-600 tabular-nums">{{ number_format($medias[$campo], 2, ',', '.') }}</span>
                         </p>
                     </div>
 
@@ -43,11 +43,11 @@
                     <dl class="space-y-2">
                         @foreach ($distribuicoes[$campo] as $linha)
                             <div class="flex items-center gap-3">
-                                <dt class="w-16 shrink-0 text-xs font-medium text-slate-600">Nota {{ $linha['nota'] }}</dt>
+                                <dt class="w-16 shrink-0 text-xs font-medium text-slate-600 tabular-nums">Nota {{ $linha['nota'] }}</dt>
                                 <div class="h-3 flex-1 overflow-hidden rounded-full bg-slate-100">
                                     <div class="h-full rounded-full bg-indigo-500" style="width: {{ $linha['percentual'] }}%"></div>
                                 </div>
-                                <dd class="w-20 shrink-0 text-right text-xs text-slate-600">{{ $linha['total'] }} ({{ $linha['percentual'] }}%)</dd>
+                                <dd class="w-20 shrink-0 text-right text-xs text-slate-600 tabular-nums">{{ $linha['total'] }} ({{ $linha['percentual'] }}%)</dd>
                             </div>
                         @endforeach
                     </dl>

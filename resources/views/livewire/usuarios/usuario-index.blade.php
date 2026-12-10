@@ -3,20 +3,26 @@
         <div role="status" aria-live="polite" class="mb-4 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-800">{{ session('sucesso') }}</div>
     @endif
 
-    <div class="mb-6 flex items-center justify-between">
+    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <h1 class="text-2xl font-bold text-slate-900">Usuários</h1>
         @can('create', App\Models\User::class)
             <a href="{{ route('usuarios.create') }}" wire:navigate
-               class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700">
+               class="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2">
                 + Novo Usuário
             </a>
         @endcan
     </div>
 
     <div class="mb-4">
-        <input wire:model.live.debounce.300ms="search" type="text"
-               placeholder="Buscar por nome ou e-mail..."
-               class="w-72 rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+        <label for="usu-busca" class="mb-1.5 block text-sm font-medium text-slate-700">Buscar</label>
+        <div class="relative sm:max-w-xs">
+            <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400" aria-hidden="true">
+                <x-icon name="search" class="h-4 w-4" />
+            </span>
+            <input wire:model.live.debounce.300ms="search" id="usu-busca" type="text"
+                   placeholder="Buscar por nome ou e-mail…"
+                   class="w-full rounded-lg border border-slate-300 pl-9 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+        </div>
     </div>
 
     <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
@@ -34,7 +40,7 @@
             <tbody class="divide-y divide-slate-100">
                 @forelse ($usuarios as $usuario)
                     <tr class="hover:bg-slate-50">
-                        <td class="px-4 py-3">{{ $usuario->name }}</td>
+                        <td class="px-4 py-3 font-medium text-slate-800">{{ $usuario->name }}</td>
                         <td class="px-4 py-3 text-slate-500">{{ $usuario->email }}</td>
                         <td class="px-4 py-3 text-slate-500">{{ $usuario->departamento ?? '—' }}</td>
                         <td class="px-4 py-3">
@@ -52,22 +58,37 @@
                             </span>
                         </td>
                         <td class="px-4 py-3">
-                            <div class="flex gap-2">
+                            <div class="flex flex-wrap items-center gap-1.5">
                                 @can('update', $usuario)
-                                    <a href="{{ route('usuarios.edit', $usuario) }}" wire:navigate class="font-medium text-indigo-600 hover:text-indigo-800">Editar</a>
+                                    <x-icon-button label="Editar {{ $usuario->name }}" color="indigo">
+                                        <x-icon name="pencil" class="h-4 w-4" />
+                                    </x-icon-button>
+                                    <a href="{{ route('usuarios.edit', $usuario) }}" wire:navigate class="sr-only">Editar</a>
                                 @endcan
                                 @can('desativar', $usuario)
-                                    <button wire:click="alternarAtivo({{ $usuario->id }})"
-                                            wire:confirm="Confirma {{ $usuario->ativo ? 'desativar' : 'ativar' }} {{ $usuario->name }}?"
-                                            class="text-{{ $usuario->ativo ? 'red' : 'green' }}-600 hover:underline">
-                                        {{ $usuario->ativo ? 'Desativar' : 'Ativar' }}
-                                    </button>
+                                    <x-icon-button label="{{ $usuario->ativo ? 'Desativar' : 'Ativar' }} {{ $usuario->name }}" color="{{ $usuario->ativo ? 'red' : 'green' }}">
+                                        @if ($usuario->ativo)
+                                            <x-icon name="x-mark" class="h-4 w-4" />
+                                        @else
+                                            <x-icon name="check" class="h-4 w-4" />
+                                        @endif
+                                    </x-icon-button>
+                                    <button wire:click="alternarAtivo({{ $usuario->id }})" class="sr-only"
+                                            wire:confirm="Confirma {{ $usuario->ativo ? 'desativar' : 'ativar' }} {{ $usuario->name }}?">Toggle ativo</button>
                                 @endcan
                             </div>
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="5" class="px-4 py-8 text-center text-slate-500">Nenhum usuário encontrado.</td></tr>
+                    <tr>
+                        <td colspan="5">
+                            @php $acaoUsuario = ''; @endphp
+                            @can('create', App\Models\User::class)
+                                @php $acaoUsuario = '<a href=\"'.route('usuarios.create').'\" wire:navigate class=\"inline-flex items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2\">+ Novo Usuário</a>'; @endphp
+                            @endcan
+                            <x-empty-state title="Nenhum usuário encontrado" message="Cadastre um novo usuário para começar." :action="$acaoUsuario" />
+                        </td>
+                    </tr>
                 @endforelse
             </tbody>
         </table>

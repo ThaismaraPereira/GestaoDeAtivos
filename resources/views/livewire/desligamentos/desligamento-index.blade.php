@@ -3,17 +3,8 @@
         <div role="status" aria-live="polite" class="mb-4 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-800">{{ session('sucesso') }}</div>
     @endif
 
-    <div class="mb-6 flex items-center justify-between">
-        <h1 class="text-2xl font-bold text-slate-900">Desligamentos</h1>
-        @can('create', App\Models\Desligamento::class)
-            <a href="{{ route('desligamentos.create') }}" wire:navigate
-               class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700">
-                + Novo Desligamento
-            </a>
-        @endcan
-    </div>
-
-    <div class="mb-4 rounded bg-indigo-50 px-4 py-3 text-sm text-indigo-700">
+    {{-- Info de sigilo — componente visual distinto para RNF03 --}}
+    <div class="mb-6 rounded-lg border border-indigo-200 bg-indigo-50 px-4 py-3 text-sm text-indigo-700">
         Sigilo automático (RF21): você só vê os processos em que é gestor solicitante, autoridade ou o responsável designado — o colaborador desligado nunca vê o próprio processo.
     </div>
 
@@ -31,7 +22,7 @@
             <tbody class="divide-y divide-slate-100">
                 @forelse ($desligamentos as $desligamento)
                     <tr class="hover:bg-slate-50">
-                        <td class="px-4 py-3">{{ $desligamento->colaborador->name }}</td>
+                        <td class="px-4 py-3 font-medium text-slate-800">{{ $desligamento->colaborador->name }}</td>
                         <td class="px-4 py-3 capitalize">
                             @if ($desligamento->motivoVisivelPara(auth()->user()))
                                 {{ str_replace('_', ' ', $desligamento->motivo) }}
@@ -39,7 +30,7 @@
                                 <span class="text-slate-500 normal-case">Sigiloso</span>
                             @endif
                         </td>
-                        <td class="px-4 py-3">{{ $desligamento->data_desligamento->format('d/m/Y') }}</td>
+                        <td class="px-4 py-3 tabular-nums">{{ $desligamento->data_desligamento->format('d/m/Y') }}</td>
                         <td class="px-4 py-3">
                             <x-status-badge :status="$desligamento->status" :cores="[
                                 'pendente'  => 'bg-amber-100 text-amber-700',
@@ -52,9 +43,9 @@
                             @endif
                         </td>
                         <td class="px-4 py-3">
-                            <div class="flex flex-wrap gap-2">
+                            <div class="flex flex-wrap items-center gap-1.5">
                                 @can('view', $desligamento)
-                                    <a href="{{ route('desligamentos.show', $desligamento) }}" wire:navigate class="text-slate-600 hover:underline">Detalhes</a>
+                                    <a href="{{ route('desligamentos.show', $desligamento) }}" wire:navigate class="font-medium text-slate-600 hover:text-slate-800">Detalhes</a>
                                 @endcan
                                 @can('aprovar', $desligamento)
                                     <button wire:click="abrirModal({{ $desligamento->id }}, 'aprovar')" class="font-medium text-green-600 hover:text-green-800">Aprovar</button>
@@ -74,7 +65,11 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="5" class="px-4 py-8 text-center text-slate-500">Nenhum desligamento encontrado.</td></tr>
+                    <tr>
+                        <td colspan="5">
+                            <x-empty-state title="Nenhum desligamento encontrado" message="Inicie um processo de desligamento a partir de uma vaga." />
+                        </td>
+                    </tr>
                 @endforelse
             </tbody>
         </table>
@@ -98,16 +93,16 @@
             <div class="mt-4 space-y-4">
                 @if (in_array($acaoAtual, ['aprovar', 'cancelar']))
                     <div>
-                        <label class="mb-1.5 block text-sm font-medium text-slate-700">Justificativa *</label>
-                        <textarea wire:model="justificativa" rows="3" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"></textarea>
+                        <label for="desl-justificativa" class="mb-1.5 block text-sm font-medium text-slate-700">Justificativa *</label>
+                        <textarea wire:model="justificativa" id="desl-justificativa" rows="3" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"></textarea>
                         @error('justificativa') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
                     </div>
                 @endif
 
                 @if ($acaoAtual === 'agendar')
                     <div>
-                        <label class="mb-1.5 block text-sm font-medium text-slate-700">Data e hora da revogação *</label>
-                        <input wire:model="dataHoraRevogacao" type="datetime-local" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+                        <label for="desl-data" class="mb-1.5 block text-sm font-medium text-slate-700">Data e hora da revogação *</label>
+                        <input wire:model="dataHoraRevogacao" id="desl-data" type="datetime-local" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
                         @error('dataHoraRevogacao') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
                         <p class="mt-1.5 text-xs text-slate-500">O sistema revoga os acessos e devolve os equipamentos automaticamente nesse horário, sem alertar o colaborador.</p>
                     </div>

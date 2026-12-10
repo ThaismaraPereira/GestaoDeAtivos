@@ -25,8 +25,6 @@
             @enderror
 
             @php
-                // Rótulos extremos das escalas Likert: cada pergunta tem a sua
-                // legenda para o usuário saber o que 1 e 5 significam.
                 $rotulos = [
                     'facilidade_navegacao' => ['Muito difícil de navegar', 'Muito fácil de navegar'],
                     'eficiencia'           => ['Muito lento para concluir tarefas', 'Muito rápido e eficiente'],
@@ -45,7 +43,7 @@
                     {{-- Radios nativos: navegáveis por teclado (Tab entra no grupo, setas mudam a opção). --}}
                     <div class="flex flex-wrap gap-4">
                         @foreach (range(1, 5) as $nota)
-                            <label for="{{ $campo }}-{{ $nota }}" class="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-700 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50">
+                            <label for="{{ $campo }}-{{ $nota }}" class="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-700 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50 focus-within:ring-2 focus-within:ring-indigo-500/30">
                                 <input wire:model="{{ $campo }}" type="radio" id="{{ $campo }}-{{ $nota }}" value="{{ $nota }}"
                                        class="border-slate-300 text-indigo-600 focus:ring-indigo-500/40" />
                                 {{ $nota }}
@@ -65,7 +63,7 @@
             </div>
 
             <div class="flex justify-end">
-                <button type="submit" class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700">
+                <button type="submit" class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2">
                     Enviar resposta
                 </button>
             </div>

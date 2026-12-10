@@ -7,21 +7,21 @@
     <form wire:submit="salvar" class="space-y-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-                <label class="mb-1.5 block text-sm font-medium text-slate-700">Software *</label>
-                <input wire:model="software" type="text"
+                <label for="licenca-software" class="mb-1.5 block text-sm font-medium text-slate-700">Software *</label>
+                <input wire:model="software" id="licenca-software" type="text"
                     class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 @error('software') border-red-400 @enderror" />
                 @error('software') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
             </div>
 
             <div>
-                <label class="mb-1.5 block text-sm font-medium text-slate-700">Versão</label>
-                <input wire:model="versao" type="text"
+                <label for="licenca-versao" class="mb-1.5 block text-sm font-medium text-slate-700">Versão</label>
+                <input wire:model="versao" id="licenca-versao" type="text"
                     class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
             </div>
 
             <div>
-                <label class="mb-1.5 block text-sm font-medium text-slate-700">Tipo *</label>
-                <select wire:model="tipo"
+                <label for="licenca-tipo" class="mb-1.5 block text-sm font-medium text-slate-700">Tipo *</label>
+                <select wire:model="tipo" id="licenca-tipo"
                     class="w-full rounded-lg border border-slate-300 pl-3 pr-10 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
                     <option value="perpetua">Perpétua</option>
                     <option value="assinatura">Assinatura</option>
@@ -31,60 +31,60 @@
             </div>
 
             <div>
-                <label class="mb-1.5 block text-sm font-medium text-slate-700">Chave de Ativação</label>
-                <input wire:model="chave" type="text"
+                <label for="licenca-chave" class="mb-1.5 block text-sm font-medium text-slate-700">Chave de Ativação</label>
+                <input wire:model="chave" id="licenca-chave" type="text"
                     class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
             </div>
 
             <div>
-                <label class="mb-1.5 block text-sm font-medium text-slate-700">Quantidade Total *</label>
-                <input wire:model="quantidade_total" type="number" min="1"
+                <label for="licenca-qtd-total" class="mb-1.5 block text-sm font-medium text-slate-700">Quantidade Total *</label>
+                <input wire:model="quantidade_total" id="licenca-qtd-total" type="number" min="1"
                     class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 @error('quantidade_total') border-red-400 @enderror" />
                 @error('quantidade_total') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
             </div>
 
             <div>
-                <label class="mb-1.5 block text-sm font-medium text-slate-700">Quantidade em Uso *</label>
-                <input wire:model="quantidade_em_uso" type="number" min="0"
+                <label for="licenca-qtd-uso" class="mb-1.5 block text-sm font-medium text-slate-700">Quantidade em Uso *</label>
+                <input wire:model="quantidade_em_uso" id="licenca-qtd-uso" type="number" min="0"
                     class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 @error('quantidade_em_uso') border-red-400 @enderror" />
                 @error('quantidade_em_uso') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
             </div>
 
             <div>
-                <label class="mb-1.5 block text-sm font-medium text-slate-700">Fornecedor</label>
-                <input wire:model="fornecedor" type="text"
+                <label for="licenca-fornecedor" class="mb-1.5 block text-sm font-medium text-slate-700">Fornecedor</label>
+                <input wire:model="fornecedor" id="licenca-fornecedor" type="text"
                     class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
             </div>
 
             <div>
-                <label class="mb-1.5 block text-sm font-medium text-slate-700">Valor (R$)</label>
-                <input wire:model="valor" type="number" step="0.01" min="0"
+                <label for="licenca-valor" class="mb-1.5 block text-sm font-medium text-slate-700">Valor (R$)</label>
+                <input wire:model="valor" id="licenca-valor" type="number" step="0.01" min="0"
                     class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
             </div>
 
             <div>
-                <label class="mb-1.5 block text-sm font-medium text-slate-700">Data de Aquisição</label>
-                <input wire:model="data_aquisicao" type="date"
+                <label for="licenca-data-aquisicao" class="mb-1.5 block text-sm font-medium text-slate-700">Data de Aquisição</label>
+                <input wire:model="data_aquisicao" id="licenca-data-aquisicao" type="date"
                     class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
             </div>
 
             <div>
-                <label class="mb-1.5 block text-sm font-medium text-slate-700">Validade</label>
-                <input wire:model="validade" type="date"
+                <label for="licenca-validade" class="mb-1.5 block text-sm font-medium text-slate-700">Validade</label>
+                <input wire:model="validade" id="licenca-validade" type="date"
                     class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
             </div>
         </div>
 
         <div>
-            <label class="mb-1.5 block text-sm font-medium text-slate-700">Observações</label>
-            <textarea wire:model="observacoes" rows="3"
+            <label for="licenca-observacoes" class="mb-1.5 block text-sm font-medium text-slate-700">Observações</label>
+            <textarea wire:model="observacoes" id="licenca-observacoes" rows="3"
                 class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"></textarea>
         </div>
 
         <div class="flex justify-end gap-3">
             <a href="{{ route('licencas.index') }}" wire:navigate
                class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50">Cancelar</a>
-            <button type="submit" class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700">
+            <button type="submit" class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2">
                 {{ $this->licenca?->exists ? 'Atualizar' : 'Cadastrar' }}
             </button>
         </div>

@@ -6,41 +6,52 @@
         <div role="alert" class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800">{{ session('erro') }}</div>
     @endif
 
-    <div class="mb-6 flex items-center justify-between">
+    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <h1 class="text-2xl font-bold text-slate-900">Vagas</h1>
         @can('create', App\Models\Vaga::class)
             <a href="{{ route('vagas.create') }}" wire:navigate
-               class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700">
+               class="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2">
                 + Nova Vaga
             </a>
         @endcan
     </div>
 
-    <div class="mb-4 flex flex-wrap gap-3">
-        <input wire:model.live.debounce.300ms="search" type="text"
-               placeholder="Buscar por título..."
-               class="w-72 rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+    <div class="mb-4 flex flex-wrap items-end gap-3">
+        <div class="min-w-0 flex-1 sm:max-w-xs">
+            <label for="vaga-busca" class="mb-1.5 block text-sm font-medium text-slate-700">Buscar</label>
+            <div class="relative">
+                <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400" aria-hidden="true">
+                    <x-icon name="search" class="h-4 w-4" />
+                </span>
+                <input wire:model.live.debounce.300ms="search" id="vaga-busca" type="text"
+                       placeholder="Buscar por título…"
+                       class="w-full rounded-lg border border-slate-300 pl-9 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+            </div>
+        </div>
 
-        <select wire:model.live="filterStatus"
-                class="rounded-lg border border-slate-300 pl-3 pr-10 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
-            <option value="">Todos os status</option>
-            <option value="rascunho">Rascunho</option>
-            <option value="aguardando_aprovacao">Aguardando aprovação</option>
-            <option value="aprovada_com_adendo">Aprovada com adendo</option>
-            <option value="reprovada">Reprovada</option>
-            <option value="encerrada_autoridade">Encerrada pela Autoridade</option>
-            <option value="aguardando_ti">Aguardando TI</option>
-            <option value="aguardando_custo">Aguardando aprovação de custo</option>
-            <option value="aguardando_recursos">Aguardando recursos</option>
-            <option value="em_divulgacao">Em divulgação</option>
-            <option value="em_selecao">Em seleção</option>
-            <option value="aguardando_documentacao">Aguardando documentação</option>
-            <option value="agendando_exame">Agendando exame admissional</option>
-            <option value="aguardando_inicio">Aguardando início</option>
-            <option value="inicio_reagendado">Início reagendado</option>
-            <option value="preenchida">Preenchida</option>
-            <option value="cancelada">Cancelada</option>
-        </select>
+        <div>
+            <label for="vaga-status" class="mb-1.5 block text-sm font-medium text-slate-700">Status</label>
+            <select wire:model.live="filterStatus" id="vaga-status"
+                    class="rounded-lg border border-slate-300 pl-3 pr-10 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+                <option value="">Todos os status</option>
+                <option value="rascunho">Rascunho</option>
+                <option value="aguardando_aprovacao">Aguardando aprovação</option>
+                <option value="aprovada_com_adendo">Aprovada com adendo</option>
+                <option value="reprovada">Reprovada</option>
+                <option value="encerrada_autoridade">Encerrada pela Autoridade</option>
+                <option value="aguardando_ti">Aguardando TI</option>
+                <option value="aguardando_custo">Aguardando aprovação de custo</option>
+                <option value="aguardando_recursos">Aguardando recursos</option>
+                <option value="em_divulgacao">Em divulgação</option>
+                <option value="em_selecao">Em seleção</option>
+                <option value="aguardando_documentacao">Aguardando documentação</option>
+                <option value="agendando_exame">Agendando exame admissional</option>
+                <option value="aguardando_inicio">Aguardando início</option>
+                <option value="inicio_reagendado">Início reagendado</option>
+                <option value="preenchida">Preenchida</option>
+                <option value="cancelada">Cancelada</option>
+            </select>
+        </div>
     </div>
 
     <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
@@ -57,8 +68,8 @@
             <tbody class="divide-y divide-slate-100">
                 @forelse ($vagas as $vaga)
                     <tr class="hover:bg-slate-50">
-                        <td class="px-4 py-3">{{ $vaga->titulo }}</td>
-                        <td class="px-4 py-3">{{ $vaga->departamento }}</td>
+                        <td class="px-4 py-3 font-medium text-slate-800">{{ $vaga->titulo }}</td>
+                        <td class="px-4 py-3 text-slate-500">{{ $vaga->departamento }}</td>
                         <td class="px-4 py-3">
                             <x-status-badge :status="$vaga->status" :cores="[
                                 'rascunho'                 => 'bg-slate-100 text-slate-600',
@@ -96,13 +107,13 @@
                                 'cancelada'                => 'Cancelada',
                             ]" />
                         </td>
-                        <td class="px-4 py-3">
+                        <td class="px-4 py-3 tabular-nums">
                             <a href="{{ route('vagas.candidaturas', $vaga) }}" wire:navigate class="font-medium text-indigo-600 hover:text-indigo-800">
                                 {{ $vaga->candidaturas_count }} candidato(s)
                             </a>
                         </td>
                         <td class="px-4 py-3">
-                            <div class="flex flex-wrap gap-2">
+                            <div class="flex flex-wrap items-center gap-1.5">
                                 @can('enviarParaAprovacao', $vaga)
                                     <button wire:click="enviarParaAprovacao({{ $vaga->id }})" class="font-medium text-indigo-600 hover:text-indigo-800">Enviar p/ aprovação</button>
                                 @endcan
@@ -150,7 +161,7 @@
                                 @endcan
 
                                 @can('update', $vaga)
-                                    <a href="{{ route('vagas.edit', $vaga) }}" wire:navigate class="text-slate-600 hover:underline">Editar</a>
+                                    <a href="{{ route('vagas.edit', $vaga) }}" wire:navigate class="font-medium text-indigo-600 hover:text-indigo-800">Editar</a>
                                 @endcan
                                 @can('delete', $vaga)
                                     <button wire:click="deletar({{ $vaga->id }})" wire:confirm="Confirma a remoção desta vaga?" class="font-medium text-red-600 hover:text-red-800">Remover</button>
@@ -159,7 +170,15 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="5" class="px-4 py-8 text-center text-slate-500">Nenhuma vaga encontrada.</td></tr>
+                    <tr>
+                        <td colspan="5">
+                            @php $acaoVaga = ''; @endphp
+                            @can('create', App\Models\Vaga::class)
+                                @php $acaoVaga = '<a href=\"'.route('vagas.create').'\" wire:navigate class=\"inline-flex items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2\">+ Nova Vaga</a>'; @endphp
+                            @endcan
+                            <x-empty-state title="Nenhuma vaga encontrada" message="Abra uma nova vaga para começar." :action="$acaoVaga" />
+                        </td>
+                    </tr>
                 @endforelse
             </tbody>
         </table>
@@ -189,56 +208,56 @@
             <div class="mt-4 space-y-4">
                 @if (in_array($acaoAtual, ['aprovar_adendo']))
                     <div>
-                        <label class="mb-1.5 block text-sm font-medium text-slate-700">Adendo *</label>
-                        <textarea wire:model="adendo" rows="3" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"></textarea>
+                        <label for="vaga-adendo" class="mb-1.5 block text-sm font-medium text-slate-700">Adendo *</label>
+                        <textarea wire:model="adendo" id="vaga-adendo" rows="3" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"></textarea>
                         @error('adendo') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
                     </div>
                 @endif
 
                 @if (in_array($acaoAtual, ['reprovar', 'vetar', 'custo_reprovar', 'reagendar_inicio']))
                     <div>
-                        <label class="mb-1.5 block text-sm font-medium text-slate-700">Justificativa *</label>
-                        <textarea wire:model="justificativa" rows="3" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"></textarea>
+                        <label for="vaga-justificativa" class="mb-1.5 block text-sm font-medium text-slate-700">Justificativa *</label>
+                        <textarea wire:model="justificativa" id="vaga-justificativa" rows="3" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"></textarea>
                         @error('justificativa') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
                     </div>
                 @endif
 
                 @if ($acaoAtual === 'registrar_exame')
                     <div>
-                        <label class="mb-1.5 block text-sm font-medium text-slate-700">Previsão de início *</label>
-                        <input wire:model="previsaoInicio" type="date" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+                        <label for="vaga-previsao" class="mb-1.5 block text-sm font-medium text-slate-700">Previsão de início *</label>
+                        <input wire:model="previsaoInicio" id="vaga-previsao" type="date" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
                         @error('previsaoInicio') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
                     </div>
                 @endif
 
                 @if ($acaoAtual === 'reagendar_inicio')
                     <div>
-                        <label class="mb-1.5 block text-sm font-medium text-slate-700">Nova data de início *</label>
-                        <input wire:model="novaData" type="date" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+                        <label for="vaga-nova-data" class="mb-1.5 block text-sm font-medium text-slate-700">Nova data de início *</label>
+                        <input wire:model="novaData" id="vaga-nova-data" type="date" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
                         @error('novaData') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
                     </div>
                 @endif
 
                 @if (in_array($acaoAtual, ['ti_prazo', 'ti_custo']))
                     <div>
-                        <label class="mb-1.5 block text-sm font-medium text-slate-700">Prazo (dias) *</label>
-                        <input wire:model="prazoDias" type="number" min="1" max="365" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+                        <label for="vaga-prazo" class="mb-1.5 block text-sm font-medium text-slate-700">Prazo (dias) *</label>
+                        <input wire:model="prazoDias" id="vaga-prazo" type="number" min="1" max="365" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
                         @error('prazoDias') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
                     </div>
                 @endif
 
                 @if ($acaoAtual === 'ti_custo')
                     <div>
-                        <label class="mb-1.5 block text-sm font-medium text-slate-700">Custo estimado (R$) *</label>
-                        <input wire:model="custoEstimado" type="number" step="0.01" min="0" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+                        <label for="vaga-custo" class="mb-1.5 block text-sm font-medium text-slate-700">Custo estimado (R$) *</label>
+                        <input wire:model="custoEstimado" id="vaga-custo" type="number" step="0.01" min="0" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
                         @error('custoEstimado') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
                     </div>
                 @endif
 
                 @if (in_array($acaoAtual, ['ti_prazo', 'ti_custo']))
                     <div>
-                        <label class="mb-1.5 block text-sm font-medium text-slate-700">Observação</label>
-                        <textarea wire:model="observacaoTi" rows="2" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"></textarea>
+                        <label for="vaga-obs-ti" class="mb-1.5 block text-sm font-medium text-slate-700">Observação</label>
+                        <textarea wire:model="observacaoTi" id="vaga-obs-ti" rows="2" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"></textarea>
                     </div>
                 @endif
 

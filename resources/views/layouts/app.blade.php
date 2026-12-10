@@ -14,29 +14,28 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased">
+    <body class="font-sans antialiased bg-slate-50">
         <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-indigo-600 focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white">
             Pular para o conteúdo
         </a>
 
-        <div class="min-h-screen bg-slate-50">
-            <livewire:layout.navigation />
+        <livewire:layout.sidebar-nav />
 
-            <!-- Page Heading -->
-            @if (isset($header))
-                <header class="border-b border-slate-200 bg-white">
-                    <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-                        {{ $header }}
-                    </div>
-                </header>
-            @endif
-
-            <!-- Page Content -->
-            <main id="main-content">
-                <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-                    {{ $slot }}
+        <!-- Page Content -->
+        @if (isset($header))
+            <header class="border-b border-slate-200 bg-white lg:pl-64">
+                <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+                    {{ $header }}
                 </div>
-            </main>
-        </div>
+            </header>
+        @endif
+
+        <main id="main-content" class="lg:pl-64">
+            <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+                {{ $slot }}
+            </div>
+        </main>
+
+        {{-- Script do menu mobile --}}
     </body>
 </html>

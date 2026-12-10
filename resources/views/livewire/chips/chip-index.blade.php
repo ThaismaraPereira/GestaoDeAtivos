@@ -3,27 +3,32 @@
         <div role="status" aria-live="polite" class="mb-4 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-800">{{ session('sucesso') }}</div>
     @endif
 
-    <div class="mb-6 flex items-center justify-between">
+    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <h1 class="text-2xl font-bold text-slate-900">Chips</h1>
         @can('create', App\Models\Chip::class)
             <a href="{{ route('chips.create') }}" wire:navigate
-               class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700">
+               class="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2">
                 + Novo Chip
             </a>
         @endcan
     </div>
 
     <div class="mb-4 flex flex-wrap items-end gap-3">
-        <div>
-            <label for="chips-busca" class="mb-1.5 block text-sm font-medium text-slate-700">Buscar</label>
-            <input wire:model.live.debounce.300ms="search" id="chips-busca" type="text"
-                   placeholder="Buscar por número ou operadora..."
-                   class="w-72 rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+        <div class="min-w-0 flex-1 sm:max-w-xs">
+            <label for="chip-busca" class="mb-1.5 block text-sm font-medium text-slate-700">Buscar</label>
+            <div class="relative">
+                <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400" aria-hidden="true">
+                    <x-icon name="search" class="h-4 w-4" />
+                </span>
+                <input wire:model.live.debounce.300ms="search" id="chip-busca" type="text"
+                       placeholder="Buscar por número ou operadora…"
+                       class="w-full rounded-lg border border-slate-300 pl-9 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+            </div>
         </div>
 
         <div>
-            <label for="chips-filtro-status" class="mb-1.5 block text-sm font-medium text-slate-700">Status</label>
-            <select wire:model.live="filterStatus" id="chips-filtro-status"
+            <label for="chip-status" class="mb-1.5 block text-sm font-medium text-slate-700">Status</label>
+            <select wire:model.live="filterStatus" id="chip-status"
                     class="rounded-lg border border-slate-300 pl-3 pr-10 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
                 <option value="">Todos os status</option>
                 <option value="ativo">Ativo</option>
@@ -32,10 +37,9 @@
             </select>
         </div>
 
-        {{-- Filtro por situação contratual (objetivo específico c). --}}
         <div>
-            <label for="chips-filtro-situacao" class="mb-1.5 block text-sm font-medium text-slate-700">Situação do contrato</label>
-            <select wire:model.live="filterSituacao" id="chips-filtro-situacao"
+            <label for="chip-situacao" class="mb-1.5 block text-sm font-medium text-slate-700">Situação do contrato</label>
+            <select wire:model.live="filterSituacao" id="chip-situacao"
                     class="rounded-lg border border-slate-300 pl-3 pr-10 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
                 <option value="">Todas as situações</option>
                 <option value="com_fidelidade">Com fidelidade</option>
@@ -78,7 +82,7 @@
                                 'livre_para_cancelar' => 'Livre para cancelar',
                             ]" />
                             @if ($chip->fidelidade_ate)
-                                <p class="mt-1 text-xs text-slate-500">
+                                <p class="mt-1 text-xs text-slate-500 tabular-nums">
                                     até {{ $chip->fidelidade_ate->format('d/m/Y') }}
                                     @if ($chip->multaAtual() > 0)
                                         · multa R$ {{ number_format($chip->multaAtual(), 2, ',', '.') }}
@@ -89,21 +93,32 @@
                         <td class="px-4 py-3">{{ $chip->equipamento?->patrimonio ?? '—' }}</td>
                         <td class="px-4 py-3">{{ $chip->usuario?->name ?? '—' }}</td>
                         <td class="px-4 py-3">
-                            <div class="flex gap-2">
+                            <div class="flex flex-wrap items-center gap-1">
                                 @can('update', $chip)
-                                    <a href="{{ route('chips.edit', $chip) }}" wire:navigate class="font-medium text-indigo-600 hover:text-indigo-800">Editar</a>
+                                    <x-icon-button label="Editar chip {{ $chip->numero }}" color="indigo">
+                                        <x-icon name="pencil" class="h-4 w-4" />
+                                    </x-icon-button>
+                                    <a href="{{ route('chips.edit', $chip) }}" wire:navigate class="sr-only">Editar</a>
                                 @endcan
                                 @can('delete', $chip)
-                                    <button wire:click="deletar({{ $chip->id }})"
-                                            wire:confirm="Confirma a remoção do chip {{ $chip->numero }}?"
-                                            class="font-medium text-red-600 hover:text-red-800">Remover</button>
+                                    <x-icon-button label="Remover chip {{ $chip->numero }}" color="red">
+                                        <x-icon name="trash" class="h-4 w-4" />
+                                    </x-icon-button>
+                                    <button wire:click="deletar({{ $chip->id }})" class="sr-only"
+                                            wire:confirm="Confirma a remoção do chip {{ $chip->numero }}?">Remover</button>
                                 @endcan
                             </div>
                         </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="7" class="px-4 py-8 text-center text-slate-500">Nenhum chip encontrado.</td>
+                        <td colspan="7">
+                            @php $acaoChip = ''; @endphp
+                            @can('create', App\Models\Chip::class)
+                                @php $acaoChip = '<a href=\"'.route('chips.create').'\" wire:navigate class=\"inline-flex items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2\">+ Novo Chip</a>'; @endphp
+                            @endcan
+                            <x-empty-state title="Nenhum chip encontrado" message="Cadastre um novo chip para começar." :action="$acaoChip" />
+                        </td>
                     </tr>
                 @endforelse
             </tbody>

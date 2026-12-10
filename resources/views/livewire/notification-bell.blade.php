@@ -11,13 +11,13 @@
         @endif
     </button>
 
-    <div x-show="open" @click.outside="open = false" x-cloak
+    <div x-show="open" @click.outside="open = false" @keydown.escape.window="open = false" x-cloak
          role="menu"
          aria-label="Notificações"
          x-transition:enter="transition ease-out duration-150"
          x-transition:enter-start="opacity-0 scale-95"
          x-transition:enter-end="opacity-100 scale-100"
-         class="absolute right-0 z-50 mt-2 w-80 rounded-xl border border-slate-200 bg-white shadow-lg">
+         class="absolute right-0 z-50 mt-2 w-80 rounded-xl border border-slate-200 bg-white shadow-lg overscroll-behavior-contain">
         <div class="flex items-center justify-between border-b border-slate-100 px-4 py-3">
             <span class="text-sm font-semibold text-slate-700">Notificações</span>
             @if ($naoLidas > 0)
@@ -28,7 +28,7 @@
         <div class="max-h-80 overflow-y-auto">
             @forelse ($notificacoes as $notificacao)
                 <button wire:click="marcarComoLida('{{ $notificacao->id }}')"
-                        class="block w-full border-b border-slate-50 px-4 py-3 text-left text-sm transition hover:bg-slate-50 {{ $notificacao->read_at ? 'text-slate-500' : 'text-slate-700 font-medium' }}">
+                        class="block w-full border-b border-slate-50 px-4 py-3 text-left text-sm transition hover:bg-slate-50 focus:outline-none focus-visible:bg-indigo-50 focus-visible:text-indigo-700 {{ $notificacao->read_at ? 'text-slate-500' : 'text-slate-700 font-medium' }}">
                     @php $dados = $notificacao->data; @endphp
                     <p>
                         @if (!empty($dados['equipamentos']))
