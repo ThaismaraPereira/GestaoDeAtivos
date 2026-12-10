@@ -12,6 +12,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Atrás do proxy reverso (Traefik/Easypanel): confia nos cabeçalhos X-Forwarded-*
+        // para gerar URLs https e registrar o IP real no log de auditoria.
+        $middleware->trustProxies(at: '*');
+
         // Conta desativada (desligamento) perde a sessão já aberta, não só o próximo login.
         $middleware->appendToGroup('web', \App\Http\Middleware\EnsureUserIsActive::class);
 
