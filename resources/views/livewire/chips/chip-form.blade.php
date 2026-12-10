@@ -66,8 +66,11 @@
 
             <div>
                 <label for="chip-valor-mensal" class="mb-1.5 block text-sm font-medium text-slate-700">Valor Mensal (R$)</label>
-                <input wire:model="valor_mensal" id="chip-valor-mensal" type="number" step="0.01" min="0" inputmode="decimal"
-                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+                <div class="relative">
+                    <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-sm text-slate-500" aria-hidden="true">R$</span>
+                    <input wire:model="valor_mensal" id="chip-valor-mensal" type="number" step="0.01" min="0" inputmode="decimal"
+                        class="w-full rounded-lg border border-slate-300 pl-10 pr-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+                </div>
             </div>
 
             <div>
@@ -99,8 +102,11 @@
 
                 <div>
                     <label for="chip-multa" class="mb-1.5 block text-sm font-medium text-slate-700">Multa por Cancelamento (R$)</label>
-                    <input wire:model="multa_cancelamento" id="chip-multa" type="number" step="0.01" min="0" inputmode="decimal"
-                        class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 @error('multa_cancelamento') border-red-400 @enderror" />
+                    <div class="relative">
+                        <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-sm text-slate-500" aria-hidden="true">R$</span>
+                        <input wire:model="multa_cancelamento" id="chip-multa" type="number" step="0.01" min="0" inputmode="decimal"
+                            class="w-full rounded-lg border border-slate-300 pl-10 pr-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 @error('multa_cancelamento') border-red-400 @enderror" />
+                    </div>
                     @error('multa_cancelamento') <p class="mt-1.5 text-xs font-medium text-red-600">{{ $message }}</p> @enderror
                 </div>
             </div>
@@ -115,8 +121,9 @@
         <div class="flex justify-end gap-3">
             <a href="{{ route('chips.index') }}" wire:navigate
                class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50">Cancelar</a>
-            <button type="submit" class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2" wire:loading.class="opacity-75 cursor-wait">
-                {{ $this->chip?->exists ? 'Atualizar' : 'Cadastrar' }}
+            <button type="submit" class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2" wire:loading.attr="disabled" wire:target="salvar" wire:loading.class="opacity-75 cursor-wait">
+                <span wire:loading.remove wire:target="salvar">{{ $this->chip?->exists ? 'Atualizar' : 'Cadastrar' }}</span>
+                <span wire:loading wire:target="salvar">Salvando…</span>
             </button>
         </div>
     </form>

@@ -57,7 +57,119 @@
 
 {{-- Contagem --}}
 <p class="mb-3 text-sm text-slate-500">{{ $vagas->total() }} vaga(s) encontrada(s)</p>
-    <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
+    {{-- Mobile: cards --}}
+    <div class="md:hidden space-y-3">
+        @forelse ($vagas as $vaga)
+            <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="min-w-0">
+                        <p class="font-medium text-sm text-slate-800">{{ $vaga->titulo }}</p>
+                        <p class="text-xs text-slate-500">{{ $vaga->departamento }}</p>
+                        <a href="{{ route('vagas.candidaturas', $vaga) }}" wire:navigate class="mt-1 inline-block font-medium text-indigo-600 hover:text-indigo-800 text-sm">
+                            {{ $vaga->candidaturas_count }} candidato(s)
+                        </a>
+                    </div>
+                    <x-status-badge :status="$vaga->status" :cores="[
+                        'rascunho'                 => 'bg-slate-100 text-slate-600',
+                        'aguardando_aprovacao'     => 'bg-amber-100 text-amber-700',
+                        'aprovada_com_adendo'      => 'bg-amber-100 text-amber-700',
+                        'reprovada'                => 'bg-red-100 text-red-700',
+                        'encerrada_autoridade'     => 'bg-red-100 text-red-700',
+                        'aguardando_ti'            => 'bg-indigo-100 text-indigo-700',
+                        'aguardando_custo'         => 'bg-amber-100 text-amber-700',
+                        'aguardando_recursos'      => 'bg-amber-100 text-amber-700',
+                        'em_divulgacao'            => 'bg-green-100 text-green-700',
+                        'em_selecao'               => 'bg-green-100 text-green-700',
+                        'aguardando_documentacao'  => 'bg-indigo-100 text-indigo-700',
+                        'agendando_exame'          => 'bg-indigo-100 text-indigo-700',
+                        'aguardando_inicio'        => 'bg-indigo-100 text-indigo-700',
+                        'inicio_reagendado'        => 'bg-amber-100 text-amber-700',
+                        'preenchida'               => 'bg-slate-200 text-slate-600',
+                        'cancelada'                => 'bg-red-100 text-red-700',
+                    ]" :labels="[
+                        'rascunho'                 => 'Rascunho',
+                        'aguardando_aprovacao'     => 'Aguardando aprovação',
+                        'aprovada_com_adendo'      => 'Aprovada com adendo',
+                        'reprovada'                => 'Reprovada',
+                        'encerrada_autoridade'     => 'Encerrada pela Autoridade',
+                        'aguardando_ti'            => 'Aguardando TI',
+                        'aguardando_custo'         => 'Aguardando aprov. de custo',
+                        'aguardando_recursos'      => 'Aguardando recursos',
+                        'em_divulgacao'            => 'Em divulgação',
+                        'em_selecao'               => 'Em seleção',
+                        'aguardando_documentacao'  => 'Aguardando documentação',
+                        'agendando_exame'          => 'Agendando exame',
+                        'aguardando_inicio'        => 'Aguardando início',
+                        'inicio_reagendado'        => 'Início reagendado',
+                        'preenchida'               => 'Preenchida',
+                        'cancelada'                => 'Cancelada',
+                    ]" />
+                </div>
+                <div class="mt-3 flex flex-wrap items-center gap-1.5">
+                    @can('enviarParaAprovacao', $vaga)
+                        <button wire:click="enviarParaAprovacao({{ $vaga->id }})" class="font-medium text-indigo-600 hover:text-indigo-800">Enviar p/ aprovação</button>
+                    @endcan
+
+                    @can('decidirAprovacao', $vaga)
+                        <button wire:click="aprovar({{ $vaga->id }})" class="font-medium text-green-600 hover:text-green-800">Aprovar</button>
+                        <button wire:click="abrirModal({{ $vaga->id }}, 'aprovar_adendo')" class="font-medium text-amber-600 hover:text-amber-800">Aprovar c/ adendo</button>
+                        <button wire:click="abrirModal({{ $vaga->id }}, 'reprovar')" class="font-medium text-red-600 hover:text-red-800">Reprovar</button>
+                    @endcan
+
+                    @can('reconhecerAdendo', $vaga)
+                        <button wire:click="reconhecerAdendo({{ $vaga->id }})" class="font-medium text-indigo-600 hover:text-indigo-800">Reconhecer adendo</button>
+                    @endcan
+
+                    @can('informarDisponibilidadeTi', $vaga)
+                        <button wire:click="confirmarDisponibilidadeTi({{ $vaga->id }})" class="font-medium text-green-600 hover:text-green-800">TI: disponível</button>
+                        <button wire:click="abrirModal({{ $vaga->id }}, 'ti_prazo')" class="font-medium text-amber-600 hover:text-amber-800">TI: só prazo</button>
+                        <button wire:click="abrirModal({{ $vaga->id }}, 'ti_custo')" class="font-medium text-amber-600 hover:text-amber-800">TI: custo+prazo</button>
+                    @endcan
+
+                    @can('decidirCusto', $vaga)
+                        <button wire:click="abrirModal({{ $vaga->id }}, 'custo_aprovar')" class="font-medium text-green-600 hover:text-green-800">Aprovar custo</button>
+                        <button wire:click="abrirModal({{ $vaga->id }}, 'custo_reprovar')" class="font-medium text-red-600 hover:text-red-800">Reprovar custo</button>
+                    @endcan
+
+                    @can('confirmarDocumentacao', $vaga)
+                        <button wire:click="confirmarDocumentacao({{ $vaga->id }})" class="font-medium text-green-600 hover:text-green-800">Confirmar documentação</button>
+                    @endcan
+
+                    @can('registrarExame', $vaga)
+                        <button wire:click="abrirModal({{ $vaga->id }}, 'registrar_exame')" class="font-medium text-indigo-600 hover:text-indigo-800">Agendar exame</button>
+                    @endcan
+
+                    @can('confirmarInicio', $vaga)
+                        <button wire:click="confirmarInicio({{ $vaga->id }})" class="font-medium text-green-600 hover:text-green-800">Confirmar início</button>
+                        <button wire:click="abrirModal({{ $vaga->id }}, 'reagendar_inicio')" class="font-medium text-amber-600 hover:text-amber-800">Reagendar início</button>
+                    @endcan
+
+                    @can('vetar', $vaga)
+                        <button wire:click="abrirModal({{ $vaga->id }}, 'vetar')" class="font-medium text-red-600 hover:text-red-800">Vetar/Encerrar</button>
+                    @endcan
+
+                    @can('gerenciarEnvolvidos', $vaga)
+                        <button wire:click="abrirGerenciarEnvolvidos({{ $vaga->id }})" class="font-medium text-slate-600 hover:text-slate-800">Gerenciar envolvidos</button>
+                    @endcan
+
+                    @can('update', $vaga)
+                        <a href="{{ route('vagas.edit', $vaga) }}" wire:navigate class="font-medium text-indigo-600 hover:text-indigo-800">Editar</a>
+                    @endcan
+                    @can('delete', $vaga)
+                        <button wire:click="deletar({{ $vaga->id }})" wire:confirm="Confirma a remoção desta vaga?" class="font-medium text-red-600 hover:text-red-800">Remover</button>
+                    @endcan
+                </div>
+            </div>
+        @empty
+            @php $acaoVagaMobile = ''; @endphp
+            @can('create', App\Models\Vaga::class)
+                @php $acaoVagaMobile = '<a href=\"'.route('vagas.create').'\" wire:navigate class=\"inline-flex items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2\">+ Nova Vaga</a>'; @endphp
+            @endcan
+            <x-empty-state title="Nenhuma vaga encontrada" message="Abra uma nova vaga para começar." :action="$acaoVagaMobile" />
+        @endforelse
+    </div>
+
+    <div class="hidden md:block overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
         <table class="min-w-full divide-y divide-slate-200 text-sm">
             <thead class="bg-slate-50">
                 <tr>

@@ -88,8 +88,11 @@
             {{-- Valor --}}
             <div>
                 <label for="equipamento-valor" class="mb-1.5 block text-sm font-medium text-slate-700">Valor de Aquisição (R$)</label>
-                <input id="equipamento-valor" wire:model="valor_aquisicao" type="number" step="0.01" min="0" inputmode="decimal"
-                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+                <div class="relative">
+                    <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-sm text-slate-500" aria-hidden="true">R$</span>
+                    <input id="equipamento-valor" wire:model="valor_aquisicao" type="number" step="0.01" min="0" inputmode="decimal"
+                        class="w-full rounded-lg border border-slate-300 pl-10 pr-3 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+                </div>
             </div>
 
             {{-- Garantia --}}
@@ -113,8 +116,10 @@
                 class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50">Cancelar</a>
             <button type="submit"
                 class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+                wire:loading.attr="disabled" wire:target="salvar"
                 wire:loading.class="opacity-75 cursor-wait">
-                {{ $this->equipamento?->exists ? 'Atualizar' : 'Cadastrar' }}
+                <span wire:loading.remove wire:target="salvar">{{ $this->equipamento?->exists ? 'Atualizar' : 'Cadastrar' }}</span>
+                <span wire:loading wire:target="salvar">Salvando…</span>
             </button>
         </div>
     </form>

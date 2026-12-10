@@ -13,7 +13,60 @@
 {{-- Contagem --}}
 <p class="mb-3 text-sm text-slate-500">{{ $desligamentos->total() }} processo(s) encontrado(s)</p>
 
-<div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
+{{-- Mobile: cards --}}
+<div class="md:hidden space-y-3">
+    @forelse ($desligamentos as $desligamento)
+        <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                    <p class="font-medium text-sm text-slate-800">{{ $desligamento->colaborador->name }}</p>
+                    <p class="text-xs text-slate-500 capitalize">
+                        @if ($desligamento->motivoVisivelPara(auth()->user()))
+                            {{ str_replace('_', ' ', $desligamento->motivo) }}
+                        @else
+                            <span class="text-slate-500 normal-case">Sigiloso</span>
+                        @endif
+                    </p>
+                    <p class="text-xs text-slate-500 tabular-nums">{{ $desligamento->data_desligamento->format('d/m/Y') }}</p>
+                </div>
+                <div class="flex flex-col items-end gap-1">
+                    <x-status-badge :status="$desligamento->status" :cores="[
+                        'pendente'  => 'bg-amber-100 text-amber-700',
+                        'aprovado'  => 'bg-indigo-100 text-indigo-700',
+                        'executado' => 'bg-green-100 text-green-700',
+                        'cancelado' => 'bg-red-100 text-red-700',
+                    ]" />
+                    @if ($desligamento->status === 'aprovado' && $desligamento->acesso_bloqueado_em)
+                        <p class="text-xs text-slate-500">Agendado: {{ $desligamento->acesso_bloqueado_em->format('d/m/Y H:i') }}</p>
+                    @endif
+                </div>
+            </div>
+            <div class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1">
+                @can('view', $desligamento)
+                    <a href="{{ route('desligamentos.show', $desligamento) }}" wire:navigate class="text-sm font-medium text-slate-600 underline decoration-slate-300 underline-offset-2 hover:text-slate-800 hover:decoration-slate-500 focus:outline-none focus-visible:rounded focus-visible:ring-2 focus-visible:ring-indigo-500">Detalhes</a>
+                @endcan
+                @can('aprovar', $desligamento)
+                    <button wire:click="abrirModal({{ $desligamento->id }}, 'aprovar')" class="text-sm font-medium text-green-600 underline decoration-green-300 underline-offset-2 hover:text-green-800 hover:decoration-green-500 focus:outline-none focus-visible:rounded focus-visible:ring-2 focus-visible:ring-indigo-500">Aprovar</button>
+                @endcan
+                @can('agendarRevogacao', $desligamento)
+                    <button wire:click="abrirModal({{ $desligamento->id }}, 'agendar')" class="text-sm font-medium text-indigo-600 underline decoration-indigo-300 underline-offset-2 hover:text-indigo-800 hover:decoration-indigo-500 focus:outline-none focus-visible:rounded focus-visible:ring-2 focus-visible:ring-indigo-500">Agendar revogação</button>
+                @endcan
+                @can('executar', $desligamento)
+                    <button wire:click="executar({{ $desligamento->id }})"
+                            wire:confirm="Confirma a revogação de todos os acessos deste colaborador agora? A conta será desativada e os equipamentos enviados para avaliação."
+                            class="text-sm font-medium text-orange-600 underline decoration-orange-300 underline-offset-2 hover:text-orange-800 hover:decoration-orange-500 focus:outline-none focus-visible:rounded focus-visible:ring-2 focus-visible:ring-indigo-500">Executar agora</button>
+                @endcan
+                @can('cancelar', $desligamento)
+                    <button wire:click="abrirModal({{ $desligamento->id }}, 'cancelar')" class="text-sm font-medium text-red-600 underline decoration-red-300 underline-offset-2 hover:text-red-800 hover:decoration-red-500 focus:outline-none focus-visible:rounded focus-visible:ring-2 focus-visible:ring-indigo-500">Cancelar</button>
+                @endcan
+            </div>
+        </div>
+    @empty
+        <x-empty-state title="Nenhum desligamento encontrado" message="Inicie um processo de desligamento a partir de uma vaga." />
+    @endforelse
+</div>
+
+<div class="hidden md:block overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
     <table class="min-w-full divide-y divide-slate-200 text-sm">
         <thead class="bg-slate-50">
             <tr>

@@ -108,8 +108,9 @@
         <div class="flex justify-end gap-3">
             <a href="{{ route('vagas.index') }}" wire:navigate
                class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50">Cancelar</a>
-            <button type="submit" class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2">
-                {{ $this->vaga?->exists ? 'Atualizar' : 'Salvar rascunho' }}
+            <button type="submit" class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2" wire:loading.attr="disabled" wire:target="salvar" wire:loading.class="opacity-75 cursor-wait">
+                <span wire:loading.remove wire:target="salvar">{{ $this->vaga?->exists ? 'Atualizar' : 'Salvar rascunho' }}</span>
+                <span wire:loading wire:target="salvar">Salvando…</span>
             </button>
         </div>
     </form>

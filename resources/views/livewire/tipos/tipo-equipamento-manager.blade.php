@@ -62,10 +62,16 @@
                             </td>
                             <td class="px-4 py-3">
                                 <div class="flex items-center justify-center gap-1">
-                                    <button wire:click="editar({{ $tipo->id }})" class="font-medium text-indigo-600 hover:text-indigo-800">Editar</button>
+                                    <x-icon-button label="Editar {{ $tipo->nome }}" color="indigo">
+                                        <x-icon name="pencil" class="h-4 w-4" />
+                                    </x-icon-button>
+                                    <button wire:click="editar({{ $tipo->id }})" class="sr-only">Editar</button>
+                                    <x-icon-button label="Remover {{ $tipo->nome }}" color="red">
+                                        <x-icon name="trash" class="h-4 w-4" />
+                                    </x-icon-button>
                                     <button wire:click="deletar({{ $tipo->id }})"
                                             wire:confirm="Confirma a remoção do tipo {{ $tipo->nome }}?"
-                                            class="font-medium text-red-600 hover:text-red-800">Remover</button>
+                                            class="sr-only">Remover</button>
                                 </div>
                             </td>
                         </tr>
