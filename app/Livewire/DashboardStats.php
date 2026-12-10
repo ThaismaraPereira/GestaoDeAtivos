@@ -30,7 +30,8 @@ class DashboardStats extends Component
         'ativar' => 'ativou',
         'desativar' => 'desativou',
         'desativar_conta' => 'desativou a conta de',
-        'devolucao_por_desligamento' => 'devolveu ao estoque',
+        'devolucao_por_desligamento' => 'enviou para avaliação',
+        'avaliar_devolucao' => 'avaliou a devolução de',
         'desvinculacao_por_desligamento' => 'desvinculou',
         'sincronizar_perfis' => 'atualizou os perfis de',
         'confiar_dispositivo' => 'confiou em um novo dispositivo para',
@@ -56,6 +57,7 @@ class DashboardStats extends Component
         'disponivel' => 'bg-slate-400',
         'em_uso' => 'bg-indigo-500',
         'manutencao' => 'bg-amber-500',
+        'aguardando_avaliacao' => 'bg-orange-500',
         'descartado' => 'bg-slate-300',
     ];
 
@@ -63,6 +65,7 @@ class DashboardStats extends Component
         'disponivel' => 'Disponível',
         'em_uso' => 'Em uso',
         'manutencao' => 'Manutenção',
+        'aguardando_avaliacao' => 'Aguardando avaliação',
         'descartado' => 'Descartado',
     ];
 
@@ -122,6 +125,7 @@ class DashboardStats extends Component
                 $this->card('Equipamentos cadastrados', Equipamento::count(), 'monitor', 'slate'),
                 $this->card('Equipamentos em uso', Equipamento::where('status', 'em_uso')->count(), 'monitor', 'indigo'),
                 $this->card('Em manutenção', Equipamento::where('status', 'manutencao')->count(), 'alert-triangle', 'amber'),
+                $this->card('Aguardando avaliação', Equipamento::where('status', 'aguardando_avaliacao')->count(), 'clock', 'amber'),
                 $this->card('Garantias vencendo (30 dias)', $garantiasVencendo, 'alert-triangle'),
                 $this->card('Licenças vencendo (30 dias)', $licencasVencendo, 'alert-triangle'),
                 $this->card('Chips ativos', Chip::where('status', 'ativo')->count(), 'device-mobile', 'green'),
@@ -252,6 +256,10 @@ class DashboardStats extends Component
     private function atividadesRecentes(): array
     {
         return LogAuditoria::with('usuario')
+            // Histórico de uso é derivado da troca de responsável, que já
+            // aparece no feed como "atualizou um equipamento" — sem este
+            // filtro, cada atribuição abriria/fecharia encheria a lista.
+            ->where('entidade', '!=', 'EquipamentoAtribuicao')
             ->latest('created_at')
             ->take(8)
             ->get()

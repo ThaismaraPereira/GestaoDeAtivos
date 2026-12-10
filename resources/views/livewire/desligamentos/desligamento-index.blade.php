@@ -64,7 +64,7 @@
                                 @endcan
                                 @can('executar', $desligamento)
                                     <button wire:click="executar({{ $desligamento->id }})"
-                                            wire:confirm="Confirma a revogação de todos os acessos deste colaborador agora? A conta será desativada e os equipamentos devolvidos ao estoque."
+                                            wire:confirm="Confirma a revogação de todos os acessos deste colaborador agora? A conta será desativada e os equipamentos enviados para avaliação."
                                             class="font-medium text-orange-600 hover:text-orange-800">Executar agora</button>
                                 @endcan
                                 @can('cancelar', $desligamento)

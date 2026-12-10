@@ -65,7 +65,8 @@ class DesligamentoRevogacaoTest extends TestCase
         $this->assertFalse($colaborador->fresh()->ativo);
 
         $equipamento = $equipamento->fresh();
-        $this->assertSame('disponivel', $equipamento->status);
+        // Objetivo específico (b): não volta direto ao estoque — passa pela avaliação de devolução.
+        $this->assertSame('aguardando_avaliacao', $equipamento->status);
         $this->assertNull($equipamento->usuario_id);
 
         $chip = $chip->fresh();

@@ -72,7 +72,7 @@ class DesligamentoIndex extends Component
         $this->authorize('executar', $desligamento);
 
         DesligamentoFlowService::executar($desligamento, auth()->user());
-        session()->flash('sucesso', 'Acessos revogados. Conta do colaborador desativada e equipamentos devolvidos ao estoque.');
+        session()->flash('sucesso', 'Acessos revogados. Conta do colaborador desativada e equipamentos enviados para avaliação.');
     }
 
     /** RF24: TI agenda a revogação pra uma data/hora futura — execução automática via scheduler. */

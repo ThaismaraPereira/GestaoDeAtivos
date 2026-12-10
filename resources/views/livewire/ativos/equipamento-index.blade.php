@@ -27,6 +27,7 @@
             <option value="disponivel">Disponível</option>
             <option value="em_uso">Em uso</option>
             <option value="manutencao">Manutenção</option>
+            <option value="aguardando_avaliacao">Aguardando avaliação</option>
             <option value="descartado">Descartado</option>
         </select>
 
@@ -64,11 +65,13 @@
                                 'disponivel' => 'bg-green-100 text-green-700',
                                 'em_uso'     => 'bg-indigo-100 text-indigo-700',
                                 'manutencao' => 'bg-yellow-100 text-yellow-700',
+                                'aguardando_avaliacao' => 'bg-amber-100 text-amber-800',
                                 'descartado' => 'bg-red-100 text-red-700',
                             ]" :labels="[
                                 'disponivel' => 'Disponível',
                                 'em_uso'     => 'Em uso',
                                 'manutencao' => 'Manutenção',
+                                'aguardando_avaliacao' => 'Aguardando avaliação',
                                 'descartado' => 'Descartado',
                             ]" />
                         </td>

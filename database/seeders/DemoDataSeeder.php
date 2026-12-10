@@ -6,6 +6,7 @@ use App\Models\Candidatura;
 use App\Models\Chip;
 use App\Models\Desligamento;
 use App\Models\Equipamento;
+use App\Models\EquipamentoAtribuicao;
 use App\Models\EquipamentoManutencao;
 use App\Models\Licenca;
 use App\Models\PesquisaSatisfacao;
@@ -45,6 +46,7 @@ class DemoDataSeeder extends Seeder
 
         Auth::login($usuarios['admin']);
         $equipamentos = $this->criarEquipamentos($usuarios, $tipos);
+        $this->criarHistoricoDeUso($usuarios, $equipamentos);
         $this->criarLicencas();
         $this->criarChips($usuarios, $equipamentos);
 
@@ -237,7 +239,7 @@ class DemoDataSeeder extends Seeder
             ],
             'notebook_rodrigo' => [
                 // Fica com Rodrigo até o desligamento concluído (ver
-                // criarDesligamentoConcluido) devolvê-lo ao estoque — RF25.
+                // criarDesligamentoConcluido) enviá-lo para avaliação — RF25.
                 'patrimonio' => 'PAT-000009',
                 'tipo' => 'Notebook',
                 'marca' => 'Dell',
@@ -248,6 +250,20 @@ class DemoDataSeeder extends Seeder
                 'data_aquisicao' => now()->subMonths(14),
                 'valor_aquisicao' => 4900,
                 'garantia_ate' => now()->addMonths(10),
+            ],
+            'notebook_devolvido' => [
+                // Objetivo específico (b): exemplo de equipamento devolvido
+                // que aguarda a avaliação do TI antes de voltar ao estoque.
+                'patrimonio' => 'PAT-000010',
+                'tipo' => 'Notebook',
+                'marca' => 'Lenovo',
+                'modelo' => 'ThinkPad L14',
+                'numero_serie' => 'SN-LN010',
+                'status' => 'aguardando_avaliacao',
+                'usuario_id' => null,
+                'data_aquisicao' => now()->subMonths(20),
+                'valor_aquisicao' => 5300,
+                'garantia_ate' => now()->addMonths(4),
             ],
         ];
 
@@ -282,6 +298,68 @@ class DemoDataSeeder extends Seeder
         }
 
         return $equipamentos;
+    }
+
+    /**
+     * Objetivo específico (b): histórico de uso de exemplo. O observer de
+     * Equipamento já cria a atribuição aberta no cadastro; aqui acrescentamos
+     * um uso anterior encerrado e o caso do equipamento devolvido (que já
+     * veio sem responsável, então não gera atribuição automática).
+     *
+     * forceCreate: registros históricos precisam de datas passadas.
+     *
+     * @param array<string, User> $usuarios
+     * @param array<string, Equipamento> $equipamentos
+     */
+    private function criarHistoricoDeUso(array $usuarios, array $equipamentos): void
+    {
+        $historico = [
+            // Notebook do João: usado antes pela Mariana, devolvido na troca.
+            [
+                'equipamento' => $equipamentos['notebook_joao'],
+                'usuario' => $usuarios['mariana'],
+                'inicio' => now()->subMonths(14),
+                'fim' => now()->subMonths(2),
+                'motivo' => 'troca de responsável',
+            ],
+            // Equipamento devolvido (aguardando avaliação): último uso do Felipe.
+            [
+                'equipamento' => $equipamentos['notebook_devolvido'],
+                'usuario' => $usuarios['felipe'],
+                'inicio' => now()->subMonths(18),
+                'fim' => now()->subDays(6),
+                'motivo' => 'devolução por desligamento',
+            ],
+        ];
+
+        foreach ($historico as $linha) {
+            // Guarda contra duplicação ao rodar o seeder mais de uma vez.
+            $jaExiste = EquipamentoAtribuicao::where('equipamento_id', $linha['equipamento']->id)
+                ->where('usuario_id', $linha['usuario']->id)
+                ->whereNotNull('fim')
+                ->exists();
+
+            if ($jaExiste) {
+                continue;
+            }
+
+            EquipamentoAtribuicao::forceCreate([
+                'equipamento_id' => $linha['equipamento']->id,
+                'usuario_id' => $linha['usuario']->id,
+                'registrado_por' => $usuarios['admin']->id,
+                'inicio' => $linha['inicio'],
+                'fim' => $linha['fim'],
+                'motivo' => $linha['motivo'],
+                'created_at' => $linha['inicio'],
+                'updated_at' => $linha['fim'],
+            ]);
+        }
+
+        // A atribuição aberta do João nasceu no seed (agora); recua o início
+        // para que o histórico case com o uso anterior da Mariana.
+        EquipamentoAtribuicao::where('equipamento_id', $equipamentos['notebook_joao']->id)
+            ->whereNull('fim')
+            ->update(['inicio' => now()->subMonths(2)]);
     }
 
     private function criarLicencas(): void

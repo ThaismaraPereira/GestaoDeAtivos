@@ -120,10 +120,13 @@ class DesligamentoFlowService
 
     /**
      * RF22/RF24/RF25: núcleo único de execução — bloqueia o acesso do
-     * colaborador, devolve os equipamentos ao estoque ('disponível') e
-     * desvincula os chips, seja a execução manual (RF22) ou automática
-     * via agendamento (RF24). Evita duplicar essa lógica sensível em dois
-     * lugares (DRY).
+     * colaborador, envia os equipamentos para avaliação de devolução
+     * ('aguardando_avaliacao', sem usuário) e desvincula os chips, seja a
+     * execução manual (RF22) ou automática via agendamento (RF24). Evita
+     * duplicar essa lógica sensível em dois lugares (DRY).
+     *
+     * Objetivo específico (b): não devolve direto ao estoque — o TI precisa
+     * avaliar se o dano é desgaste natural ou mau uso antes de liberar.
      */
     private static function realizarExecucao(Desligamento $desligamento, ?User $ator, string $acaoLog): void
     {
@@ -132,12 +135,13 @@ class DesligamentoFlowService
         // Elevação de privilégio: garante que o colaborador desligado não acesse mais o sistema.
         AuditLogService::atualizar($desligamento->colaborador, ['ativo' => false], 'desativar_conta');
 
-        // RF25: equipamentos em uso do colaborador voltam ao estoque automaticamente.
+        // RF25: equipamentos em uso do colaborador saem do estoque para avaliação.
+        // O observer de Equipamento fecha a atribuição aberta ao zerar usuario_id.
         $equipamentos = Equipamento::where('usuario_id', $desligamento->colaborador_id)
             ->where('status', 'em_uso')
             ->get();
         foreach ($equipamentos as $equipamento) {
-            AuditLogService::atualizar($equipamento, ['status' => 'disponivel', 'usuario_id' => null], 'devolucao_por_desligamento');
+            AuditLogService::atualizar($equipamento, ['status' => 'aguardando_avaliacao', 'usuario_id' => null], 'devolucao_por_desligamento');
         }
 
         // RF25: chips vinculados ao colaborador são desvinculados.
@@ -147,7 +151,7 @@ class DesligamentoFlowService
         }
 
         self::registrar($desligamento, $ator, $acaoLog, sprintf(
-            'Acessos revogados; %d equipamento(s) devolvido(s) ao estoque; %d chip(s) desvinculado(s).',
+            'Acessos revogados; %d equipamento(s) enviado(s) para avaliação; %d chip(s) desvinculado(s).',
             $equipamentos->count(),
             $chips->count(),
         ));

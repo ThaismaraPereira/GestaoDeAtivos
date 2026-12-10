@@ -40,4 +40,22 @@ class Equipamento extends Model
     {
         return $this->hasMany(EquipamentoManutencao::class)->latest('data_ocorrencia')->latest('created_at');
     }
+
+    /** Objetivo específico (b): períodos de uso por colaborador, mais recente primeiro. */
+    public function atribuicoes(): HasMany
+    {
+        return $this->hasMany(EquipamentoAtribuicao::class)->latest('inicio')->latest('id');
+    }
+
+    /** Total de dias de uso somando todas as atribuições (aberta conta até agora). */
+    public function tempoTotalDeUsoEmDias(): int
+    {
+        return (int) $this->atribuicoes->sum(fn (EquipamentoAtribuicao $atribuicao) => $atribuicao->duracaoEmDias());
+    }
+
+    /** Último colaborador que usou o equipamento — base da avaliação de devolução. */
+    public function ultimoUsuarioDaAtribuicao(): ?User
+    {
+        return $this->atribuicoes()->with('usuario')->first()?->usuario;
+    }
 }
