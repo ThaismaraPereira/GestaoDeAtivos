@@ -93,4 +93,73 @@
             </button>
         </div>
     </form>
+
+    @if ($this->licenca?->exists)
+        @can('update', $this->licenca)
+        {{-- Seção Atribuições --}}
+        <div class="mt-8 rounded-md border border-stone-200 bg-white p-6 sm:p-8">
+            <h2 class="text-lg font-semibold text-stone-900">Atribuições</h2>
+            <p class="mt-1 text-sm text-stone-500">
+                Uso: {{ $this->licenca->atribuicoesAtivas()->count() }} de {{ $this->licenca->quantidade_total }} assento(s)
+                @if ($this->licenca->isExpirada())
+                    <span class="text-red-600 font-medium">— licença vencida</span>
+                @endif
+            </p>
+
+            {{-- Lista de atribuições ativas --}}
+            @php $ativas = $this->licenca->atribuicoes()->whereNull('liberada_em')->get(); @endphp
+            @if ($ativas->isNotEmpty())
+                <div class="mt-4 divide-y divide-stone-100">
+                    @foreach ($ativas as $atribuicao)
+                        <div class="flex items-center justify-between py-3">
+                            <div class="text-sm text-stone-700">
+                                @if ($atribuicao->equipamento_id)
+                                    <span class="font-mono">{{ $atribuicao->equipamento->patrimonio ?? 'Equipamento #'.$atribuicao->equipamento_id }}</span>
+                                    @if ($atribuicao->usuario_id)
+                                        <span class="text-stone-500">— {{ $atribuicao->usuario->name ?? 'Usuário #'.$atribuicao->usuario_id }}</span>
+                                    @endif
+                                @elseif ($atribuicao->usuario_id)
+                                    {{ $atribuicao->usuario->name ?? 'Usuário #'.$atribuicao->usuario_id }}
+                                @endif
+                                <span class="text-xs text-stone-400 ml-2">{{ $atribuicao->atribuida_em->format('d/m/Y H:i') }}</span>
+                            </div>
+                            <button type="button" wire:click="liberar({{ $atribuicao->id }})" wire:confirm="Liberar esta atribuição?" class="text-sm font-medium text-red-600 hover:text-red-800">Liberar</button>
+                        </div>
+                    @endforeach
+                </div>
+            @else
+                <p class="mt-3 text-sm text-stone-500">Nenhuma atribuição ativa.</p>
+            @endif
+
+            {{-- Formulário de nova atribuição --}}
+            @if (!$this->licenca->isExpirada() && $ativas->count() < $this->licenca->quantidade_total)
+                <form wire:submit="atribuir" class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-end">
+                    <div class="flex-1 min-w-0">
+                        <label for="atr-equip" class="mb-1.5 block text-xs font-medium text-stone-600">Equipamento</label>
+                        <select wire:model="atribuir_equipamento_id" id="atr-equip"
+                                class="w-full rounded-md border border-stone-300 pl-3 pr-10 py-2 text-sm transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-amber-400/40">
+                            <option value="">— selecionar —</option>
+                            @foreach ($equipamentos as $eq)
+                                <option value="{{ $eq->id }}">{{ $eq->patrimonio }} ({{ $eq->marca }} {{ $eq->modelo }})</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <label for="atr-user" class="mb-1.5 block text-xs font-medium text-stone-600">Usuário</label>
+                        <select wire:model="atribuir_usuario_id" id="atr-user"
+                                class="w-full rounded-md border border-stone-300 pl-3 pr-10 py-2 text-sm transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-amber-400/40">
+                            <option value="">— selecionar —</option>
+                            @foreach ($usuarios as $u)
+                                <option value="{{ $u->id }}">{{ $u->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <button type="submit" class="rounded-md bg-brand-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-800">Atribuir</button>
+                </form>
+                @error('atribuir_equipamento_id') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                @error('atribuir_usuario_id') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+            @endif
+        </div>
+        @endcan
+    @endif
 </div>

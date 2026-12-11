@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Licenca extends Model
 {
@@ -33,9 +35,25 @@ class Licenca extends Model
         'valor' => 'decimal:2',
     ];
 
+    public function atribuicoes(): HasMany
+    {
+        return $this->hasMany(LicencaAtribuicao::class);
+    }
+
+    /** Atribuições ativas (liberada_em nula). */
+    public function atribuicoesAtivas(): HasMany
+    {
+        return $this->hasMany(LicencaAtribuicao::class)->whereNull('liberada_em');
+    }
+
+    /**
+     * Assentos livres. quantidade_em_uso é mantida pelo LicencaAtribuicaoService
+     * (incrementa ao atribuir, decrementa ao liberar), preservando o uso legado
+     * informado manualmente antes das atribuições existirem.
+     */
     public function getQuantidadeDisponivel(): int
     {
-        return $this->quantidade_total - $this->quantidade_em_uso;
+        return max(0, $this->quantidade_total - $this->quantidade_em_uso);
     }
 
     public function isExpirada(): bool

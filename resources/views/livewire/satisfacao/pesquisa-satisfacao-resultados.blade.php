@@ -7,18 +7,18 @@
         <a href="{{ route('pesquisa-satisfacao.index') }}" wire:navigate class="inline-flex items-center gap-1 text-sm font-medium text-stone-500 hover:text-stone-700">← Responder pesquisa</a>
     </div>
 
-    <div class="mb-6 grid grid-cols-1 gap-5 sm:grid-cols-3">
-        <div class="rounded-md border border-stone-200 bg-white p-6">
-            <p class="text-sm font-medium text-stone-500">Total de respostas</p>
-            <p class="mt-1.5 text-2xl font-bold text-stone-900 tabular-nums">{{ $total }}</p>
+    <div class="grid grid-cols-1 gap-px bg-stone-200 sm:grid-cols-3">
+        <div class="bg-white px-5 py-4">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-stone-500">Total de respostas</p>
+            <p class="mt-1.5 font-mono text-3xl font-semibold tabular-nums text-stone-900">{{ $total }}</p>
         </div>
-        <div class="rounded-md border border-stone-200 bg-white p-6">
-            <p class="text-sm font-medium text-stone-500">Usuários cadastrados</p>
-            <p class="mt-1.5 text-2xl font-bold text-stone-900 tabular-nums">{{ $totalUsuarios }}</p>
+        <div class="bg-white px-5 py-4">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-stone-500">Usuários cadastrados</p>
+            <p class="mt-1.5 font-mono text-3xl font-semibold tabular-nums text-stone-900">{{ $totalUsuarios }}</p>
         </div>
-        <div class="rounded-md border border-stone-200 bg-white p-6">
-            <p class="text-sm font-medium text-stone-500">Taxa de participação</p>
-            <p class="mt-1.5 text-2xl font-bold text-stone-900 tabular-nums">
+        <div class="bg-white px-5 py-4">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-stone-500">Taxa de participação</p>
+            <p class="mt-1.5 font-mono text-3xl font-semibold tabular-nums text-stone-900">
                 {{ $totalUsuarios > 0 ? min(100, round(($total / $totalUsuarios) * 100, 1)) : 0 }}%
             </p>
         </div>

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Equipamento extends Model
@@ -45,6 +46,14 @@ class Equipamento extends Model
     public function atribuicoes(): HasMany
     {
         return $this->hasMany(EquipamentoAtribuicao::class)->latest('inicio')->latest('id');
+    }
+
+    /** Licenças atribuídas a este equipamento. */
+    public function licencas(): BelongsToMany
+    {
+        return $this->belongsToMany(Licenca::class, 'licenca_atribuicoes')
+            ->withPivot('usuario_id', 'atribuida_em', 'liberada_em')
+            ->withTimestamps();
     }
 
     /** Total de dias de uso somando todas as atribuições (aberta conta até agora). */

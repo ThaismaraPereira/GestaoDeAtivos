@@ -279,7 +279,13 @@ class VagaIndex extends Component
             ->orderByDesc('created_at')
             ->paginate(15);
 
-        return view('livewire.vagas.vaga-index', compact('vagas'))
+        $user = auth()->user();
+        $temAcoes = $user->hasAnyRole([
+            Roles::GESTOR, Roles::APROVADOR, Roles::RH_PRINCIPAL,
+            Roles::RH_SECUNDARIO, Roles::AUTORIDADE, Roles::ADMIN_TI,
+        ]);
+
+        return view('livewire.vagas.vaga-index', compact('vagas', 'temAcoes'))
             ->layout('layouts.app', ['title' => 'Vagas']);
     }
 }

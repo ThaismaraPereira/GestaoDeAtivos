@@ -18,8 +18,8 @@
 @endif
 
 {{-- Filtros --}}
-<div class="mb-4 flex flex-wrap items-end gap-3">
-    <div class="min-w-0 flex-1 sm:max-w-xs">
+<div class="mb-4 flex flex-col gap-3">
+    <div>
         <label for="chip-busca" class="mb-1.5 block text-sm font-medium text-stone-700">Buscar</label>
         <div class="relative">
             <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-stone-400" aria-hidden="true">
@@ -30,26 +30,26 @@
                    class="w-full rounded-md border border-stone-300 pl-9 py-2.5 text-sm transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-amber-400/40" />
         </div>
     </div>
-
-    <div>
-        <label for="chip-status" class="mb-1.5 block text-sm font-medium text-stone-700">Status</label>
-        <select wire:model.live="filterStatus" id="chip-status"
-                class="rounded-md border border-stone-300 pl-3 pr-10 py-2.5 text-sm transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-amber-400/40">
-            <option value="">Todos os status</option>
-            <option value="ativo">Ativo</option>
-            <option value="inativo">Inativo</option>
-            <option value="suspenso">Suspenso</option>
-        </select>
-    </div>
-
-    <div>
-        <label for="chip-situacao" class="mb-1.5 block text-sm font-medium text-stone-700">Situação do contrato</label>
-        <select wire:model.live="filterSituacao" id="chip-situacao"
-                class="rounded-md border border-stone-300 pl-3 pr-10 py-2.5 text-sm transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-amber-400/40">
-            <option value="">Todas as situações</option>
-            <option value="com_fidelidade">Com fidelidade</option>
-            <option value="livre_para_cancelar">Livre para cancelar</option>
-        </select>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+            <label for="chip-status" class="mb-1.5 block text-sm font-medium text-stone-700">Status</label>
+            <select wire:model.live="filterStatus" id="chip-status"
+                    class="w-full rounded-md border border-stone-300 pl-3 pr-10 py-2.5 text-sm transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-amber-400/40">
+                <option value="">Todos os status</option>
+                <option value="ativo">Ativo</option>
+                <option value="inativo">Inativo</option>
+                <option value="suspenso">Suspenso</option>
+            </select>
+        </div>
+        <div>
+            <label for="chip-situacao" class="mb-1.5 block text-sm font-medium text-stone-700">Situação do contrato</label>
+            <select wire:model.live="filterSituacao" id="chip-situacao"
+                    class="w-full rounded-md border border-stone-300 pl-3 pr-10 py-2.5 text-sm transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-amber-400/40">
+                <option value="">Todas as situações</option>
+                <option value="com_fidelidade">Com fidelidade</option>
+                <option value="livre_para_cancelar">Livre para cancelar</option>
+            </select>
+        </div>
     </div>
 </div>
 

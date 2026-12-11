@@ -40,6 +40,10 @@
                     <div class="min-w-0">
                         <p class="font-medium text-sm text-stone-800 truncate">{{ $licenca->software }} @if($licenca->versao) <span class="text-stone-500">v{{ $licenca->versao }}</span> @endif</p>
                         <p class="text-xs text-stone-500 capitalize">{{ str_replace('_', ' ', $licenca->tipo) }} · {{ $licenca->quantidade_em_uso }} / {{ $licenca->quantidade_total }} em uso</p>
+                        <div class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-stone-100">
+                            @php $pct = $licenca->quantidade_total > 0 ? ($licenca->quantidade_em_uso / $licenca->quantidade_total) * 100 : 0; @endphp
+                            <div class="h-full rounded-full {{ $pct >= 100 ? 'bg-red-500' : ($pct >= 80 ? 'bg-amber-500' : 'bg-brand-500') }}" style="width: {{ min($pct, 100) }}%"></div>
+                        </div>
                         <p class="text-xs text-stone-500">{{ $licenca->fornecedor ?? '—' }}</p>
                     </div>
                     @if ($licenca->validade)
@@ -92,8 +96,14 @@
                     <tr class="hover:bg-stone-50">
                         <td class="px-4 py-3">{{ $licenca->software }} @if($licenca->versao) <span class="text-stone-500">v{{ $licenca->versao }}</span> @endif</td>
                         <td class="px-4 py-3 capitalize">{{ str_replace('_', ' ', $licenca->tipo) }}</td>
-                        <td class="px-4 py-3 tabular-nums">
-                            {{ $licenca->quantidade_em_uso }} / {{ $licenca->quantidade_total }}
+                        <td class="px-4 py-3">
+                            <div class="flex flex-col gap-1">
+                                <span class="tabular-nums text-xs">{{ $licenca->quantidade_em_uso }} / {{ $licenca->quantidade_total }}</span>
+                                @php $pct = $licenca->quantidade_total > 0 ? ($licenca->quantidade_em_uso / $licenca->quantidade_total) * 100 : 0; @endphp
+                                <div class="h-1.5 w-24 overflow-hidden rounded-full bg-stone-100">
+                                    <div class="h-full rounded-full {{ $pct >= 100 ? 'bg-red-500' : ($pct >= 80 ? 'bg-amber-500' : 'bg-brand-500') }}" style="width: {{ min($pct, 100) }}%"></div>
+                                </div>
+                            </div>
                         </td>
                         <td class="px-4 py-3">{{ $licenca->fornecedor ?? '—' }}</td>
                         <td class="px-4 py-3 tabular-nums">

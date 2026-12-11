@@ -177,7 +177,9 @@
                     <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-stone-500">Departamento</th>
                     <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-stone-500">Status</th>
                     <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-stone-500">Candidaturas</th>
+                    @if ($temAcoes)
                     <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-stone-500">Ações</th>
+                    @endif
                 </tr>
             </thead>
             <tbody class="divide-y divide-stone-100">
@@ -227,6 +229,7 @@
                                 {{ $vaga->candidaturas_count }} candidato(s)
                             </a>
                         </td>
+                        @if ($temAcoes)
                         <td class="px-4 py-3">
                             <div class="flex flex-wrap items-center gap-1.5">
                                 @can('enviarParaAprovacao', $vaga)
@@ -283,10 +286,11 @@
                                 @endcan
                             </div>
                         </td>
+                        @endif
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5">
+                        <td colspan="{{ $temAcoes ? 5 : 4 }}">
                             @php $acaoVaga = ''; @endphp
                             @can('create', App\Models\Vaga::class)
                                 @php $acaoVaga = '<a href=\"'.route('vagas.create').'\" wire:navigate class=\"inline-flex items-center justify-center gap-1.5 rounded-md bg-brand-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-1\">+ Nova Vaga</a>'; @endphp

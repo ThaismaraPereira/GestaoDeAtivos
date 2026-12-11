@@ -7,6 +7,7 @@ use App\Models\Desligamento;
 use App\Models\DesligamentoAuditLog;
 use App\Models\Equipamento;
 use App\Models\User;
+use App\Services\LicencaAtribuicaoService;
 use App\Support\Roles;
 
 /**
@@ -150,10 +151,14 @@ class DesligamentoFlowService
             AuditLogService::atualizar($chip, ['status' => 'inativo', 'usuario_id' => null, 'equipamento_id' => null], 'desvinculacao_por_desligamento');
         }
 
+        // Licenças atribuídas ao colaborador são liberadas.
+        $licencasLiberadas = LicencaAtribuicaoService::liberarPorUsuario($desligamento->colaborador_id);
+
         self::registrar($desligamento, $ator, $acaoLog, sprintf(
-            'Acessos revogados; %d equipamento(s) enviado(s) para avaliação; %d chip(s) desvinculado(s).',
+            'Acessos revogados; %d equipamento(s) enviado(s) para avaliação; %d chip(s) desvinculado(s); %d licença(s) liberada(s).',
             $equipamentos->count(),
             $chips->count(),
+            $licencasLiberadas,
         ));
     }
 

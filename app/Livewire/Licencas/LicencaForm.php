@@ -4,6 +4,8 @@ namespace App\Livewire\Licencas;
 
 use App\Models\Licenca;
 use App\Services\AuditLogService;
+use App\Services\LicencaAtribuicaoService;
+use App\Models\LicencaAtribuicao;
 use Livewire\Component;
 
 class LicencaForm extends Component
@@ -21,6 +23,10 @@ class LicencaForm extends Component
     public string $validade           = '';
     public string $valor              = '';
     public string $observacoes        = '';
+
+    // Seção de atribuições
+    public ?int $atribuir_equipamento_id = null;
+    public ?int $atribuir_usuario_id     = null;
 
     protected function rules(): array
     {
@@ -82,11 +88,44 @@ class LicencaForm extends Component
         $this->redirect(route('licencas.index'), navigate: true);
     }
 
+    /** Atribui a licença a um equipamento ou usuário. */
+    public function atribuir(): void
+    {
+        $this->authorize('update', $this->licenca);
+
+        // ValidationException do service é tratada pelo Livewire e vira erro no formulário.
+        LicencaAtribuicaoService::atribuir(
+            $this->licenca,
+            $this->atribuir_equipamento_id,
+            $this->atribuir_usuario_id,
+        );
+
+        $this->reset(['atribuir_equipamento_id', 'atribuir_usuario_id']);
+        session()->flash('sucesso', 'Licença atribuída com sucesso.');
+    }
+
+    /** Libera uma atribuição ativa. */
+    public function liberar(int $atribuicaoId): void
+    {
+        $this->authorize('update', $this->licenca);
+
+        $atribuicao = LicencaAtribuicao::where('licenca_id', $this->licenca->id)
+            ->where('id', $atribuicaoId)
+            ->firstOrFail();
+
+        LicencaAtribuicaoService::liberar($atribuicao);
+
+        session()->flash('sucesso', 'Atribuição liberada com sucesso.');
+    }
+
     public function render()
     {
         $titulo = $this->licenca?->exists ? 'Editar Licença' : 'Nova Licença';
 
-        return view('livewire.licencas.licenca-form', compact('titulo'))
+        $equipamentos = \App\Models\Equipamento::orderBy('patrimonio')->get(['id', 'patrimonio', 'marca', 'modelo']);
+        $usuarios = \App\Models\User::orderBy('name')->get(['id', 'name']);
+
+        return view('livewire.licencas.licenca-form', compact('titulo', 'equipamentos', 'usuarios'))
             ->layout('layouts.app', ['title' => $titulo]);
     }
 }

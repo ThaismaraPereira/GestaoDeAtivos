@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class User extends Authenticatable
@@ -86,5 +87,13 @@ class User extends Authenticatable
     public function dispositivosConfiaveis(): HasMany
     {
         return $this->hasMany(DispositivoConfiavel::class, 'usuario_id');
+    }
+
+    /** Licenças atribuídas diretamente ao usuário (por_usuario). */
+    public function licencas(): BelongsToMany
+    {
+        return $this->belongsToMany(Licenca::class, 'licenca_atribuicoes')
+            ->withPivot('equipamento_id', 'atribuida_em', 'liberada_em')
+            ->withTimestamps();
     }
 }
