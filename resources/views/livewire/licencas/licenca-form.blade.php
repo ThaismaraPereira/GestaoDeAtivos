@@ -100,7 +100,7 @@
         <div class="mt-8 rounded-md border border-stone-200 bg-white p-6 sm:p-8">
             <h2 class="text-lg font-semibold text-stone-900">Atribuições</h2>
             <p class="mt-1 text-sm text-stone-500">
-                Uso: {{ $this->licenca->atribuicoesAtivas()->count() }} de {{ $this->licenca->quantidade_total }} assento(s)
+                Uso: <span class="font-mono tabular-nums">{{ $this->licenca->quantidade_em_uso }} de {{ $this->licenca->quantidade_total }}</span> assento(s) · <span class="font-mono tabular-nums">{{ $this->licenca->atribuicoesAtivas()->count() }}</span> atribuído(s) a equipamento/usuário
                 @if ($this->licenca->isExpirada())
                     <span class="text-red-600 font-medium">— licença vencida</span>
                 @endif
