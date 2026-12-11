@@ -22,6 +22,11 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->alias([
             'twofactor' => \App\Http\Middleware\EnsureTwoFactorVerified::class,
+            // Conta desativada na API retorna 403 ao invés de redirecionar (aplicado após auth:sanctum nas rotas v1).
+            'api.active' => \App\Http\Middleware\EnsureApiUserIsActive::class,
+            // Abilities dos tokens Sanctum (leitura/escrita).
+            'ability' => \Laravel\Sanctum\Http\Middleware\CheckForAnyAbility::class,
+            'abilities' => \Laravel\Sanctum\Http\Middleware\CheckAbilities::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
