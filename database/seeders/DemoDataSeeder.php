@@ -23,7 +23,7 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Auth;
 
 /**
- * Popula o ambiente local com dados de exemplo da Satys (Planalto-PR) para
+ * Popula o ambiente local com dados de exemplo da Rline para
  * demonstração/apresentação: um usuário por perfil, equipamentos em
  * diferentes status (incluindo garantias vencendo, para o dashboard),
  * licenças, chips, uma vaga com candidaturas, um desligamento pendente e
@@ -522,7 +522,7 @@ class DemoDataSeeder extends Seeder
         $vaga = Vaga::firstOrCreate(
             ['titulo' => 'Analista de Suporte de TI Pleno', 'departamento' => 'Tecnologia da Informação'],
             [
-                'descricao' => 'Atendimento e suporte técnico de nível 2 para os colaboradores da Satys, incluindo gestão de equipamentos e acessos.',
+                'descricao' => 'Atendimento e suporte técnico de nível 2 para os colaboradores da Rline, incluindo gestão de equipamentos e acessos.',
                 'requisitos' => 'Experiência com Active Directory, redes, suporte a notebooks e impressoras. Desejável conhecimento em ITIL.',
                 'salario_min' => 3800,
                 'salario_max' => 5200,

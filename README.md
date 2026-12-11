@@ -1,6 +1,6 @@
 # Sistema Web para Gestão de Ativos de TI
 
-Sistema web desenvolvido como Trabalho de Conclusão de Curso (Atividades Extensionistas II) no Centro Universitário Internacional UNINTER, por Thaismara Laís Pereira (RU 4195961), para a empresa Satys (Planalto – Paraná).
+Sistema web desenvolvido como Trabalho de Conclusão de Curso (Atividade Extensionista I) no Centro Universitário Internacional UNINTER, por Thaismara Laís Pereira (RU 4195961), para a empresa Rline, cliente da primeira implantação e apresentação.
 
 O sistema integra três módulos:
 
