@@ -38,8 +38,8 @@ new #[Layout('layouts.guest')] class extends Component
 
 <div>
     <div class="mb-6">
-        <h1 class="text-2xl font-bold text-slate-900">Esqueceu a senha?</h1>
-        <p class="mt-1.5 text-sm text-slate-500">
+        <h1 class="text-2xl font-bold text-stone-900">Esqueceu a senha?</h1>
+        <p class="mt-1.5 text-sm text-stone-500">
             {{ __('Sem problemas. Informe seu e-mail e enviaremos um link para você escolher uma nova senha.') }}
         </p>
     </div>

@@ -48,7 +48,7 @@ class FormulariosConsistenciaTest extends TestCase
             ->get('/vagas/create')
             ->assertOk()
             // O botão de submit tem classe focus-visible.
-            ->assertSee('focus-visible:ring-indigo-500');
+            ->assertSee('focus-visible:ring-amber-400');
     }
 
     public function test_vaga_form_select_usa_pl_3_pr_10(): void

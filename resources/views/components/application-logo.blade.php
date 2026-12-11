@@ -1,8 +1,11 @@
-<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" {{ $attributes }}>
-    <rect x="2" y="3" width="20" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
-    <rect x="2" y="15" width="20" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
-    <circle cx="6" cy="6" r="1" fill="currentColor"/>
-    <circle cx="6" cy="18" r="1" fill="currentColor"/>
-    <path d="M12 9v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-    <path d="M9 12h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {{ $attributes }}>
+    <!-- Etiqueta patrimonial: corpo com ponta cortada, furo e código de barras (mesmo desenho do favicon) -->
+    <path d="M10 3h17a2 2 0 0 1 2 2v22a2 2 0 0 1-2 2H10L3 22V10z" fill="currentColor"/>
+    <circle cx="8.5" cy="16" r="2.2" fill="#0c2120"/>
+    <g fill="#fbbf24">
+        <rect x="13" y="8" width="2" height="16"/>
+        <rect x="16.5" y="8" width="1" height="16"/>
+        <rect x="19" y="8" width="2.5" height="16"/>
+        <rect x="23" y="8" width="1.2" height="16"/>
+    </g>
 </svg>

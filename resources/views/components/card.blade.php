@@ -10,16 +10,16 @@ Uso: <x-card>conteúdo</x-card> ou <x-card title="..." icon="...">conteúdo</x-c
 ])
 
 @php
-    $classes = "rounded-xl border border-slate-200 bg-white shadow-sm {$padding} {$class}";
+    $classes = "rounded-md border border-stone-200 bg-white {$padding} {$class}";
 @endphp
 
 <div {{ $attributes->merge(['class' => $classes]) }}>
     @if ($title)
         <div class="mb-4 flex items-center gap-2">
             @if ($icon)
-                <x-icon :name="$icon" class="h-4 w-4 text-slate-400" />
+                <x-icon :name="$icon" class="h-4 w-4 text-stone-400" />
             @endif
-            <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-500">{{ $title }}</h3>
+            <h3 class="text-sm font-semibold uppercase tracking-wider text-stone-500">{{ $title }}</h3>
         </div>
     @endif
     {{ $slot }}

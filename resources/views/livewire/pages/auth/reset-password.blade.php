@@ -71,8 +71,8 @@ new #[Layout('layouts.guest')] class extends Component
 
 <div>
     <div class="mb-6">
-        <h1 class="text-2xl font-bold text-slate-900">Redefinir senha</h1>
-        <p class="mt-1.5 text-sm text-slate-500">Escolha uma nova senha para sua conta.</p>
+        <h1 class="text-2xl font-bold text-stone-900">Redefinir senha</h1>
+        <p class="mt-1.5 text-sm text-stone-500">Escolha uma nova senha para sua conta.</p>
     </div>
 
     <form wire:submit="resetPassword" class="space-y-5">

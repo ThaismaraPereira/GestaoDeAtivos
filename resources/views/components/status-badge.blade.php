@@ -1,5 +1,11 @@
 @props(['status', 'cores' => [], 'labels' => []])
 
-<span {{ $attributes->merge(['class' => 'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset ring-black/5 ' . ($cores[$status] ?? 'bg-slate-100 text-slate-600')]) }}>
+@php
+    $baseClasses = 'inline-flex items-center gap-1.5 rounded-sm px-2 py-0.5 text-xs font-semibold';
+    $colorClasses = $cores[$status] ?? 'bg-stone-100 text-stone-600';
+@endphp
+
+<span {{ $attributes->merge(['class' => "{$baseClasses} {$colorClasses}"]) }}>
+    <span class="h-1.5 w-1.5 rounded-full bg-current opacity-80" aria-hidden="true"></span>
     {{ $labels[$status] ?? str_replace('_', ' ', ucfirst($status)) }}
 </span>

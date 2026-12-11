@@ -59,8 +59,8 @@ class DashboardCoresTest extends TestCase
             ->assertSee('Em uso')
             ->assertSee('Disponível')
             // As cores das barras devem aparecer como classes literais (não vazias).
-            ->assertSee('bg-indigo-500')
-            ->assertSee('bg-slate-400');
+            ->assertSee('bg-brand-500')
+            ->assertSee('bg-stone-400');
     }
 
     public function test_dashboard_barras_por_departamento_tem_cores_nao_vazias(): void
@@ -86,7 +86,7 @@ class DashboardCoresTest extends TestCase
             ->assertSee('Por departamento')
             ->assertSee('Tecnologia da Informação')
             // A legenda deve ter a cor da bolinha correspondente.
-            ->assertSee('bg-indigo-500');
+            ->assertSee('bg-brand-500');
     }
 
     public function test_dashboard_alerta_vencimentos_aparece_quando_ha_garantia_proxima(): void

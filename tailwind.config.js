@@ -14,7 +14,24 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['"IBM Plex Sans"', ...defaultTheme.fontFamily.sans],
+                mono: ['"IBM Plex Mono"', ...defaultTheme.fontFamily.mono],
+            },
+            // Identidade visual: verde-petróleo (etiqueta patrimonial) em vez do índigo padrão.
+            colors: {
+                brand: {
+                    50: '#eef7f6',
+                    100: '#d5ebe8',
+                    200: '#acd6d1',
+                    300: '#7bb9b3',
+                    400: '#4f9993',
+                    500: '#357d77',
+                    600: '#296660',
+                    700: '#23534f',
+                    800: '#1f4441',
+                    900: '#1c3a38',
+                    950: '#0c2120',
+                },
             },
         },
     },

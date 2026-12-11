@@ -54,11 +54,11 @@ class DashboardStats extends Component
     ];
 
     private const CORES_STATUS_EQUIPAMENTO = [
-        'disponivel' => 'bg-slate-400',
-        'em_uso' => 'bg-indigo-500',
+        'disponivel' => 'bg-stone-400',
+        'em_uso' => 'bg-brand-500',
         'manutencao' => 'bg-amber-500',
         'aguardando_avaliacao' => 'bg-orange-500',
-        'descartado' => 'bg-slate-300',
+        'descartado' => 'bg-stone-300',
     ];
 
     private const LABELS_STATUS_EQUIPAMENTO = [
@@ -71,8 +71,8 @@ class DashboardStats extends Component
 
     /** Paleta cíclica pros departamentos — não há um número fixo deles, ao contrário dos status. */
     private const CORES_DEPARTAMENTO = [
-        'bg-indigo-500', 'bg-emerald-500', 'bg-amber-500', 'bg-rose-500',
-        'bg-sky-500', 'bg-purple-500', 'bg-teal-500', 'bg-orange-500',
+        'bg-brand-500', 'bg-emerald-500', 'bg-amber-500', 'bg-rose-500',
+        'bg-sky-500', 'bg-brand-500', 'bg-teal-500', 'bg-orange-500',
     ];
 
     private const SEM_DEPARTAMENTO = 'Sem departamento / estoque';
@@ -122,7 +122,7 @@ class DashboardStats extends Component
             'titulo' => 'Ativos de TI',
             'cards' => [
                 $this->card('Equipamentos cadastrados', Equipamento::count(), 'monitor', 'slate', route('equipamentos.index')),
-                $this->card('Em uso', Equipamento::where('status', 'em_uso')->count(), 'monitor', 'indigo', route('equipamentos.index', ['filterStatus' => 'em_uso'])),
+                $this->card('Em uso', Equipamento::where('status', 'em_uso')->count(), 'monitor', 'brand', route('equipamentos.index', ['filterStatus' => 'em_uso'])),
                 $this->card('Em manutenção', Equipamento::where('status', 'manutencao')->count(), 'alert-triangle', 'amber', route('equipamentos.index', ['filterStatus' => 'manutencao'])),
                 $this->card('Aguardando avaliação', Equipamento::where('status', 'aguardando_avaliacao')->count(), 'clock', 'amber', route('equipamentos.index', ['filterStatus' => 'aguardando_avaliacao'])),
                 $this->card('Garantias vencendo (30 dias)', $garantiasVencendo, 'alert-triangle', 'amber'),
@@ -138,10 +138,10 @@ class DashboardStats extends Component
         return [
             'titulo' => 'Recrutamento e seleção',
             'cards' => [
-                $this->card('Vagas abertas', Vaga::whereIn('status', ['em_divulgacao', 'em_selecao'])->count(), 'briefcase', 'indigo'),
+                $this->card('Vagas abertas', Vaga::whereIn('status', ['em_divulgacao', 'em_selecao'])->count(), 'briefcase', 'brand'),
                 $this->card('Candidaturas em andamento', Candidatura::whereNotIn('status', [
                     'contratado', 'reprovado', 'desistencia', 'proposta_recusada',
-                ])->count(), 'briefcase', 'indigo'),
+                ])->count(), 'briefcase', 'brand'),
             ],
         ];
     }
@@ -237,7 +237,7 @@ class DashboardStats extends Component
         return $porDepartamento
             ->map(function (int $total, string $departamento) use ($totalGeral, &$indice) {
                 $cor = $departamento === self::SEM_DEPARTAMENTO
-                    ? 'bg-slate-300'
+                    ? 'bg-stone-300'
                     : self::CORES_DEPARTAMENTO[$indice++ % count(self::CORES_DEPARTAMENTO)];
 
                 return [

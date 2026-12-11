@@ -88,8 +88,8 @@ new #[Layout('layouts.guest')] class extends Component
 
 <div>
     <div class="mb-6">
-        <h1 class="text-2xl font-bold text-slate-900">Verificação em duas etapas</h1>
-        <p class="mt-1.5 text-sm text-slate-500">
+        <h1 class="text-2xl font-bold text-stone-900">Verificação em duas etapas</h1>
+        <p class="mt-1.5 text-sm text-stone-500">
             Este perfil exige uma camada extra de segurança. Enviamos um código para o seu e-mail — digite-o abaixo para continuar.
         </p>
     </div>
@@ -104,12 +104,12 @@ new #[Layout('layouts.guest')] class extends Component
         </div>
 
         <label for="confiarNesteDispositivo" class="flex items-center gap-2">
-            <input wire:model="confiarNesteDispositivo" id="confiarNesteDispositivo" type="checkbox" class="rounded border-slate-300 text-indigo-600 shadow-sm focus:ring-indigo-500/40">
-            <span class="text-sm text-slate-600">Confiar neste dispositivo por 30 dias</span>
+            <input wire:model="confiarNesteDispositivo" id="confiarNesteDispositivo" type="checkbox" class="rounded border-stone-300 text-brand-600 shadow-sm focus:ring-brand-500/40">
+            <span class="text-sm text-stone-600">Confiar neste dispositivo por 30 dias</span>
         </label>
 
         <div class="flex items-center justify-between">
-            <button type="button" wire:click="reenviar" class="text-sm font-medium text-indigo-600 hover:text-indigo-800">
+            <button type="button" wire:click="reenviar" class="text-sm font-medium text-brand-600 hover:text-brand-800">
                 Reenviar código
             </button>
 
@@ -117,7 +117,7 @@ new #[Layout('layouts.guest')] class extends Component
         </div>
     </form>
 
-    <button type="button" wire:click="sair" class="mt-6 text-sm font-medium text-slate-500 hover:text-slate-700">
+    <button type="button" wire:click="sair" class="mt-6 text-sm font-medium text-stone-500 hover:text-stone-700">
         &larr; Sair e usar outra conta
     </button>
 </div>
