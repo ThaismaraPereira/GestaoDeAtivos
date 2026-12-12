@@ -54,6 +54,10 @@ new #[Layout('layouts.guest')] class extends Component
 }; ?>
 
 <div>
+    @if (config('demo.isolado'))
+        {{-- Demo isolada: sem login real; o visitante escolhe o perfil e troca depois pela faixa. --}}
+        <x-demo-acesso />
+    @else
     <div class="mb-8">
         <h1 class="text-2xl font-bold text-stone-900">Bem-vindo de volta</h1>
         <p class="mt-1.5 text-sm text-stone-500">Entre com suas credenciais para acessar o sistema.</p>
@@ -99,6 +103,5 @@ new #[Layout('layouts.guest')] class extends Component
             {{ __('Entrar') }}
         </x-primary-button>
     </form>
-
-    <x-demo-acesso />
+    @endif
 </div>

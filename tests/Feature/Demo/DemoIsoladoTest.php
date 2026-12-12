@@ -28,7 +28,7 @@ class DemoIsoladoTest extends TestCase
         ]);
         Artisan::call('demo:template');
         // Rotas da demo só são registradas com DEMO_ISOLADO ligado no boot.
-        $this->app['router']->post('/demo/entrar/{perfil}', [\App\Http\Controllers\DemoController::class, 'entrar'])->middleware(['web', 'guest'])->name('demo.entrar');
+        $this->app['router']->post('/demo/entrar/{perfil}', [\App\Http\Controllers\DemoController::class, 'entrar'])->middleware('web')->name('demo.entrar');
         $this->app['router']->post('/demo/recomecar', [\App\Http\Controllers\DemoController::class, 'recomecar'])->middleware('web')->name('demo.recomecar');
         $this->app['router']->getRoutes()->refreshNameLookups();
     }
@@ -45,7 +45,7 @@ class DemoIsoladoTest extends TestCase
 
     public function test_visitante_novo_recebe_copia_e_cookie(): void
     {
-        $resposta = $this->get('/login')->assertOk()->assertSee('Demonstração: entre como');
+        $resposta = $this->get('/login')->assertOk()->assertSee('Entrar na demo')->assertDontSee('type="password"', false);
 
         $id = collect($resposta->headers->getCookies())->firstWhere(fn ($c) => $c->getName() === 'demo_id')?->getValue();
         $this->assertMatchesRegularExpression('/^[A-Za-z0-9]{32}$/', (string) $id);
@@ -78,6 +78,11 @@ class DemoIsoladoTest extends TestCase
             ->post('/demo/entrar/admin')->assertRedirect(route('dashboard'));
         $this->withUnencryptedCookie('demo_id', $id)
             ->get('/dashboard')->assertOk()->assertSee('Recomeçar demo');
+
+        // Troca de perfil já logado, sem senha.
+        $this->withUnencryptedCookie('demo_id', $id)
+            ->post('/demo/entrar/colaborador')->assertRedirect(route('dashboard'));
+        $this->assertSame('colaborador@exemplo.com.br', auth()->user()->email);
 
         $this->withUnencryptedCookie('demo_id', $id)
             ->post('/demo/recomecar')->assertRedirect(route('login'));

@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Cookie;
 
 class DemoController extends Controller
 {
-    /** Entra direto com um perfil de exemplo (sem senha e sem 2FA: só existe na demo). */
+    /** Entra ou troca para um perfil de exemplo (sem senha e sem 2FA: só existe na demo). */
     public function entrar(Request $request, string $perfil): RedirectResponse
     {
         $email = config("demo.perfis.$perfil.1") ?? abort(404);

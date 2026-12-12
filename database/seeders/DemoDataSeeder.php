@@ -36,7 +36,7 @@ class DemoDataSeeder extends Seeder
 {
     public function run(): void
     {
-        if (!app()->environment(['local', 'testing', 'demo'])) {
+        if (!app()->environment(['local', 'testing', 'demo']) && !config('demo.isolado')) {
             $this->command?->warn('DemoDataSeeder ignorado: só roda em local/testing.');
 
             return;

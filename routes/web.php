@@ -35,7 +35,7 @@ require __DIR__ . '/auth.php';
 // Demo isolada: acesso rápido por perfil e "recomeçar" (só existem com DEMO_ISOLADO).
 if (config('demo.isolado')) {
     Route::post('/demo/entrar/{perfil}', [\App\Http\Controllers\DemoController::class, 'entrar'])
-        ->middleware(['guest', 'throttle:20,1'])->name('demo.entrar');
+        ->middleware('throttle:20,1')->name('demo.entrar');
     Route::post('/demo/recomecar', [\App\Http\Controllers\DemoController::class, 'recomecar'])
         ->middleware('throttle:20,1')->name('demo.recomecar');
 }
