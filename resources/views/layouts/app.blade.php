@@ -23,6 +23,8 @@
             Pular para o conteúdo
         </a>
 
+        <x-demo-banner />
+
         <livewire:layout.sidebar-nav />
 
         <!-- Page Content -->

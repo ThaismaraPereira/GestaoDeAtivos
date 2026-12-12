@@ -17,6 +17,11 @@ return Application::configure(basePath: dirname(__DIR__))
         // para gerar URLs https e registrar o IP real no log de auditoria.
         $middleware->trustProxies(at: '*');
 
+        // Demo isolada (DEMO_ISOLADO): banco SQLite próprio por visitante, escolhido
+        // antes de sessão/rotas tocarem o banco. Cookie aleatório, sem criptografia.
+        $middleware->prepend(\App\Http\Middleware\UsarBancoDemoDoVisitante::class);
+        $middleware->encryptCookies(except: ['demo_id']);
+
         // Conta desativada (desligamento) perde a sessão já aberta, não só o próximo login.
         $middleware->appendToGroup('web', \App\Http\Middleware\EnsureUserIsActive::class);
 

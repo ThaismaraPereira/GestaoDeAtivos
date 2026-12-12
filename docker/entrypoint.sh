@@ -5,6 +5,16 @@ cd /var/www/html
 mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views storage/logs storage/app/private
 chown -R www-data:www-data storage bootstrap/cache
 
+# Demo isolada: sem MySQL. Gera o modelo SQLite e só limpa cópias inativas
+# (nenhuma rotina do scheduler roda sobre dados de visitantes).
+if [ "$DEMO_ISOLADO" = "true" ]; then
+  php artisan demo:template
+  chown -R www-data:www-data storage
+  php artisan optimize
+  su -s /bin/sh www-data -c 'while true; do php artisan demo:limpar; sleep 900; done' >/proc/1/fd/1 2>&1 &
+  exec "$@"
+fi
+
 # Espera o banco aceitar conexões (até ~60 s).
 i=0
 until php artisan db:show >/dev/null 2>&1; do

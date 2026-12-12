@@ -99,4 +99,6 @@ new #[Layout('layouts.guest')] class extends Component
             {{ __('Entrar') }}
         </x-primary-button>
     </form>
+
+    <x-demo-acesso />
 </div>
