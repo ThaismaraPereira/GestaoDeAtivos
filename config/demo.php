@@ -6,7 +6,7 @@
 return [
     'isolado' => (bool) env('DEMO_ISOLADO', false),
     'ttl_minutos' => (int) env('DEMO_TTL_MINUTOS', 120),
-    'max_por_ip_hora' => (int) env('DEMO_MAX_POR_IP_HORA', 10),
+    'max_por_ip_hora' => (int) env('DEMO_MAX_POR_IP_HORA', 20),
     'template' => storage_path('demo/template.sqlite'),
     'pasta_visitantes' => storage_path('demo/visitantes'),
     // Perfis do acesso rápido na tela de login (e-mails do DemoDataSeeder).

@@ -18,8 +18,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->trustProxies(at: '*');
 
         // Demo isolada (DEMO_ISOLADO): banco SQLite próprio por visitante, escolhido
-        // antes de sessão/rotas tocarem o banco. Cookie aleatório, sem criptografia.
-        $middleware->prepend(\App\Http\Middleware\UsarBancoDemoDoVisitante::class);
+        // antes de sessão/rotas tocarem o banco (append: depois do TrustProxies, IP real). Cookie aleatório, sem criptografia.
+        $middleware->append(\App\Http\Middleware\UsarBancoDemoDoVisitante::class);
         $middleware->encryptCookies(except: ['demo_id']);
 
         // Conta desativada (desligamento) perde a sessão já aberta, não só o próximo login.

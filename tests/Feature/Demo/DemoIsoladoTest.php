@@ -43,13 +43,22 @@ class DemoIsoladoTest extends TestCase
         parent::tearDown();
     }
 
-    public function test_visitante_novo_recebe_copia_e_cookie(): void
+    public function test_login_abre_sem_criar_copia_e_entrar_cria_copia_e_cookie(): void
     {
-        $resposta = $this->get('/login')->assertOk()->assertSee('Entrar na demo')->assertDontSee('type="password"', false);
+        $this->get('/login')->assertOk()->assertSee('Entrar na demo')->assertDontSee('type="password"', false)->assertCookieMissing('demo_id');
+        $this->assertSame([], glob($this->pasta.'/visitantes/*.sqlite') ?: []);
 
+        $resposta = $this->post('/demo/entrar/admin')->assertRedirect(route('dashboard'));
         $id = collect($resposta->headers->getCookies())->firstWhere(fn ($c) => $c->getName() === 'demo_id')?->getValue();
         $this->assertMatchesRegularExpression('/^[A-Za-z0-9]{32}$/', (string) $id);
         $this->assertFileExists(UsarBancoDemoDoVisitante::caminho($id));
+    }
+
+    public function test_robo_sem_cookie_e_redirecionado_sem_criar_copia(): void
+    {
+        $this->get('/.env')->assertRedirect('/login');
+        $this->get('/equipamentos')->assertRedirect('/login');
+        $this->assertSame([], glob($this->pasta.'/visitantes/*.sqlite') ?: []);
     }
 
     public function test_alteracao_de_um_visitante_nao_aparece_para_outro(): void
