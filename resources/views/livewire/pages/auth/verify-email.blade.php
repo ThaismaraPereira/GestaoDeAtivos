@@ -37,8 +37,8 @@ new #[Layout('layouts.guest')] class extends Component
 
 <div>
     <div class="mb-6">
-        <h1 class="text-2xl font-bold text-slate-900">Confirme seu e-mail</h1>
-        <p class="mt-1.5 text-sm text-slate-500">
+        <h1 class="text-2xl font-bold text-stone-900">Confirme seu e-mail</h1>
+        <p class="mt-1.5 text-sm text-stone-500">
             {{ __('Antes de começar, confirme seu endereço de e-mail clicando no link que acabamos de enviar. Se não recebeu, podemos enviar novamente.') }}
         </p>
     </div>
@@ -54,7 +54,7 @@ new #[Layout('layouts.guest')] class extends Component
             {{ __('Reenviar e-mail') }}
         </x-primary-button>
 
-        <button wire:click="logout" type="submit" class="text-sm font-medium text-slate-500 hover:text-slate-700">
+        <button wire:click="logout" type="submit" class="text-sm font-medium text-stone-500 hover:text-stone-700">
             {{ __('Sair') }}
         </button>
     </div>

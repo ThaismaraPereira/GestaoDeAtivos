@@ -21,6 +21,10 @@ class ChipForm extends Component
     public string $plano          = '';
     public string $valor_mensal   = '';
     public string $data_ativacao  = '';
+    // Fidelidade/cancelamento (objetivo específico c).
+    public string $contrato_inicio     = '';
+    public string $fidelidade_ate      = '';
+    public string $multa_cancelamento  = '';
     public string $observacoes    = '';
 
     protected function rules(): array
@@ -35,6 +39,15 @@ class ChipForm extends Component
             'plano'          => 'nullable|string|max:255',
             'valor_mensal'   => 'nullable|numeric|min:0|max:999999.99',
             'data_ativacao'  => 'nullable|date',
+            // Fidelidade não pode terminar antes do início do contrato —
+            // a comparação só faz sentido quando há data inicial informada.
+            'contrato_inicio'    => 'nullable|date',
+            'fidelidade_ate'     => array_filter([
+                'nullable',
+                'date',
+                $this->contrato_inicio !== '' ? 'after_or_equal:contrato_inicio' : null,
+            ]),
+            'multa_cancelamento' => 'nullable|numeric|min:0|max:99999999.99',
             'observacoes'    => 'nullable|string|max:2000',
         ];
     }
@@ -53,6 +66,9 @@ class ChipForm extends Component
             $this->plano          = $chip->plano ?? '';
             $this->valor_mensal   = $chip->valor_mensal ?? '';
             $this->data_ativacao  = $chip->data_ativacao?->format('Y-m-d') ?? '';
+            $this->contrato_inicio     = $chip->contrato_inicio?->format('Y-m-d') ?? '';
+            $this->fidelidade_ate      = $chip->fidelidade_ate?->format('Y-m-d') ?? '';
+            $this->multa_cancelamento  = $chip->multa_cancelamento ?? '';
             $this->observacoes    = $chip->observacoes ?? '';
         } else {
             $this->authorize('create', Chip::class);
@@ -69,6 +85,9 @@ class ChipForm extends Component
         $dados['plano']          = $dados['plano'] ?: null;
         $dados['valor_mensal']   = $dados['valor_mensal'] ?: null;
         $dados['data_ativacao']  = $dados['data_ativacao'] ?: null;
+        $dados['contrato_inicio']    = $dados['contrato_inicio'] ?: null;
+        $dados['fidelidade_ate']     = $dados['fidelidade_ate'] ?: null;
+        $dados['multa_cancelamento'] = $dados['multa_cancelamento'] ?: null;
 
         if ($this->chip?->exists) {
             AuditLogService::atualizar($this->chip, $dados);

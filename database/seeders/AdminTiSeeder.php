@@ -22,7 +22,7 @@ class AdminTiSeeder extends Seeder
 {
     public function run(): void
     {
-        if (! app()->environment(['local', 'testing', 'demo'])) {
+        if (! app()->environment(['local', 'testing', 'demo']) && ! config('demo.isolado')) {
             $this->command?->warn('AdminTiSeeder ignorado: só roda em local/testing (evita credencial padrão em produção).');
 
             return;

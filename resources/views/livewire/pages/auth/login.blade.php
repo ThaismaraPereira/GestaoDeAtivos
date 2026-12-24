@@ -54,9 +54,13 @@ new #[Layout('layouts.guest')] class extends Component
 }; ?>
 
 <div>
+    @if (config('demo.isolado'))
+        {{-- Demo isolada: sem login real; o visitante escolhe o perfil e troca depois pela faixa. --}}
+        <x-demo-acesso />
+    @else
     <div class="mb-8">
-        <h1 class="text-2xl font-bold text-slate-900">Bem-vindo de volta</h1>
-        <p class="mt-1.5 text-sm text-slate-500">Entre com suas credenciais para acessar o sistema.</p>
+        <h1 class="text-2xl font-bold text-stone-900">Bem-vindo de volta</h1>
+        <p class="mt-1.5 text-sm text-stone-500">Entre com suas credenciais para acessar o sistema.</p>
     </div>
 
     <!-- Session Status -->
@@ -75,7 +79,7 @@ new #[Layout('layouts.guest')] class extends Component
             <div class="flex items-center justify-between">
                 <x-input-label for="password" :value="__('Senha')" class="mb-1.5" />
                 @if (Route::has('password.request'))
-                    <a class="text-xs font-medium text-indigo-600 hover:text-indigo-800" href="{{ route('password.request') }}" wire:navigate>
+                    <a class="text-xs font-medium text-brand-600 hover:text-brand-800" href="{{ route('password.request') }}" wire:navigate>
                         {{ __('Esqueceu a senha?') }}
                     </a>
                 @endif
@@ -91,12 +95,13 @@ new #[Layout('layouts.guest')] class extends Component
 
         <!-- Remember Me -->
         <label for="remember" class="flex items-center gap-2">
-            <input wire:model="form.remember" id="remember" type="checkbox" class="rounded border-slate-300 text-indigo-600 shadow-sm focus:ring-indigo-500/40" name="remember">
-            <span class="text-sm text-slate-600">{{ __('Lembrar de mim') }}</span>
+            <input wire:model="form.remember" id="remember" type="checkbox" class="rounded border-stone-300 text-brand-600 shadow-sm focus:ring-brand-500/40" name="remember">
+            <span class="text-sm text-stone-600">{{ __('Lembrar de mim') }}</span>
         </label>
 
         <x-primary-button class="w-full justify-center py-3">
             {{ __('Entrar') }}
         </x-primary-button>
     </form>
+    @endif
 </div>

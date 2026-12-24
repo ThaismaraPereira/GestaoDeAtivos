@@ -5,6 +5,7 @@ use App\Notifications\TwoFactorCodeNotification;
 use App\Services\DispositivoConfiavelService;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Layout;
 use Livewire\Volt\Component;
@@ -28,13 +29,25 @@ new #[Layout('layouts.guest')] class extends Component
 
         $user = Auth::user();
         $chave = "2fa_code_{$user->id}";
+        $limite = "2fa_tentativas_{$user->id}";
+
+        // Código de 6 dígitos: sem limite, cabe força bruta dentro dos 10 min
+        // de validade. Após 5 erros o código é descartado e é preciso pedir outro.
+        if (RateLimiter::tooManyAttempts($limite, 5)) {
+            Cache::forget($chave);
+            throw ValidationException::withMessages(['codigo' => 'Muitas tentativas. Solicite um novo código.']);
+        }
+
         $codigoValido = Cache::get($chave);
 
-        if (! $codigoValido || $codigoValido !== $this->codigo) {
+        if (! $codigoValido || ! hash_equals($codigoValido, $this->codigo)) {
+            RateLimiter::hit($limite, 600);
             throw ValidationException::withMessages(['codigo' => 'Código inválido ou expirado.']);
         }
 
         Cache::forget($chave);
+        RateLimiter::clear($limite);
+        session()->regenerate();
         session(['two_factor_verified' => true]);
 
         if ($this->confiarNesteDispositivo) {
@@ -47,8 +60,16 @@ new #[Layout('layouts.guest')] class extends Component
     public function reenviar(): void
     {
         $user = Auth::user();
+
+        // Evita spam de e-mail: no máximo 3 reenvios a cada 10 minutos.
+        if (! RateLimiter::attempt("2fa_reenvio_{$user->id}", 3, fn () => true, 600)) {
+            session()->flash('status', 'Aguarde alguns minutos antes de pedir outro código.');
+            return;
+        }
+
         $codigo = (string) random_int(100000, 999999);
         Cache::put("2fa_code_{$user->id}", $codigo, now()->addMinutes(10));
+        RateLimiter::clear("2fa_tentativas_{$user->id}");
         $user->notify(new TwoFactorCodeNotification($codigo));
 
         session()->flash('status', 'Um novo código foi enviado para o seu e-mail.');
@@ -67,8 +88,8 @@ new #[Layout('layouts.guest')] class extends Component
 
 <div>
     <div class="mb-6">
-        <h1 class="text-2xl font-bold text-slate-900">Verificação em duas etapas</h1>
-        <p class="mt-1.5 text-sm text-slate-500">
+        <h1 class="text-2xl font-bold text-stone-900">Verificação em duas etapas</h1>
+        <p class="mt-1.5 text-sm text-stone-500">
             Este perfil exige uma camada extra de segurança. Enviamos um código para o seu e-mail — digite-o abaixo para continuar.
         </p>
     </div>
@@ -83,12 +104,12 @@ new #[Layout('layouts.guest')] class extends Component
         </div>
 
         <label for="confiarNesteDispositivo" class="flex items-center gap-2">
-            <input wire:model="confiarNesteDispositivo" id="confiarNesteDispositivo" type="checkbox" class="rounded border-slate-300 text-indigo-600 shadow-sm focus:ring-indigo-500/40">
-            <span class="text-sm text-slate-600">Confiar neste dispositivo por 30 dias</span>
+            <input wire:model="confiarNesteDispositivo" id="confiarNesteDispositivo" type="checkbox" class="rounded border-stone-300 text-brand-600 shadow-sm focus:ring-brand-500/40">
+            <span class="text-sm text-stone-600">Confiar neste dispositivo por 30 dias</span>
         </label>
 
         <div class="flex items-center justify-between">
-            <button type="button" wire:click="reenviar" class="text-sm font-medium text-indigo-600 hover:text-indigo-800">
+            <button type="button" wire:click="reenviar" class="text-sm font-medium text-brand-600 hover:text-brand-800">
                 Reenviar código
             </button>
 
@@ -96,7 +117,7 @@ new #[Layout('layouts.guest')] class extends Component
         </div>
     </form>
 
-    <button type="button" wire:click="sair" class="mt-6 text-sm font-medium text-slate-500 hover:text-slate-700">
+    <button type="button" wire:click="sair" class="mt-6 text-sm font-medium text-stone-500 hover:text-stone-700">
         &larr; Sair e usar outra conta
     </button>
 </div>

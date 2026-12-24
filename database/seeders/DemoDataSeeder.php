@@ -5,9 +5,12 @@ namespace Database\Seeders;
 use App\Models\Candidatura;
 use App\Models\Chip;
 use App\Models\Desligamento;
+use App\Models\DispositivoConfiavel;
 use App\Models\Equipamento;
+use App\Models\EquipamentoAtribuicao;
 use App\Models\EquipamentoManutencao;
 use App\Models\Licenca;
+use App\Models\PesquisaSatisfacao;
 use App\Models\TipoEquipamento;
 use App\Models\User;
 use App\Models\Vaga;
@@ -20,7 +23,7 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Auth;
 
 /**
- * Popula o ambiente local com dados de exemplo da Satys (Planalto-PR) para
+ * Popula o ambiente local com dados de exemplo da Rline para
  * demonstração/apresentação: um usuário por perfil, equipamentos em
  * diferentes status (incluindo garantias vencendo, para o dashboard),
  * licenças, chips, uma vaga com candidaturas, um desligamento pendente e
@@ -33,7 +36,7 @@ class DemoDataSeeder extends Seeder
 {
     public function run(): void
     {
-        if (!app()->environment(['local', 'testing', 'demo'])) {
+        if (!app()->environment(['local', 'testing', 'demo']) && !config('demo.isolado')) {
             $this->command?->warn('DemoDataSeeder ignorado: só roda em local/testing.');
 
             return;
@@ -44,8 +47,10 @@ class DemoDataSeeder extends Seeder
 
         Auth::login($usuarios['admin']);
         $equipamentos = $this->criarEquipamentos($usuarios, $tipos);
+        $this->criarHistoricoDeUso($usuarios, $equipamentos);
         $this->criarLicencas();
         $this->criarChips($usuarios, $equipamentos);
+        $this->criarDispositivosConfiaveis($usuarios);
 
         Auth::login($usuarios['gestor']);
         $vaga = $this->criarVaga($usuarios);
@@ -57,9 +62,12 @@ class DemoDataSeeder extends Seeder
         $this->criarDesligamento($usuarios);
         $this->criarDesligamentoConcluido($usuarios);
 
+        Auth::login($usuarios['admin']);
+        $this->criarPesquisasSatisfacao($usuarios);
+
         Auth::logout();
 
-        $this->command?->info('DemoDataSeeder concluído: usuários, equipamentos, licenças, chips, vaga e desligamento de exemplo criados.');
+        $this->command?->info('DemoDataSeeder concluído: usuários, equipamentos, licenças, chips, vaga, desligamento e pesquisas de satisfação de exemplo criados.');
     }
 
     /**
@@ -233,7 +241,7 @@ class DemoDataSeeder extends Seeder
             ],
             'notebook_rodrigo' => [
                 // Fica com Rodrigo até o desligamento concluído (ver
-                // criarDesligamentoConcluido) devolvê-lo ao estoque — RF25.
+                // criarDesligamentoConcluido) enviá-lo para avaliação — RF25.
                 'patrimonio' => 'PAT-000009',
                 'tipo' => 'Notebook',
                 'marca' => 'Dell',
@@ -244,6 +252,20 @@ class DemoDataSeeder extends Seeder
                 'data_aquisicao' => now()->subMonths(14),
                 'valor_aquisicao' => 4900,
                 'garantia_ate' => now()->addMonths(10),
+            ],
+            'notebook_devolvido' => [
+                // Objetivo específico (b): exemplo de equipamento devolvido
+                // que aguarda a avaliação do TI antes de voltar ao estoque.
+                'patrimonio' => 'PAT-000010',
+                'tipo' => 'Notebook',
+                'marca' => 'Lenovo',
+                'modelo' => 'ThinkPad L14',
+                'numero_serie' => 'SN-LN010',
+                'status' => 'aguardando_avaliacao',
+                'usuario_id' => null,
+                'data_aquisicao' => now()->subMonths(20),
+                'valor_aquisicao' => 5300,
+                'garantia_ate' => now()->addMonths(4),
             ],
         ];
 
@@ -278,6 +300,68 @@ class DemoDataSeeder extends Seeder
         }
 
         return $equipamentos;
+    }
+
+    /**
+     * Objetivo específico (b): histórico de uso de exemplo. O observer de
+     * Equipamento já cria a atribuição aberta no cadastro; aqui acrescentamos
+     * um uso anterior encerrado e o caso do equipamento devolvido (que já
+     * veio sem responsável, então não gera atribuição automática).
+     *
+     * forceCreate: registros históricos precisam de datas passadas.
+     *
+     * @param array<string, User> $usuarios
+     * @param array<string, Equipamento> $equipamentos
+     */
+    private function criarHistoricoDeUso(array $usuarios, array $equipamentos): void
+    {
+        $historico = [
+            // Notebook do João: usado antes pela Mariana, devolvido na troca.
+            [
+                'equipamento' => $equipamentos['notebook_joao'],
+                'usuario' => $usuarios['mariana'],
+                'inicio' => now()->subMonths(14),
+                'fim' => now()->subMonths(2),
+                'motivo' => 'troca de responsável',
+            ],
+            // Equipamento devolvido (aguardando avaliação): último uso do Felipe.
+            [
+                'equipamento' => $equipamentos['notebook_devolvido'],
+                'usuario' => $usuarios['felipe'],
+                'inicio' => now()->subMonths(18),
+                'fim' => now()->subDays(6),
+                'motivo' => 'devolução por desligamento',
+            ],
+        ];
+
+        foreach ($historico as $linha) {
+            // Guarda contra duplicação ao rodar o seeder mais de uma vez.
+            $jaExiste = EquipamentoAtribuicao::where('equipamento_id', $linha['equipamento']->id)
+                ->where('usuario_id', $linha['usuario']->id)
+                ->whereNotNull('fim')
+                ->exists();
+
+            if ($jaExiste) {
+                continue;
+            }
+
+            EquipamentoAtribuicao::forceCreate([
+                'equipamento_id' => $linha['equipamento']->id,
+                'usuario_id' => $linha['usuario']->id,
+                'registrado_por' => $usuarios['admin']->id,
+                'inicio' => $linha['inicio'],
+                'fim' => $linha['fim'],
+                'motivo' => $linha['motivo'],
+                'created_at' => $linha['inicio'],
+                'updated_at' => $linha['fim'],
+            ]);
+        }
+
+        // A atribuição aberta do João nasceu no seed (agora); recua o início
+        // para que o histórico case com o uso anterior da Mariana.
+        EquipamentoAtribuicao::where('equipamento_id', $equipamentos['notebook_joao']->id)
+            ->whereNull('fim')
+            ->update(['inicio' => now()->subMonths(2)]);
     }
 
     private function criarLicencas(): void
@@ -364,6 +448,11 @@ class DemoDataSeeder extends Seeder
                 'plano' => 'Corporativo 20GB',
                 'valor_mensal' => 79.90,
                 'data_ativacao' => now()->subMonths(10),
+                // Fidelidade de 12 meses: contrato iniciado há 10 meses, vence
+                // em 2 — aparece no alerta de vencimentos (objetivo específico c).
+                'contrato_inicio' => now()->subMonths(10),
+                'fidelidade_ate' => now()->addMonths(2),
+                'multa_cancelamento' => 480.00,
             ],
             [
                 'numero' => '(41) 99822-3344',
@@ -375,6 +464,10 @@ class DemoDataSeeder extends Seeder
                 'plano' => 'Dados 15GB',
                 'valor_mensal' => 59.90,
                 'data_ativacao' => now()->subMonths(8),
+                // Fidelidade vencendo em 20 dias — entra no alerta diário.
+                'contrato_inicio' => now()->subMonths(8),
+                'fidelidade_ate' => now()->addDays(20),
+                'multa_cancelamento' => 320.00,
             ],
             [
                 'numero' => '(41) 99833-4455',
@@ -386,6 +479,10 @@ class DemoDataSeeder extends Seeder
                 'plano' => 'Voz + Dados 10GB',
                 'valor_mensal' => 69.90,
                 'data_ativacao' => now()->subMonths(3),
+                // Sem fidelidade (linha pré-paga avulsa): livre para cancelar.
+                'contrato_inicio' => null,
+                'fidelidade_ate' => null,
+                'multa_cancelamento' => null,
             ],
             [
                 'numero' => '(41) 99999-0000',
@@ -397,6 +494,10 @@ class DemoDataSeeder extends Seeder
                 'plano' => 'Reserva',
                 'valor_mensal' => 39.90,
                 'data_ativacao' => now()->subMonth(),
+                // Fidelidade já vencida: livre para cancelar sem multa.
+                'contrato_inicio' => now()->subYears(2),
+                'fidelidade_ate' => now()->subMonth(),
+                'multa_cancelamento' => 200.00,
                 'observacoes' => 'Chip reserva, suspenso até nova alocação.',
             ],
         ];
@@ -421,7 +522,7 @@ class DemoDataSeeder extends Seeder
         $vaga = Vaga::firstOrCreate(
             ['titulo' => 'Analista de Suporte de TI Pleno', 'departamento' => 'Tecnologia da Informação'],
             [
-                'descricao' => 'Atendimento e suporte técnico de nível 2 para os colaboradores da Satys, incluindo gestão de equipamentos e acessos.',
+                'descricao' => 'Atendimento e suporte técnico de nível 2 para os colaboradores da Rline, incluindo gestão de equipamentos e acessos.',
                 'requisitos' => 'Experiência com Active Directory, redes, suporte a notebooks e impressoras. Desejável conhecimento em ITIL.',
                 'salario_min' => 3800,
                 'salario_max' => 5200,
@@ -576,5 +677,118 @@ class DemoDataSeeder extends Seeder
 
         Auth::login($usuarios['admin']);
         DesligamentoFlowService::executar($desligamento, $usuarios['admin']);
+    }
+
+    /**
+     * Dispositivos confiáveis (2FA): alguns perfis com dispositivo já
+     * marcado como confiável e outros não, para demonstrar o painel de
+     * dispositivos em perfis diferentes (RNF03).
+     *
+     * @param array<string, User> $usuarios
+     */
+    private function criarDispositivosConfiaveis(array $usuarios): void
+    {
+        $agora = now();
+
+        $dispositivos = [
+            [
+                'usuario_id' => $usuarios['admin']->id,
+                'token_hash' => hash('sha256', 'demo-admin-device-1'),
+                'user_agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120 — Notebook Dell PAT-000001',
+                'ip' => '192.168.1.10',
+                'expira_em' => $agora->copy()->addDays(15),
+                'ultimo_uso_em' => $agora->copy()->subHours(2),
+            ],
+            [
+                'usuario_id' => $usuarios['admin']->id,
+                'token_hash' => hash('sha256', 'demo-admin-device-2'),
+                'user_agent' => 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_2) Safari/17 — MacBook Pro',
+                'ip' => '192.168.1.15',
+                'expira_em' => $agora->copy()->addDays(28),
+                'ultimo_uso_em' => $agora->copy()->subDay(),
+            ],
+            [
+                'usuario_id' => $usuarios['gestor']->id,
+                'token_hash' => hash('sha256', 'demo-gestor-device-1'),
+                'user_agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120 — Computador Dell PAT-000003',
+                'ip' => '192.168.1.20',
+                'expira_em' => $agora->copy()->addDays(5),
+                'ultimo_uso_em' => $agora->copy()->subHours(5),
+            ],
+            [
+                'usuario_id' => $usuarios['rh_principal']->id,
+                'token_hash' => hash('sha256', 'demo-rh-device-1'),
+                'user_agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Edge/120 — Tablet iPad PAT-000008',
+                'ip' => '192.168.1.30',
+                'expira_em' => $agora->copy()->addDays(20),
+                'ultimo_uso_em' => $agora->copy()->subDays(3),
+            ],
+            [
+                'usuario_id' => $usuarios['joao']->id,
+                'token_hash' => hash('sha256', 'demo-joao-device-1'),
+                'user_agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120 — Notebook Dell PAT-000001',
+                'ip' => '192.168.1.45',
+                'expira_em' => $agora->copy()->addDays(12),
+                'ultimo_uso_em' => $agora->copy()->subHours(8),
+            ],
+            [
+                'usuario_id' => $usuarios['colaborador']->id,
+                'token_hash' => hash('sha256', 'demo-colab-device-1'),
+                'user_agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120 — Desktop Operações',
+                'ip' => '192.168.1.50',
+                'expira_em' => $agora->copy()->addDays(3),
+                'ultimo_uso_em' => $agora->copy()->subHours(1),
+            ],
+        ];
+
+        foreach ($dispositivos as $dados) {
+            $dispositivo = DispositivoConfiavel::firstOrCreate(
+                ['usuario_id' => $dados['usuario_id'], 'token_hash' => $dados['token_hash']],
+                $dados
+            );
+
+            if ($dispositivo->wasRecentlyCreated) {
+                AuditLogService::registrar('criar', $dispositivo, null, $dispositivo->toArray());
+            }
+        }
+    }
+
+    /**
+     * Respostas de exemplo da pesquisa de satisfação (objetivo específico c),
+     * com datas espalhadas nos últimos 30 dias para o painel de resultados
+     * não nascer vazio. Como o DemoDataSeeder usa Auth::login para atribuir
+     * autoria na auditoria, as respostas são criadas com o Admin TI logado.
+     *
+     * @param array<string, User> $usuarios
+     */
+    private function criarPesquisasSatisfacao(array $usuarios): void
+    {
+        if (PesquisaSatisfacao::exists()) {
+            return;
+        }
+
+        // [usuário, navegação, eficiência, satisfação geral, acessibilidade, comentário, dias atrás]
+        $respostas = [
+            [$usuarios['admin'], 5, 5, 5, 4, 'Painel de ativos bem completo, facilita a conferência do inventário.', 25],
+            [$usuarios['admin_backup'], 4, 4, 4, 4, 'O alerta de garantias vencendo economiza bastante tempo.', 20],
+            [$usuarios['gestor'], 4, 3, 4, 3, 'Gostaria de exportar o quadro de vagas em planilha.', 15],
+            [$usuarios['rh_principal'], 3, 4, 4, 3, 'O fluxo de candidaturas funciona bem; a triagem poderia ter mais filtros.', 10],
+            [$usuarios['colaborador'], 5, 4, 5, 5, 'Consegui navegar só com o teclado sem dificuldade.', 5],
+        ];
+
+        foreach ($respostas as [$usuario, $navegacao, $eficiencia, $geral, $acessibilidade, $comentario, $diasAtras]) {
+            $pesquisa = AuditLogService::criar(PesquisaSatisfacao::class, [
+                'usuario_id' => $usuario->id,
+                'facilidade_navegacao' => $navegacao,
+                'eficiencia' => $eficiencia,
+                'satisfacao_geral' => $geral,
+                'acessibilidade' => $acessibilidade,
+                'comentario' => $comentario,
+            ]);
+
+            // created_at não é fillable (resposta imutável) — força a data
+            // simulada para a distribuição no tempo ficar realista.
+            $pesquisa->forceFill(['created_at' => now()->subDays($diasAtras)])->saveQuietly();
+        }
     }
 }

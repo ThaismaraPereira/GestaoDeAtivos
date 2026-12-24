@@ -49,7 +49,7 @@ $maxWidth = [
     role="dialog"
     aria-modal="true"
     aria-label="{{ $attributes->get('aria-label', 'Janela de diálogo') }}"
-    class="fixed inset-0 overflow-y-auto px-4 py-6 sm:px-0 z-50"
+    class="fixed inset-0 overflow-y-auto px-4 py-6 sm:px-0 z-50 overscroll-behavior-contain"
     style="display: {{ $show ? 'block' : 'none' }};"
 >
     <div

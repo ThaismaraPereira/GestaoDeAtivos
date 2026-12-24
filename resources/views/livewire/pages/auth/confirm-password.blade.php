@@ -35,8 +35,8 @@ new #[Layout('layouts.guest')] class extends Component
 
 <div>
     <div class="mb-6">
-        <h1 class="text-2xl font-bold text-slate-900">Confirme sua senha</h1>
-        <p class="mt-1.5 text-sm text-slate-500">
+        <h1 class="text-2xl font-bold text-stone-900">Confirme sua senha</h1>
+        <p class="mt-1.5 text-sm text-stone-500">
             {{ __('Esta é uma área segura da aplicação. Confirme sua senha antes de continuar.') }}
         </p>
     </div>

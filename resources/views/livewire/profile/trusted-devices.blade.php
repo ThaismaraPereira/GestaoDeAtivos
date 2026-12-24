@@ -30,11 +30,11 @@ new class extends Component
 
 <section>
     <header>
-        <h2 class="text-lg font-medium text-slate-900">
+        <h2 class="text-lg font-medium text-stone-900">
             Dispositivos confiáveis
         </h2>
 
-        <p class="mt-1 text-sm text-slate-600">
+        <p class="mt-1 text-sm text-stone-600">
             O 2FA por e-mail é obrigatório para o seu perfil (RNF03). Navegadores marcados como confiáveis no desafio de verificação pulam esse passo por até 30 dias — remova um dispositivo aqui a qualquer momento para exigir o código nele novamente.
         </p>
     </header>
@@ -45,10 +45,10 @@ new class extends Component
 
     <div class="mt-6 space-y-3">
         @forelse ($this->dispositivos() as $dispositivo)
-            <div class="flex items-center justify-between rounded-lg border border-slate-200 px-4 py-3">
+            <div class="flex items-center justify-between rounded-md border border-stone-200 px-4 py-3">
                 <div>
-                    <p class="text-sm font-medium text-slate-700">{{ $dispositivo->user_agent ?? 'Dispositivo desconhecido' }}</p>
-                    <p class="mt-0.5 text-xs text-slate-500">
+                    <p class="text-sm font-medium text-stone-700">{{ $dispositivo->user_agent ?? 'Dispositivo desconhecido' }}</p>
+                    <p class="mt-0.5 text-xs text-stone-500">
                         Confiado em {{ $dispositivo->created_at->format('d/m/Y H:i') }}
                         · Expira em {{ $dispositivo->expira_em->format('d/m/Y') }}
                         @if ($dispositivo->ultimo_uso_em)
@@ -56,18 +56,18 @@ new class extends Component
                         @endif
                     </p>
                 </div>
-                <button type="button" wire:click="revogar({{ $dispositivo->id }})" wire:confirm="Remover este dispositivo confiável?" class="text-sm font-medium text-red-600 hover:text-red-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded">
+                <button type="button" wire:click="revogar({{ $dispositivo->id }})" wire:confirm="Remover este dispositivo confiável?" class="text-sm font-medium text-red-600 hover:text-red-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-1 rounded" aria-label="Remover dispositivo {{ $dispositivo->user_agent ?? 'desconhecido' }}">
                     Remover
                 </button>
             </div>
         @empty
-            <p class="text-sm text-slate-500">Nenhum dispositivo confiável cadastrado.</p>
+            <p class="text-sm text-stone-500">Nenhum dispositivo confiável cadastrado.</p>
         @endforelse
     </div>
 
     @if ($this->dispositivos()->isNotEmpty())
         <div class="mt-4">
-            <button type="button" wire:click="revogarTodos" wire:confirm="Remover todos os dispositivos confiáveis? O código de verificação voltará a ser exigido em todos eles." class="text-sm font-medium text-red-600 hover:text-red-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded">
+            <button type="button" wire:click="revogarTodos" wire:confirm="Remover todos os dispositivos confiáveis? O código de verificação voltará a ser exigido em todos eles." class="text-sm font-medium text-red-600 hover:text-red-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-1 rounded" aria-label="Remover todos os dispositivos confiáveis">
                 Remover todos os dispositivos
             </button>
         </div>

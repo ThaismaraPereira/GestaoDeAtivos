@@ -30,7 +30,8 @@ class DashboardStats extends Component
         'ativar' => 'ativou',
         'desativar' => 'desativou',
         'desativar_conta' => 'desativou a conta de',
-        'devolucao_por_desligamento' => 'devolveu ao estoque',
+        'devolucao_por_desligamento' => 'enviou para avaliação',
+        'avaliar_devolucao' => 'avaliou a devolução de',
         'desvinculacao_por_desligamento' => 'desvinculou',
         'sincronizar_perfis' => 'atualizou os perfis de',
         'confiar_dispositivo' => 'confiou em um novo dispositivo para',
@@ -49,26 +50,29 @@ class DashboardStats extends Component
         'User' => 'um usuário',
         'DispositivoConfiavel' => 'um dispositivo confiável',
         'TipoEquipamento' => 'um tipo de equipamento',
+        'PesquisaSatisfacao' => 'uma resposta de satisfação',
     ];
 
     private const CORES_STATUS_EQUIPAMENTO = [
-        'disponivel' => 'bg-slate-400',
-        'em_uso' => 'bg-indigo-500',
+        'disponivel' => 'bg-stone-400',
+        'em_uso' => 'bg-brand-500',
         'manutencao' => 'bg-amber-500',
-        'descartado' => 'bg-slate-300',
+        'aguardando_avaliacao' => 'bg-orange-500',
+        'descartado' => 'bg-stone-300',
     ];
 
     private const LABELS_STATUS_EQUIPAMENTO = [
         'disponivel' => 'Disponível',
         'em_uso' => 'Em uso',
         'manutencao' => 'Manutenção',
+        'aguardando_avaliacao' => 'Aguardando avaliação',
         'descartado' => 'Descartado',
     ];
 
     /** Paleta cíclica pros departamentos — não há um número fixo deles, ao contrário dos status. */
     private const CORES_DEPARTAMENTO = [
-        'bg-indigo-500', 'bg-emerald-500', 'bg-amber-500', 'bg-rose-500',
-        'bg-sky-500', 'bg-purple-500', 'bg-teal-500', 'bg-orange-500',
+        'bg-brand-500', 'bg-emerald-500', 'bg-amber-500', 'bg-rose-500',
+        'bg-sky-500', 'bg-brand-500', 'bg-teal-500', 'bg-orange-500',
     ];
 
     private const SEM_DEPARTAMENTO = 'Sem departamento / estoque';
@@ -117,13 +121,14 @@ class DashboardStats extends Component
         return [
             'titulo' => 'Ativos de TI',
             'cards' => [
-                $this->card('Notificações pendentes', $user->unreadNotifications->count(), 'bell'),
-                $this->card('Equipamentos cadastrados', Equipamento::count(), 'monitor', 'slate'),
-                $this->card('Equipamentos em uso', Equipamento::where('status', 'em_uso')->count(), 'monitor', 'indigo'),
-                $this->card('Em manutenção', Equipamento::where('status', 'manutencao')->count(), 'alert-triangle', 'amber'),
-                $this->card('Garantias vencendo (30 dias)', $garantiasVencendo, 'alert-triangle'),
-                $this->card('Licenças vencendo (30 dias)', $licencasVencendo, 'alert-triangle'),
-                $this->card('Chips ativos', Chip::where('status', 'ativo')->count(), 'device-mobile', 'green'),
+                $this->card('Equipamentos cadastrados', Equipamento::count(), 'monitor', 'slate', route('equipamentos.index')),
+                $this->card('Em uso', Equipamento::where('status', 'em_uso')->count(), 'monitor', 'brand', route('equipamentos.index', ['filterStatus' => 'em_uso'])),
+                $this->card('Em manutenção', Equipamento::where('status', 'manutencao')->count(), 'alert-triangle', 'amber', route('equipamentos.index', ['filterStatus' => 'manutencao'])),
+                $this->card('Aguardando avaliação', Equipamento::where('status', 'aguardando_avaliacao')->count(), 'clock', 'amber', route('equipamentos.index', ['filterStatus' => 'aguardando_avaliacao'])),
+                $this->card('Garantias vencendo (30 dias)', $garantiasVencendo, 'alert-triangle', 'amber'),
+                $this->card('Licenças vencendo (30 dias)', $licencasVencendo, 'alert-triangle', 'amber', route('licencas.index')),
+                $this->card('Chips ativos', Chip::where('status', 'ativo')->count(), 'device-mobile', 'green', route('chips.index')),
+                $this->card('Notificações', $user->unreadNotifications->count(), 'bell'),
             ],
         ];
     }
@@ -133,10 +138,10 @@ class DashboardStats extends Component
         return [
             'titulo' => 'Recrutamento e seleção',
             'cards' => [
-                $this->card('Vagas abertas', Vaga::whereIn('status', ['em_divulgacao', 'em_selecao'])->count(), 'briefcase', 'indigo'),
+                $this->card('Vagas abertas', Vaga::whereIn('status', ['em_divulgacao', 'em_selecao'])->count(), 'briefcase', 'brand'),
                 $this->card('Candidaturas em andamento', Candidatura::whereNotIn('status', [
                     'contratado', 'reprovado', 'desistencia', 'proposta_recusada',
-                ])->count(), 'briefcase', 'indigo'),
+                ])->count(), 'briefcase', 'brand'),
             ],
         ];
     }
@@ -159,9 +164,9 @@ class DashboardStats extends Component
     }
 
     /**
-     * @return array{label: string, valor: int, icone: string, tom: string}
+     * @return array{label: string, valor: int, icone: string, tom: string, url: string|null}
      */
-    private function card(string $label, int $valor, string $icone, ?string $tom = null): array
+    private function card(string $label, int $valor, string $icone, ?string $tom = null, ?string $url = null): array
     {
         return [
             'label' => $label,
@@ -169,6 +174,7 @@ class DashboardStats extends Component
             'icone' => $icone,
             // Sem tom explícito: vermelho se houver algo pedindo atenção, neutro caso contrário.
             'tom' => $tom ?? ($valor > 0 ? 'red' : 'slate'),
+            'url' => $url,
         ];
     }
 
@@ -231,7 +237,7 @@ class DashboardStats extends Component
         return $porDepartamento
             ->map(function (int $total, string $departamento) use ($totalGeral, &$indice) {
                 $cor = $departamento === self::SEM_DEPARTAMENTO
-                    ? 'bg-slate-300'
+                    ? 'bg-stone-300'
                     : self::CORES_DEPARTAMENTO[$indice++ % count(self::CORES_DEPARTAMENTO)];
 
                 return [
@@ -251,6 +257,10 @@ class DashboardStats extends Component
     private function atividadesRecentes(): array
     {
         return LogAuditoria::with('usuario')
+            // Histórico de uso é derivado da troca de responsável, que já
+            // aparece no feed como "atualizou um equipamento" — sem este
+            // filtro, cada atribuição abriria/fecharia encheria a lista.
+            ->where('entidade', '!=', 'EquipamentoAtribuicao')
             ->latest('created_at')
             ->take(8)
             ->get()

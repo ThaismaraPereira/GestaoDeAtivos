@@ -29,3 +29,8 @@ Schedule::command('backup:banco-dados')->dailyAt('02:00');
 if (app()->environment('demo')) {
     Schedule::command('demo:reset')->hourly();
 }
+
+// Demo isolada: remove cópias SQLite de visitantes inativos.
+if (config('demo.isolado')) {
+    Schedule::command('demo:limpar')->everyFifteenMinutes();
+}

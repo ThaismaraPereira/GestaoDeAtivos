@@ -8,8 +8,8 @@ use Illuminate\Console\Command;
 /**
  * RF24: executa automaticamente as revogações de acesso agendadas
  * (Desligamento::acesso_bloqueado_em) cujo horário já chegou — bloqueia o
- * colaborador, devolve equipamentos ao estoque e desvincula chips (RF25),
- * de forma confidencial e sem notificar o colaborador.
+ * colaborador, envia equipamentos para avaliação de devolução e desvincula
+ * chips (RF25), de forma confidencial e sem notificar o colaborador.
  */
 class ProcessarDesligamentos extends Command
 {

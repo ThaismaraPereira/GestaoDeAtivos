@@ -1,6 +1,6 @@
 # Conformidade com a LGPD (Lei nº 13.709/2018)
 
-Este documento mapeia os dados pessoais tratados pelo sistema, a base legal aplicável a cada tratamento e os controles técnicos implementados. Serve como referência tanto para a defesa do TCC (RNF de segurança/privacidade) quanto para a operação real do sistema na Satys.
+Este documento mapeia os dados pessoais tratados pelo sistema, a base legal aplicável a cada tratamento e os controles técnicos implementados. Serve como referência tanto para a defesa do TCC (RNF de segurança/privacidade) quanto para a operação real do sistema na Rline.
 
 ## 1. Dados pessoais tratados, por módulo
 
@@ -12,7 +12,7 @@ Este documento mapeia os dados pessoais tratados pelo sistema, a base legal apli
 | Desligamento Seguro | Motivo e detalhes do desligamento | Colaborador desligado | Execução de contrato de trabalho + obrigação legal trabalhista (art. 7º, II e V) |
 | Logs de auditoria | Cópia de antes/depois de qualquer registro acima | Todos os titulares acima | Cumprimento de obrigação legal/exercício regular de direitos — defesa em processo (art. 7º, II e VI) |
 
-**Ponto de atenção:** currículos podem conter, por iniciativa do próprio candidato, dados sensíveis (foto, informações de saúde para vagas PCD, etc.). O sistema não solicita esse tipo de dado, mas não tem como impedir que o candidato o inclua no arquivo. Recomenda-se que a Satys inclua um aviso de privacidade no anúncio da vaga orientando o candidato a não incluir dados sensíveis desnecessários no currículo.
+**Ponto de atenção:** currículos podem conter, por iniciativa do próprio candidato, dados sensíveis (foto, informações de saúde para vagas PCD, etc.). O sistema não solicita esse tipo de dado, mas não tem como impedir que o candidato o inclua no arquivo. Recomenda-se que a Rline inclua um aviso de privacidade no anúncio da vaga orientando o candidato a não incluir dados sensíveis desnecessários no currículo.
 
 ## 2. Controles técnicos implementados
 
@@ -27,11 +27,11 @@ Este documento mapeia os dados pessoais tratados pelo sistema, a base legal apli
 
 ## 3. O que é responsabilidade organizacional (fora do código)
 
-Isso não pode ser resolvido só com código — depende de decisão da empresa aplicadora (Satys):
+Isso não pode ser resolvido só com código — depende de decisão da empresa aplicadora (Rline):
 
 1. **Encarregado de Dados (DPO):** a LGPD (art. 41) exige um canal de contato divulgado. Precisa ser definido quem exerce esse papel e como o contato é publicado (ex.: rodapé de e-mails, aviso de privacidade).
 2. **Aviso de privacidade para candidatos:** o anúncio da vaga (fora do sistema) deveria informar que os dados serão tratados para fins de recrutamento, por quanto tempo, e como exercer direitos — o sistema oferece o mecanismo (anonimização), mas o aviso em si é um documento/processo, não código.
-3. **Retenção de 12 meses:** é um valor razoável e comum no mercado de RH, mas a Satys pode querer um prazo diferente — o comando aceita `--meses=N` para ajustar.
+3. **Retenção de 12 meses:** é um valor razoável e comum no mercado de RH, mas a Rline pode querer um prazo diferente — o comando aceita `--meses=N` para ajustar.
 4. **Log de e-mails (`MAIL_MAILER=log`):** enquanto não houver um SMTP configurado, os e-mails (incluindo código 2FA e alertas com nomes de colaboradores) ficam em `storage/logs/laravel.log`. Esse arquivo já está no `.gitignore`, mas em produção precisa ficar em um servidor com acesso restrito.
 
 ## 4. Resumo para a banca

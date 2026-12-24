@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Models\Equipamento;
+use App\Observers\EquipamentoObserver;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
@@ -26,5 +28,10 @@ class AppServiceProvider extends ServiceProvider
         if ($this->app->environment('production')) {
             URL::forceScheme('https');
         }
+
+        // Objetivo específico (b): histórico de uso por colaborador. O
+        // observer é o ponto único que fecha/abre atribuições quando o
+        // responsável de um equipamento muda (tela, desligamento ou seeder).
+        Equipamento::observe(EquipamentoObserver::class);
     }
 }

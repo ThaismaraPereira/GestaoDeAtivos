@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Models\Chip;
 use App\Models\Equipamento;
 use App\Models\Licenca;
 use App\Models\User;
@@ -14,7 +15,7 @@ class AlertarVencimentos extends Command
 {
     protected $signature = 'ativos:alertar-vencimentos';
 
-    protected $description = 'Verifica garantias e licenças que vencem nos próximos 30 dias e notifica os Admins de TI';
+    protected $description = 'Verifica garantias, licenças e fidelidades de chip que vencem nos próximos 30 dias e notifica os Admins de TI';
 
     public function handle(): int
     {
@@ -28,7 +29,13 @@ class AlertarVencimentos extends Command
             ->whereBetween('validade', [now(), $limite])
             ->get();
 
-        if ($equipamentos->isEmpty() && $licencas->isEmpty()) {
+        // Fidelidade de chip terminando: avisa o Admin TI antes de a linha
+        // ficar livre para cancelar sem multa (objetivo específico c).
+        $chips = Chip::whereNotNull('fidelidade_ate')
+            ->whereBetween('fidelidade_ate', [now()->startOfDay(), $limite])
+            ->get();
+
+        if ($equipamentos->isEmpty() && $licencas->isEmpty() && $chips->isEmpty()) {
             $this->info('Nenhum vencimento nos próximos 30 dias.');
             return self::SUCCESS;
         }
@@ -43,11 +50,15 @@ class AlertarVencimentos extends Command
             Log::info("Alerta: licença {$licenca->software} vence em {$licenca->validade->format('d/m/Y')}.");
         }
 
-        foreach ($admins as $admin) {
-            $admin->notify(new VencimentoProximoNotification($equipamentos, $licencas));
+        foreach ($chips as $chip) {
+            Log::info("Alerta: fidelidade do chip {$chip->numero} termina em {$chip->fidelidade_ate->format('d/m/Y')}.");
         }
 
-        $this->info("Alertas gerados: {$equipamentos->count()} equipamento(s), {$licencas->count()} licença(s). Notificados {$admins->count()} administrador(es).");
+        foreach ($admins as $admin) {
+            $admin->notify(new VencimentoProximoNotification($equipamentos, $licencas, $chips));
+        }
+
+        $this->info("Alertas gerados: {$equipamentos->count()} equipamento(s), {$licencas->count()} licença(s), {$chips->count()} chip(s). Notificados {$admins->count()} administrador(es).");
 
         return self::SUCCESS;
     }

@@ -25,12 +25,17 @@ class EquipamentoManutencao extends Model
         'gravidade_dano',
         'custo',
         'data_ocorrencia',
+        // Avaliação de devolução (objetivo b): separar desgaste de mau uso.
+        'causa',
+        'cobrar_colaborador',
+        'colaborador_avaliado_id',
     ];
 
     protected $casts = [
         'data_ocorrencia' => 'date',
         'custo' => 'decimal:2',
         'created_at' => 'datetime',
+        'cobrar_colaborador' => 'boolean',
     ];
 
     protected static function booted(): void
@@ -50,5 +55,11 @@ class EquipamentoManutencao extends Model
     public function responsavel(): BelongsTo
     {
         return $this->belongsTo(User::class, 'registrado_por');
+    }
+
+    /** Colaborador avaliado na devolução (o último que usou o equipamento). */
+    public function colaboradorAvaliado(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'colaborador_avaliado_id');
     }
 }
