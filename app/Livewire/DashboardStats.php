@@ -39,6 +39,13 @@ class DashboardStats extends Component
         'revogar_todos_dispositivos_confiaveis' => 'revogou todos os dispositivos confiáveis de',
     ];
 
+    /** Mesmas ações quando o usuário age sobre a própria conta (ex.: confiar no próprio dispositivo). */
+    private const ACOES_PROPRIAS = [
+        'confiar_dispositivo' => 'confiou em um novo dispositivo',
+        'revogar_dispositivo_confiavel' => 'revogou um dos seus dispositivos confiáveis',
+        'revogar_todos_dispositivos_confiaveis' => 'revogou todos os seus dispositivos confiáveis',
+    ];
+
     /** Traduz o nome da classe do model auditado para um substantivo legível. */
     private const ENTIDADES = [
         'Equipamento' => 'um equipamento',
@@ -266,10 +273,20 @@ class DashboardStats extends Component
             ->get()
             ->map(fn (LogAuditoria $log) => [
                 'usuario' => $log->usuario?->name ?? 'Sistema',
-                'frase' => trim((self::ACOES[$log->acao] ?? str_replace('_', ' ', $log->acao))
-                    .' '.(self::ENTIDADES[$log->entidade] ?? mb_strtolower($log->entidade))),
-                'quando' => $log->created_at->diffForHumans(),
+                'frase' => $this->frase($log),
+                // diffForHumans diria "há 0 segundo" logo após a ação.
+                'quando' => $log->created_at->diffInSeconds(now()) < 60 ? 'agora mesmo' : $log->created_at->diffForHumans(),
             ])
             ->all();
+    }
+
+    private function frase(LogAuditoria $log): string
+    {
+        if (isset(self::ACOES_PROPRIAS[$log->acao]) && $log->entidade === 'User' && (int) $log->entidade_id === (int) $log->usuario_id) {
+            return self::ACOES_PROPRIAS[$log->acao];
+        }
+
+        return trim((self::ACOES[$log->acao] ?? str_replace('_', ' ', $log->acao))
+            .' '.(self::ENTIDADES[$log->entidade] ?? mb_strtolower($log->entidade)));
     }
 }

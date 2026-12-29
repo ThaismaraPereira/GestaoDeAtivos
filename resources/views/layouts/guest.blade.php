@@ -16,6 +16,7 @@
         <!-- Fonts -->
 
         <!-- Scripts -->
+        <x-tema-script />
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans text-stone-900 antialiased">
@@ -25,7 +26,7 @@
 
         <div class="flex min-h-screen">
             {{-- Painel de marca — fundo brand-950 com textura de grade de pontos --}}
-            <div class="relative hidden w-full max-w-md flex-col justify-between overflow-hidden bg-brand-950 px-10 py-12 text-white lg:flex xl:max-w-lg"
+            <div data-tema-fixo class="relative hidden w-full max-w-md flex-col justify-between overflow-hidden bg-brand-950 px-10 py-12 text-white lg:flex xl:max-w-lg"
                  style="background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px); background-size: 16px 16px;">
                 <div class="relative">
                     <a href="/" class="inline-flex items-center gap-3">

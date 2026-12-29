@@ -123,7 +123,7 @@ Mobile: gaveta (drawer) acessível via botão hamburger.
 
 <div x-data="{ open: false }" x-on:keydown.escape.window="open = false">
 {{-- Desktop sidebar --}}
-<aside class="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-stone-800 lg:bg-brand-950">
+<aside data-tema-fixo class="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-stone-800 lg:bg-brand-950">
     {{-- Logo --}}
     <div class="flex h-16 shrink-0 items-center gap-2.5 px-6 border-b border-stone-800">
         <a href="{{ route('dashboard') }}" wire:navigate class="flex items-center gap-2.5" aria-label="Ir para Dashboard">
@@ -209,6 +209,7 @@ Mobile: gaveta (drawer) acessível via botão hamburger.
                 <span class="sr-only">Etapas Seletivas</span>
             </a>
             @endcan
+            <x-botao-tema />
             <button type="button" wire:click="logout" class="flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-stone-400 transition hover:bg-stone-900 hover:text-stone-200" title="Sair">
                 <x-icon name="log-out" class="h-3.5 w-3.5 text-stone-500" />
                 <span class="sr-only">Sair</span>
@@ -280,7 +281,7 @@ Mobile: gaveta (drawer) acessível via botão hamburger.
         <div id="mobile-menu-overlay" class="fixed inset-0 bg-stone-900/50" x-on:click="open = false" aria-hidden="true"></div>
 
         {{-- Painel da gaveta --}}
-        <div id="mobile-menu-drawer" class="fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col bg-brand-950 shadow-xl">
+        <div id="mobile-menu-drawer" data-tema-fixo class="fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col bg-brand-950 shadow-xl">
             <div class="flex h-14 items-center justify-between px-4 border-b border-stone-800">
                 <a href="{{ route('dashboard') }}" wire:navigate class="flex items-center gap-2" aria-label="Ir para Dashboard">
                     <span class="flex h-8 w-8 items-center justify-center rounded-md bg-brand-800 text-white" aria-hidden="true">
@@ -360,6 +361,7 @@ Mobile: gaveta (drawer) acessível via botão hamburger.
                         <span class="sr-only">Etapas Seletivas</span>
                     </a>
                     @endcan
+                    <x-botao-tema />
                     <button type="button" wire:click="logout" class="flex items-center gap-1 rounded-md px-2 py-1 text-xs text-stone-400 transition hover:bg-stone-900 hover:text-stone-200">
                         <x-icon name="log-out" class="h-3.5 w-3.5 text-stone-500" />
                         <span class="sr-only">Sair</span>

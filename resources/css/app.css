@@ -9,6 +9,68 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Modo escuro. Os tons stone vêm destas variáveis (tailwind.config.js): no escuro
+ * a escala inverte (fundo claro vira escuro, texto escuro vira claro). Áreas que já
+ * são escuras nos dois modos (barra lateral, painel do login) marcam data-tema-fixo
+ * e mantêm a escala clara. Cores de status claras (badges, alertas) ganham versão
+ * translúcida para não ofuscar.
+ */
+:root,
+html.dark [data-tema-fixo] {
+    --c-stone-50: 250 250 249;
+    --c-stone-100: 245 245 244;
+    --c-stone-200: 231 229 228;
+    --c-stone-300: 214 211 209;
+    --c-stone-400: 168 162 158;
+    --c-stone-500: 120 113 108;
+    --c-stone-600: 87 83 78;
+    --c-stone-700: 68 64 60;
+    --c-stone-800: 41 37 36;
+    --c-stone-900: 28 25 23;
+    --c-stone-950: 12 10 9;
+}
+html.dark {
+    --c-stone-50: 15 20 19;
+    --c-stone-100: 28 36 35;
+    --c-stone-200: 42 51 49;
+    --c-stone-300: 58 68 66;
+    --c-stone-400: 115 124 122;
+    --c-stone-500: 146 155 153;
+    --c-stone-600: 170 179 177;
+    --c-stone-700: 201 208 206;
+    --c-stone-800: 223 228 227;
+    --c-stone-900: 236 239 238;
+    --c-stone-950: 245 247 246;
+}
+
+html.dark {
+    color-scheme: dark;
+}
+html.dark :where(.bg-white) { background-color: #161d1c; }
+html.dark .bg-white\/95 { background-color: rgb(22 29 28 / 0.95); }
+html.dark .bg-white\/80 { background-color: rgb(22 29 28 / 0.8); }
+html.dark :where(input:not([type=checkbox]):not([type=radio]), select, textarea) {
+    background-color: #0f1413;
+    color: rgb(var(--c-stone-900));
+    border-color: rgb(var(--c-stone-300));
+}
+html.dark :where(input, textarea)::placeholder { color: rgb(var(--c-stone-400)); }
+
+html.dark .bg-green-50, html.dark .bg-green-100 { background-color: rgb(34 197 94 / 0.14); }
+html.dark .bg-red-50, html.dark .bg-red-100 { background-color: rgb(239 68 68 / 0.15); }
+html.dark .bg-amber-50, html.dark .bg-amber-100, html.dark .bg-yellow-100 { background-color: rgb(245 158 11 / 0.14); }
+html.dark .bg-brand-50, html.dark .bg-brand-100 { background-color: rgb(53 125 119 / 0.25); }
+html.dark .hover\:bg-red-50:hover, html.dark .hover\:bg-green-50:hover, html.dark .hover\:bg-brand-50:hover { background-color: rgb(var(--c-stone-100)); }
+html.dark .border-green-200 { border-color: rgb(34 197 94 / 0.3); }
+html.dark .border-red-200 { border-color: rgb(239 68 68 / 0.35); }
+html.dark .border-amber-200 { border-color: rgb(245 158 11 / 0.3); }
+html.dark .text-green-600, html.dark .text-green-700, html.dark .text-green-800 { color: #86efac; }
+html.dark .text-red-600, html.dark .text-red-700, html.dark .text-red-800 { color: #fca5a5; }
+html.dark .text-amber-600, html.dark .text-amber-700, html.dark .text-amber-800, html.dark .text-amber-900, html.dark .text-yellow-700, html.dark .text-orange-600 { color: #fcd34d; }
+html.dark .text-brand-600, html.dark .text-brand-700 { color: #7bb9b3; }
+html.dark .hover\:text-brand-800:hover, html.dark .hover\:text-green-800:hover, html.dark .hover\:text-red-800:hover, html.dark .hover\:text-amber-800:hover { filter: brightness(1.15); }
+
 [x-cloak] {
     display: none !important;
 }

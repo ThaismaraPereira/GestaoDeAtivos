@@ -16,6 +16,7 @@
         <!-- Fonts -->
 
         <!-- Scripts -->
+        <x-tema-script />
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans antialiased bg-stone-50">
