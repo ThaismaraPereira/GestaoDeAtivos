@@ -29,7 +29,7 @@ class CriarAdmin extends Command
             return self::FAILURE;
         }
 
-        $senha = (string) $this->secret('Senha (mín. 12 caracteres, letras, números e símbolo)');
+        $senha = (string) $this->secret('Senha (mín. 8 caracteres, com letras e números)');
         if ($senha !== (string) $this->secret('Repita a senha')) {
             $this->error('As senhas não conferem.');
 
@@ -38,7 +38,7 @@ class CriarAdmin extends Command
 
         $validacao = Validator::make(
             ['email' => $email, 'password' => $senha],
-            ['email' => ['required', 'email'], 'password' => ['required', Password::min(12)->letters()->numbers()->symbols()]],
+            ['email' => ['required', 'email'], 'password' => ['required', Password::min(8)->letters()->numbers()]],
         );
         if ($validacao->fails()) {
             foreach ($validacao->errors()->all() as $erro) {

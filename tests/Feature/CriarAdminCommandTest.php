@@ -21,7 +21,7 @@ class CriarAdminCommandTest extends TestCase
     public function test_cria_admin_ti_com_senha_forte(): void
     {
         $this->artisan('ativos:criar-admin', ['email' => 'TI@Rline.com.br', 'nome' => 'Admin Rline'])
-            ->expectsQuestion('Senha (mín. 12 caracteres, letras, números e símbolo)', 'Forte#Senha2026')
+            ->expectsQuestion('Senha (mín. 8 caracteres, com letras e números)', 'Forte#Senha2026')
             ->expectsQuestion('Repita a senha', 'Forte#Senha2026')
             ->assertSuccessful();
 
@@ -34,7 +34,7 @@ class CriarAdminCommandTest extends TestCase
     public function test_recusa_senha_fraca(): void
     {
         $this->artisan('ativos:criar-admin', ['email' => 'ti@rline.com.br', 'nome' => 'Admin'])
-            ->expectsQuestion('Senha (mín. 12 caracteres, letras, números e símbolo)', 'fraca')
+            ->expectsQuestion('Senha (mín. 8 caracteres, com letras e números)', 'fraca')
             ->expectsQuestion('Repita a senha', 'fraca')
             ->assertFailed();
 
