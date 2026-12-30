@@ -22,7 +22,7 @@ class PrevisaoInicioNotification extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject("Hoje é o início previsto — {$this->vaga->titulo}")
+            ->subject("Hoje é o início previsto: {$this->vaga->titulo}")
             ->greeting("Olá, {$notifiable->name}!")
             ->line("A previsão de início do candidato aprovado para a vaga \"{$this->vaga->titulo}\" é hoje ({$this->vaga->previsao_inicio->format('d/m/Y')}).")
             ->line('Confirme o início do colaborador ou registre um reagendamento com justificativa.')

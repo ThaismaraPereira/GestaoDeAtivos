@@ -238,7 +238,7 @@ Mobile: gaveta (drawer) acessível via botão hamburger.
                 </button>
 
                 {{-- Brand mobile --}}
-                <a href="{{ route('dashboard') }}" wire:navigate class="flex items-center gap-2 lg:hidden" aria-label="Gestão de Ativos de TI — ir para Dashboard">
+                <a href="{{ route('dashboard') }}" wire:navigate class="flex items-center gap-2 lg:hidden" aria-label="Gestão de Ativos de TI, ir para o Dashboard">
                     <span class="flex h-8 w-8 items-center justify-center rounded-md bg-brand-700 text-white" aria-hidden="true">
                         <x-application-logo class="h-4 w-4" />
                     </span>
@@ -251,7 +251,7 @@ Mobile: gaveta (drawer) acessível via botão hamburger.
 
                 {{-- Menu do usuário (desktop) --}}
                 <div class="hidden lg:flex lg:items-center lg:gap-1">
-                    <div class="flex items-center gap-2 rounded-md py-1 pl-1 pr-2 text-sm text-stone-600" aria-label="{{ $user->name }} — Menu do usuário">
+                    <div class="flex items-center gap-2 rounded-md py-1 pl-1 pr-2 text-sm text-stone-600" aria-label="{{ $user->name }}, menu do usuário">
                         <span class="flex h-8 w-8 items-center justify-center rounded-full bg-brand-100 text-xs font-semibold text-brand-700"
                               x-data="{{ json_encode(['name' => $user->name]) }}"
                               x-text="name.split(' ').map(n => n[0]).slice(0,2).join('').toUpperCase()"

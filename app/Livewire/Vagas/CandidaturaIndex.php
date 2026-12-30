@@ -94,7 +94,7 @@ class CandidaturaIndex extends Component
         AuditLogService::atualizar($candidatura, ['status' => 'aprovado', 'responsavel_id' => auth()->id()], 'aprovar_candidato');
         VagaFlowService::registrarCandidatoAprovado($this->vaga, auth()->user(), $candidatura);
 
-        session()->flash('sucesso', 'Candidato aprovado registrado — vaga aguardando documentação.');
+        session()->flash('sucesso', 'Candidato aprovado registrado. Vaga aguardando documentação.');
     }
 
     /** Atende pedido de eliminação de dados feito pelo titular (LGPD art. 18). */
@@ -113,6 +113,6 @@ class CandidaturaIndex extends Component
         $candidaturas = $this->vaga->candidaturas()->with('responsavel')->orderByDesc('created_at')->get();
 
         return view('livewire.vagas.candidatura-index', compact('candidaturas'))
-            ->layout('layouts.app', ['title' => "Candidaturas — {$this->vaga->titulo}"]);
+            ->layout('layouts.app', ['title' => "Candidaturas: {$this->vaga->titulo}"]);
     }
 }

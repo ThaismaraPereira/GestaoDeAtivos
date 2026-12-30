@@ -66,7 +66,7 @@
                         Controle total do ciclo de vida dos ativos de TI.
                     </h1>
                     <p class="text-sm leading-relaxed text-brand-100/80">
-                        Equipamentos, licenças, chips, vagas e desligamentos em um só lugar — com trilha de auditoria e controle de acesso por perfil.
+                        Equipamentos, licenças, chips, vagas e desligamentos em um só lugar, com histórico de alterações e acesso por perfil.
                     </p>
 
                     <ul class="space-y-3 pt-2 text-sm text-brand-50/90">

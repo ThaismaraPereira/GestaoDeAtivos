@@ -37,7 +37,7 @@ class DesligamentoFlowService
             'sigilo' => true,
         ]);
 
-        self::registrar($desligamento, $gestor, 'abertura', 'Processo iniciado — sigilo configurado automaticamente pelo sistema.');
+        self::registrar($desligamento, $gestor, 'abertura', 'Processo iniciado. Sigilo configurado automaticamente pelo sistema.');
 
         return $desligamento;
     }

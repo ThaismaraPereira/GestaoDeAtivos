@@ -34,14 +34,14 @@ class DashboardStats extends Component
         'avaliar_devolucao' => 'avaliou a devolução de',
         'desvinculacao_por_desligamento' => 'desvinculou',
         'sincronizar_perfis' => 'atualizou os perfis de',
-        'confiar_dispositivo' => 'confiou em um novo dispositivo para',
+        'confiar_dispositivo' => 'confiou por 30 dias em um novo dispositivo para',
         'revogar_dispositivo_confiavel' => 'revogou um dispositivo confiável de',
         'revogar_todos_dispositivos_confiaveis' => 'revogou todos os dispositivos confiáveis de',
     ];
 
     /** Mesmas ações quando o usuário age sobre a própria conta (ex.: confiar no próprio dispositivo). */
     private const ACOES_PROPRIAS = [
-        'confiar_dispositivo' => 'confiou em um novo dispositivo',
+        'confiar_dispositivo' => 'confiou em um novo dispositivo por 30 dias',
         'revogar_dispositivo_confiavel' => 'revogou um dos seus dispositivos confiáveis',
         'revogar_todos_dispositivos_confiaveis' => 'revogou todos os seus dispositivos confiáveis',
     ];

@@ -73,7 +73,7 @@ class VagaIndex extends Component
         $this->authorize('reconhecerAdendo', $vaga);
 
         VagaFlowService::reconhecerAdendo($vaga, auth()->user());
-        session()->flash('sucesso', 'Adendo reconhecido — vaga encaminhada ao TI.');
+        session()->flash('sucesso', 'Adendo reconhecido. Vaga encaminhada ao TI.');
     }
 
     /** RF08: TI confirma disponibilidade imediata de equipamentos e acessos. */
@@ -83,7 +83,7 @@ class VagaIndex extends Component
         $this->authorize('informarDisponibilidadeTi', $vaga);
 
         VagaFlowService::confirmarDisponivel($vaga, auth()->user());
-        session()->flash('sucesso', 'Disponibilidade confirmada — vaga em divulgação.');
+        session()->flash('sucesso', 'Disponibilidade confirmada. Vaga em divulgação.');
     }
 
     /** RF14: RH confirma que recebeu a documentação do candidato aprovado. */
@@ -93,7 +93,7 @@ class VagaIndex extends Component
         $this->authorize('confirmarDocumentacao', $vaga);
 
         VagaFlowService::confirmarDocumentacao($vaga, auth()->user());
-        session()->flash('sucesso', 'Documentação confirmada — vaga aguardando agendamento do exame.');
+        session()->flash('sucesso', 'Documentação confirmada. Vaga aguardando agendamento do exame.');
     }
 
     /** RF17: RH confirma o início do colaborador — vaga preenchida. */
@@ -103,7 +103,7 @@ class VagaIndex extends Component
         $this->authorize('confirmarInicio', $vaga);
 
         VagaFlowService::confirmarInicio($vaga, auth()->user());
-        session()->flash('sucesso', 'Início confirmado — vaga preenchida.');
+        session()->flash('sucesso', 'Início confirmado. Vaga preenchida.');
     }
 
     /** RF18: RH abre o modal de destinatários da última movimentação da vaga. */
@@ -178,7 +178,7 @@ class VagaIndex extends Component
         $this->validate(['adendo' => 'required|string|max:2000']);
 
         VagaFlowService::aprovarComAdendo($vaga, $usuario, $this->adendo);
-        session()->flash('sucesso', 'Vaga aprovada com adendo — aguardando reconhecimento do gestor.');
+        session()->flash('sucesso', 'Vaga aprovada com adendo. Aguardando reconhecimento do gestor.');
     }
 
     private function executarReprovar(Vaga $vaga, $usuario): void
@@ -205,7 +205,7 @@ class VagaIndex extends Component
         $this->validate(['prazoDias' => 'required|integer|min:1|max:365', 'observacaoTi' => 'nullable|string|max:2000']);
 
         VagaFlowService::informarIndisponivelSoPrazo($vaga, $usuario, (int) $this->prazoDias, $this->observacaoTi ?: null);
-        session()->flash('sucesso', 'Prazo informado — recursos aguardando disponibilização.');
+        session()->flash('sucesso', 'Prazo informado. Recursos aguardando disponibilização.');
     }
 
     private function executarTiCustoPrazo(Vaga $vaga, $usuario): void
@@ -218,7 +218,7 @@ class VagaIndex extends Component
         ]);
 
         VagaFlowService::informarIndisponivelCustoPrazo($vaga, $usuario, (int) $this->prazoDias, (float) $this->custoEstimado, $this->observacaoTi ?: null);
-        session()->flash('sucesso', 'Custo e prazo informados — aguardando aprovação de custo.');
+        session()->flash('sucesso', 'Custo e prazo informados. Aguardando aprovação de custo.');
     }
 
     private function executarAprovarCusto(Vaga $vaga, $usuario): void
@@ -235,7 +235,7 @@ class VagaIndex extends Component
         $this->validate(['justificativa' => 'required|string|max:2000']);
 
         VagaFlowService::reprovarCusto($vaga, $usuario, $this->justificativa);
-        session()->flash('sucesso', 'Custo reprovado — vaga cancelada.');
+        session()->flash('sucesso', 'Custo reprovado. Vaga cancelada.');
     }
 
     /** RF15: RH confirma o agendamento do exame admissional e registra a previsão de início. */
@@ -245,7 +245,7 @@ class VagaIndex extends Component
         $this->validate(['previsaoInicio' => 'required|date|after_or_equal:today']);
 
         VagaFlowService::registrarExameEPrevisao($vaga, $usuario, $this->previsaoInicio);
-        session()->flash('sucesso', 'Exame agendado — previsão de início registrada.');
+        session()->flash('sucesso', 'Exame agendado. Previsão de início registrada.');
     }
 
     /** RF16: RH reagenda a data de início informando justificativa. */

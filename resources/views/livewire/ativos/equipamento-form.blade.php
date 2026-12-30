@@ -211,7 +211,7 @@
                                 </p>
                             </div>
                         @empty
-                            <p class="text-sm text-stone-500">Nenhum dano registrado antes — indício de desgaste natural.</p>
+                            <p class="text-sm text-stone-500">Nenhum dano registrado antes. Indica desgaste natural.</p>
                         @endforelse
                     </div>
                 </div>

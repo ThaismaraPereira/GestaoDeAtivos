@@ -1,5 +1,5 @@
 <div>
-<x-page-header title="Etapas Seletivas" description="Etapas intermediárias do processo seletivo, cadastráveis pelo RH (RF19)." />
+<x-page-header title="Etapas Seletivas" description="Etapas intermediárias do processo seletivo, cadastradas pelo RH." />
 
 @if (session('sucesso'))
     <div role="status" aria-live="polite" class="mb-4 rounded-md border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-800">{{ session('sucesso') }}</div>

@@ -32,15 +32,15 @@ class VencimentoProximoNotification extends Notification
             ->line('Os itens abaixo vencem nos próximos 30 dias:');
 
         foreach ($this->equipamentos as $equipamento) {
-            $mail->line("Garantia — {$equipamento->patrimonio} ({$equipamento->marca} {$equipamento->modelo}): vence em {$equipamento->garantia_ate->format('d/m/Y')}");
+            $mail->line("Garantia: {$equipamento->patrimonio} ({$equipamento->marca} {$equipamento->modelo}): vence em {$equipamento->garantia_ate->format('d/m/Y')}");
         }
 
         foreach ($this->licencas as $licenca) {
-            $mail->line("Licença — {$licenca->software}: vence em {$licenca->validade->format('d/m/Y')}");
+            $mail->line("Licença: {$licenca->software}: vence em {$licenca->validade->format('d/m/Y')}");
         }
 
         foreach ($this->chips as $chip) {
-            $mail->line("Chip — {$chip->numero} ({$chip->operadora}): fidelidade termina em {$chip->fidelidade_ate->format('d/m/Y')}");
+            $mail->line("Chip: {$chip->numero} ({$chip->operadora}): fidelidade termina em {$chip->fidelidade_ate->format('d/m/Y')}");
         }
 
         return $mail->action('Acessar o sistema', route('dashboard'));

@@ -90,7 +90,7 @@ new #[Layout('layouts.guest')] class extends Component
     <div class="mb-6">
         <h1 class="text-2xl font-bold text-stone-900">Verificação em duas etapas</h1>
         <p class="mt-1.5 text-sm text-stone-500">
-            Este perfil exige uma camada extra de segurança. Enviamos um código para o seu e-mail — digite-o abaixo para continuar.
+            Este perfil exige uma camada extra de segurança. Enviamos um código para o seu e-mail. Digite-o abaixo para continuar.
         </p>
     </div>
 

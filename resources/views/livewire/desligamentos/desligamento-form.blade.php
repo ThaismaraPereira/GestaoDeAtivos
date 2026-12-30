@@ -26,7 +26,7 @@
             @else
                 <div>
                     <p class="text-sm text-stone-500">Motivo</p>
-                    <p class="text-base text-stone-500">Sigiloso — visível apenas para os perfis autorizados deste processo.</p>
+                    <p class="text-base text-stone-500">Sigiloso: visível apenas para os perfis autorizados deste processo.</p>
                 </div>
             @endif
 
@@ -42,7 +42,7 @@
 
             @if ($desligamento->rh_designado_id || $desligamento->ti_designado_id)
                 <div class="rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-800">
-                    Conflito de interesse identificado — este processo foi roteado para um responsável alternativo.
+                    Conflito de interesse identificado. Este processo foi encaminhado para outro responsável.
                     @if ($desligamento->rhDesignado)
                         <br>RH designado: {{ $desligamento->rhDesignado->name }}
                     @endif
@@ -83,7 +83,7 @@
                 <label for="desl-detalhe" class="mb-1.5 block text-sm font-medium text-stone-700">Detalhes (confidencial)</label>
                 <textarea wire:model="motivo_detalhe" id="desl-detalhe" rows="3"
                     class="w-full rounded-md border border-stone-300 px-3 py-2.5 text-sm transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-amber-400/40 @error('motivo_detalhe') border-red-400 @enderror"></textarea>
-                <p class="mt-1 text-xs text-stone-500">Sigilo é configurado automaticamente pelo sistema (RF21).</p>
+                <p class="mt-1 text-xs text-stone-500">O sigilo é configurado automaticamente pelo sistema.</p>
             </div>
 
             <div>

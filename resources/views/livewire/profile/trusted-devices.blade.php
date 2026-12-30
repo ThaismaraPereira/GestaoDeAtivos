@@ -35,7 +35,7 @@ new class extends Component
         </h2>
 
         <p class="mt-1 text-sm text-stone-600">
-            O 2FA por e-mail é obrigatório para o seu perfil (RNF03). Navegadores marcados como confiáveis no desafio de verificação pulam esse passo por até 30 dias — remova um dispositivo aqui a qualquer momento para exigir o código nele novamente.
+            Seu perfil exige o código de verificação por e-mail. Navegadores marcados como confiáveis ficam 30 dias sem pedir o código. Remova um dispositivo aqui para voltar a pedir o código nele.
         </p>
     </header>
 

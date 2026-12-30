@@ -7,7 +7,7 @@
 
 {{-- Info de sigilo --}}
 <div class="mb-6 rounded-md border border-brand-200 bg-brand-50 px-4 py-3 text-sm text-brand-700">
-    Sigilo automático (RF21): você só vê os processos em que é gestor solicitante, autoridade ou o responsável designado — o colaborador desligado nunca vê o próprio processo.
+    Processo sigiloso: você vê apenas os desligamentos em que é o gestor solicitante, a autoridade ou o responsável designado. O colaborador desligado não vê o próprio processo.
 </div>
 
 {{-- Contagem --}}

@@ -141,7 +141,7 @@ class EquipamentoForm extends Component
         $this->equipamento->refresh();
         $this->status = $this->equipamento->status;
         $this->reset(['conclusaoDescricao']);
-        session()->flash('sucesso', 'Manutenção concluída — equipamento disponível novamente.');
+        session()->flash('sucesso', 'Manutenção concluída. Equipamento disponível novamente.');
     }
 
     /**

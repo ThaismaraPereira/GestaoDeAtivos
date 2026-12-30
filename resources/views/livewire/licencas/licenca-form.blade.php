@@ -102,7 +102,7 @@
             <p class="mt-1 text-sm text-stone-500">
                 Uso: <span class="font-mono tabular-nums">{{ $this->licenca->quantidade_em_uso }} de {{ $this->licenca->quantidade_total }}</span> assento(s) · <span class="font-mono tabular-nums">{{ $this->licenca->atribuicoesAtivas()->count() }}</span> atribuído(s) a equipamento/usuário
                 @if ($this->licenca->isExpirada())
-                    <span class="text-red-600 font-medium">— licença vencida</span>
+                    <span class="text-red-600 font-medium">(licença vencida)</span>
                 @endif
             </p>
 
@@ -116,7 +116,7 @@
                                 @if ($atribuicao->equipamento_id)
                                     <span class="font-mono">{{ $atribuicao->equipamento->patrimonio ?? 'Equipamento #'.$atribuicao->equipamento_id }}</span>
                                     @if ($atribuicao->usuario_id)
-                                        <span class="text-stone-500">— {{ $atribuicao->usuario->name ?? 'Usuário #'.$atribuicao->usuario_id }}</span>
+                                        <span class="text-stone-500">· {{ $atribuicao->usuario->name ?? 'Usuário #'.$atribuicao->usuario_id }}</span>
                                     @endif
                                 @elseif ($atribuicao->usuario_id)
                                     {{ $atribuicao->usuario->name ?? 'Usuário #'.$atribuicao->usuario_id }}

@@ -6,7 +6,7 @@
     <div class="mb-6 flex items-center justify-between">
         <div>
             <h1 class="text-2xl font-bold text-stone-900">Candidaturas</h1>
-            <p class="text-sm text-stone-500">{{ $vaga->titulo }} — {{ $vaga->departamento }}</p>
+            <p class="text-sm text-stone-500">{{ $vaga->titulo }} · {{ $vaga->departamento }}</p>
         </div>
         <a href="{{ route('vagas.index') }}" wire:navigate class="inline-flex items-center gap-1 text-sm font-medium text-stone-500 hover:text-stone-700">← Voltar para Vagas</a>
     </div>
@@ -94,7 +94,7 @@
                                     <button wire:click="registrarAprovado({{ $candidatura->id }})"
                                             wire:confirm="Confirma {{ $candidatura->nome }} como candidato aprovado para esta vaga?"
                                             class="mt-1 block text-xs font-medium text-green-600 hover:text-green-800">
-                                        Registrar como aprovado (RF13)
+                                        Registrar como aprovado
                                     </button>
                                 @endcan
                             </td>

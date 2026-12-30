@@ -24,7 +24,7 @@ class AtividadeRecenteTextoTest extends TestCase
         AuditLogService::registrar('confiar_dispositivo', $admin, null, []);
 
         Livewire::test(DashboardStats::class)
-            ->assertSee('confiou em um novo dispositivo')
+            ->assertSee('confiou em um novo dispositivo por 30 dias')
             ->assertDontSee('dispositivo para um usuário')
             ->assertSee('agora mesmo')
             ->assertDontSee('há 0 segundo');
